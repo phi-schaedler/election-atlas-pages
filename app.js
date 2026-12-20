@@ -31,21 +31,141 @@ let geojsonLayer = null;
 let dataBounds = null;
 let activeRequest = null;
 const numberFormat = new Intl.NumberFormat('de-DE');
-const pctFormat = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pctFormat = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
 function setStatus(message, isError = false) {
   statusEl.textContent = message;
   statusEl.classList.toggle('error', isError);
 }
 
-function colorForShare(value) {
-  if (value === null || !Number.isFinite(value)) return '#d7dce2';
-  if (value < 5) return '#eff6ff';
-  if (value < 10) return '#cfe4ff';
-  if (value < 15) return '#a5c9f5';
-  if (value < 20) return '#76a8e8';
-  if (value < 30) return '#4485d1';
-  return '#1b5baf';
+// PostgreSQL kann Zahlen auch als Text liefern. Fehlende Werte bleiben null.
+function parseShare(raw) {
+  if (typeof raw === 'string') {
+    const text = raw.trim();
+    if (!/^\d+(?:[.,]\d+)?$/.test(text)) return null;
+    raw = Number(text.replace(',', '.'));
+  }
+  return Number.isFinite(raw) && raw >= 0 && raw <= 100 ? raw : null;
+}
+
+// Nur Color Code Main aus german-party-color-codes.md verwenden.
+const mainColors = new Map([["SPD", "#E3000F"],
+  ["CDU", "#000000"],
+  ["CSU", "#0570C9"],
+  ["GRÜNE", "#1AA037"],
+  ["DIE LINKE", "#E3000F"],
+  ["FDP", "#FFEF00"],
+  ["AFD", "#0489DB"],
+  ["DIE PARTEI", "#B92837"],
+  ["PIRATEN", "#FE7400"],
+  ["FREIE WÄHLER", "#063E8F"],
+  ["ÖDP", "#EE7100"],
+  ["NPD", "#EB0019"],
+  ["BP", "#0080FF"],
+  ["REP", "#004385"],
+  ["SSW", "#00277E"],
+  ["DKP", "#E30018"],
+  ["LKR", "#FE8100"],
+  ["MLPD", "#ED0008"],
+  ["TIERSCHUTZPARTEI", "#002B6C"],
+  ["V-PARTEI³", "#93B90E"],
+  ["PRO DEUTSCHLAND", "#25457D"],
+  ["BÜSO", "#004B91"]]);
+const fallback = '#5D527D';
+const missing = '#CBD5E1';
+const zero = '#FFFFFF';
+const fixedCuts = [5, 10, 15, 20, 30];
+const labelNumber = new Intl.NumberFormat('de-DE',{maximumFractionDigits:4});
+const legend = document.querySelector('.legend');
+legend.replaceChildren();
+const mode = document.createElement('select');
+mode.id = 'class-mode';
+mode.style.marginBottom = '10px';
+mode.append(new Option('Automatisch','auto'),new Option('Feste Klassen','fixed'),
+  new Option('Quantile','adaptive'));
+const modeLabel = document.createElement('label');
+modeLabel.htmlFor = mode.id;
+modeLabel.className = 'form-label';
+modeLabel.textContent = 'Klasseneinteilung';
+legend.before(modeLabel,mode);
+let redrawScale = null;
+mode.onchange = () => redrawScale?.();
+
+// Unterhalb von 1 % die gröbere Rundung der API anhand der Stimmen verfeinern.
+function shareForMap(p) {
+  const reported = parseShare(p.prozent);
+  const n = Number(p.stimmen), total = Number(p.gueltige_stimmen);
+  if (reported !== null && reported < 1 && p.stimmen != null &&
+      Number.isSafeInteger(n) && Number.isSafeInteger(total) && total > 0 && n >= 0 && n <= total) {
+    const exact = 100*n/total;
+    if (Math.abs(exact-reported) <= 0.005001) return Number(exact.toFixed(4));
+  }
+  return reported;
+}
+
+// Helle Töne entstehen durch Weißbeimischung. Bei sehr hellem Gelb
+// wird die höchste Klasse zusätzlich abgedunkelt, damit sie lesbar bleibt.
+function ramp(main, count) {
+  const rgb = main.slice(1).match(/../g).map(v=>parseInt(v,16));
+  const bright = (rgb[0]*0.213+rgb[1]*0.715+rgb[2]*0.072)>185;
+  const anchor = bright && count>=4 ? count-2 : count-1;
+  return Array.from({length:count},(_,i)=>{
+    const amount = anchor===0 ? 1 : 0.12 + 0.88*i/anchor;
+    const channels = rgb.map(v=>i>anchor ? v*0.72 : 255+(v-255)*amount);
+    return '#'+channels.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase();
+  });
+}
+
+function makeScale(party, shares, method) {
+  const code = party.trim().normalize('NFC').toLocaleUpperCase('de-DE');
+  const main = mainColors.get(code) || fallback;
+  const values = shares.filter(v=>Number.isFinite(v) && v>0).sort((a,b)=>a-b);
+  const median = values.length ? (values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2 : 0;
+  const adaptive = method==='adaptive' || (method==='auto' && median<8);
+  let cuts = fixedCuts;
+  if (adaptive) {
+    // Gleiche Ergebnisse bleiben zusammen. Keine doppelten Grenzen bei Gleichständen.
+    const distinct = [...new Set(values)];
+    cuts = distinct.slice(1);
+    if (distinct.length>6) {
+      const proposed = [1,2,3,4,5].map(k=>values[Math.floor(k*values.length/6)]);
+      cuts = [...new Set(proposed)].filter(v=>v>values[0]);
+      if (cuts.length<2) cuts = [1,2,3,4,5].map(k=>distinct[Math.floor(k*distinct.length/6)]);
+    }
+  }
+  const colors = ramp(main,cuts.length+1);
+  function paint(value) {
+    if (!Number.isFinite(value)) return missing;
+    if (value===0) return zero;
+    return colors[cuts.filter(c=>value>=c).length];
+  }
+  return {colors,cuts,paint,adaptive,known:mainColors.has(code),values};
+}
+
+function drawLegend(party,scale) {
+  const heading=document.createElement('h2');
+  heading.textContent=party+' · Stimmenanteil';
+  const info=document.createElement('p');
+  info.textContent=(scale.adaptive ? 'Angepasste Klassen je Auswahl. Farbintensität nur innerhalb dieser Ansicht vergleichen.' :
+    'Feste Grenzen für den Vergleich der Stimmenanteile.') + (scale.known?'':' Ersatzfarbe für fehlenden Farbcode.');
+  legend.replaceChildren(heading,info);
+  const row=(color,label)=>{
+    const line=document.createElement('div'),chip=document.createElement('i');
+    line.className='legend-row';
+    chip.style.backgroundColor=color;
+    line.append(chip,' '+label);
+    legend.append(line);
+  };
+  const n=v=>labelNumber.format(v);
+  row(zero,'0 %');
+  const {cuts,colors,values}=scale;
+  if (values.length) colors.forEach((color,i)=>{
+    const lo=i ? n(cuts[i-1]) : 'über 0';
+    const label=cuts.length===0 ? n(values[0])+' %' :
+      i<cuts.length ? lo+' bis unter '+n(cuts[i])+' %' : 'ab '+lo+' %';
+    row(color,label);
+  });
+  row(missing,'Nicht angetreten / keine Angabe');
 }
 
 function buildPopup(properties) {
@@ -125,6 +245,8 @@ async function load(refresh) {
   activeRequest=new AbortController();
   const {signal}=activeRequest;
   retry.hidden=true;
+  redrawScale=null;
+  legend.replaceChildren();
   if(geojsonLayer) map.removeLayer(geojsonLayer);
   geojsonLayer=null;
   regionsCountEl.textContent=resultsCountEl.textContent='–';
@@ -144,11 +266,20 @@ async function load(refresh) {
     if(signal.aborted) return;
     if(collection.metadata?.id!==layer.value || !collection.features?.length)
       throw new Error('Keine passenden Geometrien für diese Wahl.');
+    // Farbklasse, Popup und Ergebniszähler nutzen denselben geprüften Wert.
+    for (const feature of collection.features) {
+      const props = feature.properties;
+      props.prozent = shareForMap(props);
+    }
+
+    const shares=collection.features.map(f=>f.properties.prozent);
+    let scale=makeScale(party,shares,mode.value);
+    const style=feature=>({
+      color: '#8695A6', weight: 0.65, opacity: 1,
+      fillColor: scale.paint(feature.properties.prozent), fillOpacity: 1
+    });
     const newLayer = L.geoJSON(collection, {
-      style: (feature) => ({
-        color: '#ffffff', weight: 0.8, opacity: 1,
-        fillColor: colorForShare(feature.properties.prozent), fillOpacity: 0.9
-      }),
+      style,
       onEachFeature: (feature, layer) => {
         layer.bindPopup(() => buildPopup(feature.properties));
         layer.on({
@@ -161,6 +292,12 @@ async function load(refresh) {
 
     if (geojsonLayer) map.removeLayer(geojsonLayer);
     geojsonLayer = newLayer.addTo(map);
+    drawLegend(party,scale);
+    redrawScale=()=>{
+      scale=makeScale(party,shares,mode.value);
+      newLayer.setStyle(style);
+      drawLegend(party,scale);
+    };
     dataBounds = geojsonLayer.getBounds();
     if (lastLayer!==layer.value && dataBounds.isValid()) {
       map.fitBounds(dataBounds, { padding: [12, 12], maxZoom: 14 });
