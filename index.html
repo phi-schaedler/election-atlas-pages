@@ -6,7 +6,114 @@
   <meta name="description" content="Election Atlas – interaktive Karte deutscher Wahlergebnisse">
   <title>Election Atlas</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=2">
+  <style>
+:root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:#152435; background:#f7f9fc; }
+* { box-sizing:border-box; }
+body { margin:0; }
+.app-shell { min-height:100vh; display:grid; grid-template-columns:345px minmax(0,1fr); }
+.sidebar { background:white; padding:29px 27px 22px; border-right:1px solid #dfe5ec; display:flex; flex-direction:column; gap:0; box-shadow:2px 0 15px rgb(22 37 60 / 3%); z-index:2; }
+.brand { font-size:11px; letter-spacing:.18em; font-weight:800; color:#41618e; display:flex; align-items:center; gap:8px; }
+.brand-mark { font-size:24px; color:#2563a6; }
+h1 { margin:26px 0 8px; font-size:31px; letter-spacing:-.05em; line-height:1.13; font-weight:760; }
+h1 span { color:#3475bb; }
+.lead { font-size:14px; line-height:1.65; color:#5f6d7f; margin:4px 0 20px; }
+.separator { border-top:1px solid #e8ebf0; margin-bottom:22px; }
+.form-label { font-weight:700; font-size:13px; margin-bottom:9px; }
+select { border:1px solid #bccddd; border-radius:9px; width:100%; min-height:42px; font-size:15px; color:#152435; background:#fff; padding:8px 11px; }
+select:focus { outline:3px solid #a6cff9; outline-offset:1px; }
+select:disabled { background:#eff2f5; color:#687788; }
+.hint { color:#7c8795; font-size:11px; line-height:1.55; margin:9px 0 17px; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:13px 0 20px; }
+.stat { background:#f1f5fa; border:1px solid #e5ecf4; border-radius:10px; padding:14px 12px; min-height:80px; display:flex; flex-direction:column; gap:4px; }
+.stat-number { font-size:24px; font-weight:750; font-variant-numeric:tabular-nums; }
+.stat-label { color:#5f6d7f; font-size:11px; }
+.legend { border-top:1px solid #e8ebf0; padding-top:16px; }
+.legend h2 { font-size:15px; margin:0 0 2px; }
+.legend p { margin:0 0 15px; color:#697789; font-size:11px; }
+.legend-row { font-size:12px; display:flex; gap:9px; align-items:center; margin-bottom:8px; }
+.legend-row i { display:inline-block; width:22px; height:15px; border:1px solid #c5cbd3; border-radius:3px; flex:none; }
+.sidebar-bottom { margin-top:auto; padding-top:24px; }
+.sidebar-bottom p { font-size:11px; line-height:1.6; color:#566477; }
+.sidebar-bottom a { color:#1e6099; font-size:11px; overflow-wrap:anywhere; }
+.map-section { position:relative; min-height:100vh; }
+#map { position:absolute; inset:0; background:#e9f0f3; }
+.map-status { position:absolute; z-index:1000; left:15px; top:15px; max-width:min(430px,calc(100% - 85px)); background:rgba(255,255,255,.97); padding:10px 14px; border:1px solid #dce3eb; border-radius:8px; box-shadow:0 4px 16px #13223815; color:#32475d; font-size:13px; }
+.map-status .error { border-color:#c27777; color:#8f2d2d; }
+.reset-map { position:absolute; z-index:800; bottom:35px; left:15px; padding:10px 13px; border:1px solid #c6d3e2; border-radius:9px; color:#204974; background:white; box-shadow:0 2px 8px #1322381a; font-weight:650; cursor:pointer; }
+.reset-map:hover { background:#f0f7ff; }
+.leaflet-popup-content-wrapper { border-radius:10px; }
+.popup-title { font-weight:750; font-size:15px; margin:0 0 8px; }
+.popup-details { display:grid; grid-template-columns:100px 1fr; gap:5px 8px; font-size:12px; }
+.popup-details dt { color:#617389; }
+.popup-details dd { margin:0; font-weight:650; }
+@media (max-width:780px) {
+  .app-shell { display:flex; flex-direction:column; }
+  .sidebar { padding:18px 18px 12px; }
+  h1 { margin:12px 0 5px; font-size:25px; }
+  .lead { margin:4px 0 12px; }
+  .separator, .sidebar-bottom { display:none; }
+  .legend { padding-top:10px; }
+  .legend-row { display:inline-flex; margin:0 12px 7px 0; }
+  .stats { margin:9px 0; }
+  .stat { min-height:auto; padding:9px 11px; }
+  .stat-number { font-size:20px; }
+  .hint { margin:7px 0 10px; }
+  .map-section { min-height:60vh; height:65vh; }
+  .map-status { top:12px; max-width:calc(100% - 90px); }
+}
+.field {margin:0 0 12px;min-width:0}
+.field label {display:block;margin-bottom:5px}
+.sidebar {min-width:0;overflow-wrap:anywhere}
+select {text-overflow:ellipsis}
+select:disabled {color:#394e64;opacity:1}
+h1 {font-size:26px;margin-top:12px}
+#retry {padding:10px;background:#215b94;color:white;border:0;border-radius:6px;cursor:pointer}
+@media(min-width:781px){
+ .sidebar {height:100dvh;overflow-y:auto;padding-top:16px}
+ .map-section {height:100dvh;min-height:0}
+}
+@media(max-width:780px){
+ .sidebar-bottom:not([hidden]) {display:block;padding-top:0}
+ .sidebar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+ .sidebar>* {grid-column:1/-1}
+ .field:has(#kind),.field:has(#year) {grid-column:auto}
+ .legend,.sidebar-bottom,.stats {order:2}
+ .sidebar {display:contents}
+ .app-shell {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;column-gap:10px}
+ .map-section {grid-column:1/-1;height:58dvh;min-height:330px;margin:0 -14px}
+ .legend {margin-top:10px}
+}
+
+[hidden] {display:none!important}
+#map {isolation:isolate}
+.map-status {line-height:1.45; font-variant-numeric:tabular-nums}
+#retry {margin-top:7px; padding:6px 12px}
+#preview {display:flex;gap:2px;height:10px;flex-shrink:0;overflow:hidden;border-radius:4px;margin-top:8px}
+#preview span {flex:1}
+#preview span,.legend-row i,#map .leaflet-overlay-pane path {
+  forced-color-adjust:none;
+}
+#map .leaflet-overlay-pane path {fill-opacity:1; mix-blend-mode:normal}
+.legend-row i {width:27px;height:16px;border-color:#263e562e}
+.legend h2 {margin-bottom:5px}
+.legend p {line-height:1.45;color:#455a71;margin-bottom:10px}
+.stats {margin:0 0 12px}
+.stat {padding:8px 11px;min-height:0}
+#filter-hint {margin:5px 0 12px;font-size:12px;color:#42546a}
+.sidebar>* {flex-shrink:0}
+.field {margin-bottom:10px}
+#status[aria-busy="true"]::before {content:""; display:inline-block; width:9px; height:9px; border:2px solid #c0d3e2; border-top-color:#194873; border-radius:50%; margin-right:6px; animation:turn 1s linear infinite}
+@keyframes turn {to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce) {#status[aria-busy="true"]::before{animation:none}}
+@media(max-width:780px){
+  .sidebar .field:first-of-type {min-width:0}
+  .map-section {margin-top:3px;min-height:390px}
+  .legend {order:1}
+  .stats {margin:12px 0 4px}
+  .map-status {font-size:12px;padding:8px 10px}
+  .reset-map {bottom:45px}
+}
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -23,40 +130,522 @@
       <select id="party-select" disabled aria-describedby="filter-hint">
         <option>Parteien werden geladen …</option>
       </select>
-      <p id="filter-hint" class="hint">Die Gebiete werden automatisch neu eingefärbt.</p>
-
+      <div id="preview" aria-hidden="true"></div>
+      <p id="filter-hint" class="hint">Farbstufen der gewählten Partei</p>
+      <div class="field"><label class="form-label" for="class-mode">Klasseneinteilung</label>
+        <select id="class-mode">
+          <option value="auto">Automatisch</option>
+          <option value="fixed">Feste Klassen</option>
+          <option value="adaptive">Quantile</option>
+        </select>
+      </div>
       <section class="stats" aria-label="Datenübersicht">
         <div class="stat"><span id="regions-count" class="stat-number">–</span><span class="stat-label">Gebiete</span></div>
         <div class="stat"><span id="results-count" class="stat-number">–</span><span class="stat-label">mit Parteiergebnis</span></div>
       </section>
 
-      <button id="retry" hidden>Erneut versuchen</button>
+
       <section class="legend" aria-label="Kartenlegende">
         <h2>Legende</h2>
-        <p>Stimmenanteil der ausgewählten Partei</p>
-        <div class="legend-row"><i style="background:#eff6ff"></i> 0 bis unter 5 %</div>
-        <div class="legend-row"><i style="background:#cfe4ff"></i> 5 bis unter 10 %</div>
-        <div class="legend-row"><i style="background:#a5c9f5"></i> 10 bis unter 15 %</div>
-        <div class="legend-row"><i style="background:#76a8e8"></i> 15 bis unter 20 %</div>
-        <div class="legend-row"><i style="background:#4485d1"></i> 20 bis unter 30 %</div>
-        <div class="legend-row"><i style="background:#1b5baf"></i> 30 % und mehr</div>
-        <div class="legend-row"><i style="background:#d7dce2"></i> Kein Parteiergebnis</div>
+        <p>Die Klassengrenzen erscheinen mit den Ergebnissen.</p>
       </section>
 
       <div class="sidebar-bottom" hidden>
         <p><strong>Datenquelle:</strong> Die Bundeswahlleiterin, Bundestagswahl 2025 (endgültiges Ergebnis).</p>
         <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Originaldaten und Hinweise zur Nutzung</a>
-        <p class="hint">Kartendarstellung im Aufbau · Datenlizenz Deutschland – Namensnennung 2.0</p>
+        <p class="hint">Version 3.1 · Datenlizenz Deutschland – Namensnennung 2.0</p>
       </div>
     </aside>
     <main class="map-section">
-      <div id="status" class="map-status" role="status" aria-live="polite">Karte wird vorbereitet …</div>
+      <div class="map-status"><div id="status" role="status" aria-live="polite">Karte wird vorbereitet …</div>
+        <button id="retry" hidden>Erneut versuchen</button>
+      </div>
       <div id="map" aria-label="Interaktive Karte der Wahlgebiete"></div>
       <button id="reset-map" type="button" class="reset-map">Gesamtes Wahlgebiet</button>
     </main>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="./config.js"></script>
-  <script src="./app.js?v=2" defer></script>
+  <script>
+  // Election Atlas 3.1 · gemeinsamer Stand für Karte, Farben und Legende
+  (() => {
+    if (!window.L) {
+      document.getElementById('status').textContent='Leaflet konnte nicht geladen werden. Internetverbindung und Zugriff auf unpkg.com prüfen.';
+      const button=document.getElementById('retry');
+      button.hidden=false;
+      button.onclick=()=>location.reload();
+      return;
+    }
+/* Election Atlas: choropleth map from public Supabase Edge Function. */
+'use strict';
+
+const API_BASE = 'https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas';
+
+function endpoint(action, party = null) {
+  if (!API_BASE.startsWith('https://') || API_BASE.includes('DEIN-PROJEKT')) {
+    throw new Error('Bitte die Supabase-Funktions-URL in index.html prüfen.');
+  }
+  const url = new URL(API_BASE);
+  url.searchParams.set('action', action);
+  if (action !== 'elections') url.searchParams.set('layer', layer.value);
+  if (party !== null) url.searchParams.set('party', party);
+  return url.toString();
+}
+
+const partySelect = document.getElementById('party-select');
+const statusEl = document.getElementById('status');
+const regionsCountEl = document.getElementById('regions-count');
+const resultsCountEl = document.getElementById('results-count');
+const resetMapButton = document.getElementById('reset-map');
+
+const map = L.map('map', { zoomControl: false, preferCanvas: false, renderer: L.svg({ padding: 0.25 }) }).setView([51.15, 10.25], 6);
+L.control.zoom({ position: 'topright' }).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap-Mitwirkende</a>',
+  maxZoom: 18
+}).addTo(map);
+
+let geojsonLayer = null;
+let dataBounds = null;
+let activeRequest = null;
+const numberFormat = new Intl.NumberFormat('de-DE');
+const pctFormat = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+
+function setStatus(message, isError = false) {
+  statusEl.textContent = message;
+  statusEl.classList.toggle('error', isError);
+}
+
+// PostgreSQL kann Zahlen auch als Text liefern. Fehlende Werte bleiben null.
+function parseShare(raw) {
+  if (typeof raw === 'string') {
+    const text = raw.trim();
+    if (!/^\d+(?:[.,]\d+)?$/.test(text)) return null;
+    raw = Number(text.replace(',', '.'));
+  }
+  return Number.isFinite(raw) && raw >= 0 && raw <= 100 ? raw : null;
+}
+
+// Nur Color Code Main aus german-party-color-codes.md verwenden.
+const mainColors = new Map([["SPD", "#E3000F"],
+  ["CDU", "#000000"],
+  ["CSU", "#0570C9"],
+  ["GRÜNE", "#1AA037"],
+  ["DIE LINKE", "#E3000F"],
+  ["FDP", "#FFEF00"],
+  ["AFD", "#0489DB"],
+  ["DIE PARTEI", "#B92837"],
+  ["PIRATEN", "#FE7400"],
+  ["FREIE WÄHLER", "#063E8F"],
+  ["ÖDP", "#EE7100"],
+  ["NPD", "#EB0019"],
+  ["BP", "#0080FF"],
+  ["REP", "#004385"],
+  ["SSW", "#00277E"],
+  ["DKP", "#E30018"],
+  ["LKR", "#FE8100"],
+  ["MLPD", "#ED0008"],
+  ["TIERSCHUTZPARTEI", "#002B6C"],
+  ["V-PARTEI³", "#93B90E"],
+  ["PRO DEUTSCHLAND", "#25457D"],
+  ["BÜSO", "#004B91"]]);
+const fallback = '#5D527D';
+const missing = '#BFCBD8';
+const zero = '#FFFFFF';
+const fixedCuts = [5, 10, 15, 20, 30];
+const labelNumber = new Intl.NumberFormat('de-DE',{maximumFractionDigits:4});
+const legend = document.querySelector('.legend');
+
+const mode = document.getElementById('class-mode');
+const preview = document.getElementById('preview');
+const hint = document.getElementById('filter-hint');
+let current = null;
+
+function partyKey(party) {
+  return String(party).trim().normalize('NFC').replace(/\s+/g,' ').toLocaleUpperCase('de-DE');
+}
+
+function countValue(raw) {
+  if (typeof raw === 'string') {
+    raw=raw.trim();
+    if (!/^\d+(?:\.0+)?$/.test(raw)) return null;
+    raw=Number(raw);
+  }
+  return Number.isSafeInteger(raw) && raw>=0 ? raw : null;
+}
+
+// Die absoluten Stimmen sind vorrangig. Kleine Anteile nicht auf 0 % runden.
+function shareForMap(p) {
+  const votes = countValue(p.stimmen), total = countValue(p.gueltige_stimmen);
+  if (votes!==null && total!==null) {
+    if (!total || votes>total) return null;
+    const value = votes*100/total;
+    return Number(value.toFixed(value<1 ? 4 : 2));
+  }
+  const supplied = typeof p.prozent==='string' ? p.prozent.trim().replace(/\s*%$/, '') : p.prozent;
+  return parseShare(supplied);
+}
+
+// Helle Töne entstehen durch Weißbeimischung. Bei sehr hellem Gelb
+// wird die höchste Klasse zusätzlich abgedunkelt, damit sie lesbar bleibt.
+function ramp(main, count) {
+  const rgb = main.slice(1).match(/../g).map(v=>parseInt(v,16));
+  const bright = (rgb[0]*0.213+rgb[1]*0.715+rgb[2]*0.072)>185;
+  const anchor = bright && count>=4 ? count-2 : count-1;
+  return Array.from({length:count},(_,i)=>{
+    const amount = anchor===0 ? 1 : 0.18 + 0.82*i/anchor;
+    const channels = rgb.map(v=>i>anchor ? v*0.72 : 255+(v-255)*amount);
+    return '#'+channels.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase();
+  });
+}
+
+function makeScale(party, shares, method) {
+  const code = partyKey(party);
+  const main = mainColors.get(code) || fallback;
+  const values = shares.filter(v=>Number.isFinite(v) && v>0).sort((a,b)=>a-b);
+  const median = values.length ? (values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2 : 0;
+  const adaptive = method==='adaptive' || (method==='auto' && median<8);
+  let cuts = fixedCuts;
+  if (adaptive) {
+    // Gleiche Ergebnisse bleiben zusammen. Keine doppelten Grenzen bei Gleichständen.
+    const distinct = [...new Set(values)];
+    cuts = distinct.slice(1);
+    if (distinct.length>6) {
+      const proposed = [1,2,3,4,5].map(k=>values[Math.floor(k*values.length/6)]);
+      cuts = [...new Set(proposed)].filter(v=>v>values[0]);
+      if (cuts.length<2) cuts = [1,2,3,4,5].map(k=>distinct[Math.floor(k*distinct.length/6)]);
+    }
+  }
+  const colors = ramp(main,cuts.length+1);
+  function paint(value) {
+    if (!Number.isFinite(value)) return missing;
+    if (value===0) return zero;
+    return colors[cuts.filter(c=>value>=c).length];
+  }
+  return {colors,cuts,paint,adaptive,known:mainColors.has(code),values};
+}
+
+// Die Vorschau zeigt sofort die Zielfarbe. Die Legende gehört zur sichtbaren Karte.
+function showRamp(party, colors) {
+  preview.replaceChildren();
+  for (const color of colors) {
+    const chip=document.createElement('span');
+    chip.style.backgroundColor=color;
+    preview.append(chip);
+  }
+  const main=mainColors.get(partyKey(party));
+  hint.textContent=party+' · '+(main ? 'Parteifarbe '+main : 'Ersatzfarbe '+fallback);
+}
+
+function drawLegend(party,scale,caption) {
+  const heading=document.createElement('h2');
+  heading.textContent=party+' · '+caption;
+  const info=document.createElement('p');
+  info.textContent=(scale.adaptive ? 'Angepasste Klassen je Auswahl. Farbintensität nur innerhalb dieser Ansicht vergleichen.' :
+    'Feste Grenzen für den Vergleich der Stimmenanteile.') + (scale.known?'':' Ersatzfarbe für fehlenden Farbcode.');
+  legend.replaceChildren(heading,info);
+  const row=(color,label)=>{
+    const line=document.createElement('div'),chip=document.createElement('i');
+    line.className='legend-row';
+    chip.style.backgroundColor=color;
+    line.append(chip,' '+label);
+    legend.append(line);
+  };
+  const n=v=>labelNumber.format(v);
+  row(zero,'0 %');
+  const {cuts,colors,values}=scale;
+  if (values.length) colors.forEach((color,i)=>{
+    const lo=i ? n(cuts[i-1]) : 'über 0';
+    const label=cuts.length===0 ? n(values[0])+' %' :
+      i<cuts.length ? lo+' bis unter '+n(cuts[i])+' %' : 'ab '+lo+' %';
+    row(color,label);
+  });
+  row(missing,'Nicht angetreten / keine Angabe');
+}
+
+function buildPopup(properties) {
+  const root = document.createElement('div');
+  const heading = document.createElement('h3');
+  heading.className = 'popup-title';
+  heading.textContent = `${properties.wahlkreis_nr} · ${properties.wahlkreis_name}`;
+  root.appendChild(heading);
+
+  const dl = document.createElement('dl');
+  dl.className = 'popup-details';
+  const rows = [
+    ['Partei', properties.partei],
+    ['Stimmen', properties.stimmen === null ? 'Keine Angabe' : numberFormat.format(properties.stimmen)],
+    ['Gültige Stimmen', properties.gueltige_stimmen === null ? 'Keine Angabe' : numberFormat.format(properties.gueltige_stimmen)],
+    ['Anteil', properties.prozent === null ? 'Nicht angetreten / keine Angabe' : `${pctFormat.format(properties.prozent)} %`]
+  ];
+  for (const [label, value] of rows) {
+    const dt = document.createElement('dt');
+    dt.textContent = label;
+    const dd = document.createElement('dd');
+    dd.textContent = value;
+    dl.append(dt, dd);
+  }
+  root.appendChild(dl);
+  return root;
+}
+
+async function getJSON(url, signal) {
+  const response = await fetch(url, { signal, headers: { Accept: 'application/json' } });
+  let body;
+  try { body = await response.json(); } catch { throw new Error(`Ungültige Serverantwort (HTTP ${response.status}).`); }
+  if (!response.ok) throw new Error(body.error || `Serverfehler HTTP ${response.status}`);
+  return body;
+}
+
+
+const byId=id=>document.getElementById(id);
+const kind=byId('kind'), year=byId('year'), election=byId('election'), layer=byId('layer');
+const retry=byId('retry');
+const types={BT:'Bundestagswahl',LT:'Landtagswahl',EU:'Europawahl',EP:'Europawahl',KW:'Kommunalwahl',LR:'Landratswahl',AGH:'Abgeordnetenhauswahl'};
+const ballots={second:'Zweitstimmen',first:'Erststimmen',single:'Stimmen',list:'Listenstimmen'};
+const levels={bundestagswahlkreis:'Bundestagswahlkreise',landtagswahlkreis:'Landtagswahlkreise',gemeinde:'Gemeinden',kreis:'Kreise'};
+let catalog=[], lastLayer='', preferred='SPD';
+
+function fill(select,items,choice) {
+  const values=new Map(items);
+  select.replaceChildren(...Array.from(values,([value,text])=>new Option(text,value)));
+  if(values.has(choice)) select.value=choice;
+  select.disabled=values.size<2;
+  if(select===election) select.parentElement.hidden=values.size<2;
+  select.title=select.selectedOptions[0]?.textContent || "";
+}
+
+// Jedes Menü grenzt das nächste ein. Die ID trennt auch gleichzeitige Wahlen.
+function filter(changed) {
+  if(!changed) fill(kind,catalog.map(x=>[x.kind,types[x.kind]||x.kind]),'BT');
+  let rows=catalog.filter(x=>x.kind===kind.value);
+  if(!changed || changed===kind) fill(year,rows.map(x=>[x.day.slice(0,4),x.day.slice(0,4)]),year.value);
+  rows=rows.filter(x=>x.day.startsWith(year.value));
+  if(!changed || changed===kind || changed===year)
+    fill(election,rows.map(x=>[x.election,x.title+' · '+x.day.split('-').reverse().join('.')+' · '+x.boundary]),election.value);
+  rows=rows.filter(x=>x.election===election.value);
+  if(changed!==layer) fill(layer,rows.map(x=>[x.id,(ballots[x.ballot]||x.ballot)+' · '+(levels[x.level_code]||x.level_code)+' · '+x.boundary+' · Runde '+x.round_no]),
+    rows.find(x=>x.ballot==='second' && x.round_no==='1')?.id);
+  const x=rows.find(x=>x.id===layer.value);
+  byId('atlas-title').textContent=(types[x.kind]||x.kind)+' '+year.value;
+  document.querySelector('.lead').textContent=[...new Set([x.title, x.day.split('-').reverse().join('.'),x.boundary])].join(' · ');
+  document.querySelector('.sidebar-bottom').hidden=!(x.kind==='BT' && x.day==='2025-02-23' && x.boundary==='DE-BTW-2025');
+  document.title='Election Atlas · '+byId('atlas-title').textContent;
+  load(true);
+}
+
+// Große GeoJSON-Daten in Blöcken lesen. Der sichtbare Fortschritt unterscheidet
+// eine laufende Übertragung von einem abgebrochenen Datenabruf.
+async function fetchMap(url, signal, message) {
+  const response = await fetch(url,{signal,headers:{Accept:'application/json'}});
+  if (!response.ok) {
+    const body = await response.json().catch(()=>({}));
+    throw new Error(body.error || 'Serverfehler HTTP '+response.status+'.');
+  }
+  if (!response.body?.getReader) return response.json();
+  const reader=response.body.getReader(), decoder=new TextDecoder();
+  const parts=[];
+  let bytes=0, shown=0;
+  while (true) {
+    const {value,done}=await reader.read();
+    if (signal.aborted) throw new Error('Datenabruf beendet.');
+    if (done) break;
+    bytes+=value.byteLength;
+    parts.push(decoder.decode(value,{stream:true}));
+    if (bytes-shown>=250000) {
+      statusForSelection(message+' '+(bytes/1e6).toFixed(1).replace('.',',')+' MB empfangen.');
+      shown=bytes;
+    }
+  }
+  parts.push(decoder.decode());
+  return JSON.parse(parts.join(''));
+}
+
+// Kleine Ergebnistabellen für einen erneuten Parteiwechsel fünf Minuten behalten.
+// Alle Parteien derselben Ebene teilen sich dieselben Wahlkreisgeometrien.
+let cachedLayer = '';
+let shapes = new Map();
+const savedResults = new Map();
+function readResults(id, party) {
+  const saved = savedResults.get(party);
+  if (cachedLayer !== id || !saved || Date.now()-saved.at >= 300000) return null;
+  return {
+    type:'FeatureCollection', metadata:saved.metadata,
+    features:saved.rows.map(({id,properties})=>({type:'Feature',id,properties,geometry:shapes.get(id)}))
+  };
+}
+
+function rememberResults(id,party,collection) {
+  if (id!==cachedLayer) {
+    savedResults.clear();
+    cachedLayer=id;
+    shapes=new Map();
+  }
+  const rows=collection.features.map(f=>{
+    shapes.set(f.id,f.geometry);
+    return {id:f.id,properties:f.properties};
+  });
+  savedResults.set(party,{at:Date.now(),rows,metadata:collection.metadata});
+}
+
+function statusForSelection(message,error=false) {
+  const suffix=current ? ' Weiter sichtbar: '+current.caption+'.' : '';
+  setStatus(message+suffix,error);
+}
+
+function showResults(collection,party,selection) {
+  const shares=collection.features.map(f=>f.properties.prozent);
+  const caption=(ballots[selection.ballot]||selection.ballot)+' · '+selection.day.split('-').reverse().join('.');
+  const data = {
+    party, caption:party+' · '+caption+' · '+selection.boundary+' · Runde '+selection.round_no,
+    scale:makeScale(party,shares,mode.value),shares
+  };
+
+  // Leaflet legt für jeden Wahlkreis einen eigenen SVG-Pfad mit expliziter Füllung an.
+  const style = feature => ({
+    stroke:true, color:'#64748b', weight:0.65, opacity:0.85,
+    fill:true, fillColor:data.scale.paint(feature.properties.prozent), fillOpacity:1
+  });
+  const next=L.geoJSON(collection,{
+    style,
+    onEachFeature(feature, polygon) {
+      polygon.bindPopup(()=>buildPopup(feature.properties));
+      polygon.on({
+        mouseover:()=>polygon.setStyle({weight:2,color:'#213549'}),
+        mouseout:()=>polygon.setStyle(style(feature))
+      });
+    }
+  });
+  // Auch bei abweichenden CSS-Vorgaben die konkrete Füllfarbe direkt am Pfad setzen.
+  function applyFills() {
+    next.eachLayer(polygon=>{
+      const path=polygon.getElement?.();
+      if (path && path.style.setProperty) {
+        path.style.setProperty('fill',data.scale.paint(polygon.feature.properties.prozent),'important');
+        path.style.setProperty('fill-opacity','1','important');
+      }
+    });
+  }
+  const bounds=next.getBounds();
+  if (!bounds.isValid()) throw new Error('Die Wahlgebiete enthalten keine darstellbaren Flächen.');
+
+  // Kein Leeren der Karte während des Downloads. Die nächste Ebene muss fertig sein.
+  try {
+    next.addTo(map);
+    applyFills();
+    if (selection.id!==lastLayer) map.fitBounds(bounds,{padding:[14,14],maxZoom:14,animate:false});
+  } catch (error) {
+    map.removeLayer(next);
+    throw error;
+  }
+  if (geojsonLayer) map.removeLayer(geojsonLayer);
+  geojsonLayer=next;
+  lastLayer=selection.id;
+  dataBounds=bounds;
+  data.update=()=>{
+    data.scale=makeScale(party,shares,mode.value);
+    next.setStyle(style);
+    applyFills();
+    drawLegend(party,data.scale,caption);
+    showRamp(party,data.scale.colors);
+  };
+  current=data;
+  showRamp(party,data.scale.colors);
+  drawLegend(party,data.scale,caption);
+  const count=shares.filter(value=>Number.isFinite(value)).length;
+  regionsCountEl.textContent=numberFormat.format(shares.length);
+  resultsCountEl.textContent=numberFormat.format(count);
+  const absent=collection.metadata.missing;
+  setStatus(party+' · '+(ballots[selection.ballot]||selection.ballot)+' · '+count+' von '+shares.length+
+    ' Gebieten mit Ergebnissen.'+(absent?' Ohne Geometrie: '+absent+'.':''));
+}
+
+mode.onchange=()=>current?.update();
+
+async function load(refresh) {
+  activeRequest?.abort();
+  const controller=new AbortController();
+  activeRequest=controller;
+  const {signal}=controller;
+  const selection=catalog.find(x=>x.id===layer.value);
+  const timer=setTimeout(()=>controller.abort(),60000);
+  retry.hidden=true;
+  mode.disabled=true;
+  statusEl.setAttribute('aria-busy','true');
+  try {
+    if (!selection) throw new Error('Bitte eine gültige Wahl auswählen.');
+    if (refresh) {
+      fill(partySelect,[]);
+      statusForSelection('Parteien werden geladen.');
+      const {parties}=await getJSON(endpoint('parties'),signal);
+      if (activeRequest!==controller) return;
+      if (!parties?.length) throw new Error('Keine Parteien verfügbar.');
+      fill(partySelect,parties.map(p=>[p,p]),preferred);
+    }
+    const party=partySelect.value;
+    showRamp(party,ramp(mainColors.get(partyKey(party))||fallback,6));
+    const message='Lade '+party+' · '+(ballots[selection.ballot]||selection.ballot)+' …';
+    statusForSelection(message);
+    const saved=readResults(selection.id,party);
+    const collection=saved || await fetchMap(endpoint('results',party),signal,message);
+    if (activeRequest!==controller) return;
+    if (collection.metadata?.id!==selection.id || !collection.features?.length ||
+        (collection.metadata.partei && collection.metadata.partei!==party))
+      throw new Error('Die Ergebnisse passen nicht zur Auswahl.');
+    if (!saved) {
+      for (const {properties:p} of collection.features) {
+        p.prozent=shareForMap(p);
+        p.stimmen=countValue(p.stimmen);
+        p.gueltige_stimmen=countValue(p.gueltige_stimmen);
+      }
+    }
+    if (!collection.features.some(f=>Number.isFinite(f.properties.prozent)))
+      throw new Error('Für '+party+' kam kein gültiger Stimmenanteil an.');
+    showResults(collection,party,selection);
+    if (!saved) rememberResults(selection.id,party,collection);
+    mode.disabled=false;
+  } catch(error) {
+    if (activeRequest!==controller) return;
+    retry.hidden=false;
+    const message=signal.aborted?'Zeitüberschreitung beim Abruf der Wahldaten.':
+      error instanceof TypeError ? 'Kartendaten konnten nicht geladen oder dargestellt werden. '+error.message : error.message;
+    statusForSelection(message,true);
+  } finally {
+    clearTimeout(timer);
+    if (activeRequest===controller) statusEl.setAttribute('aria-busy','false');
+  }
+}
+
+async function start(){
+  retry.hidden=true;
+  mode.disabled=true;
+  statusEl.setAttribute('aria-busy','true');
+  setStatus('Wahlverzeichnis wird geladen …');
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),30000);
+  try {
+    const data=await getJSON(endpoint('elections'),controller.signal);
+    if(!data.elections?.length) throw new Error('Keine kartierbaren Wahlen gefunden.');
+    catalog=data.elections;
+    filter(null);
+  } catch(error) {
+    setStatus('Wahlverzeichnis nicht verfügbar. '+error.message,true);
+    statusEl.setAttribute('aria-busy','false');
+    document.querySelector('.lead').textContent='Bitte Verbindung zu Supabase prüfen.';
+    retry.hidden=false;
+  } finally {clearTimeout(timer);}
+}
+for(const control of [kind,year,election,layer]) {
+  control.onchange=()=>{
+    control.title=control.selectedOptions[0]?.textContent || '';
+    filter(control);
+  };
+}
+partySelect.onchange=()=>{partySelect.title=partySelect.value;preferred=partySelect.value;load(false);};
+retry.onclick=()=>catalog.length?load(!partySelect.value):start();
+resetMapButton.onclick=()=>{if(dataBounds?.isValid()) map.fitBounds(dataBounds,{padding:[14,14],maxZoom:14});};
+start();
+
+  })();
+  </script>
 </body>
 </html>
