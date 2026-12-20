@@ -52,3 +52,25 @@ select:disabled { background:#eff2f5; color:#687788; }
   .map-section { min-height:60vh; height:65vh; }
   .map-status { top:12px; max-width:calc(100% - 90px); }
 }
+.field {margin:0 0 12px;min-width:0}
+.field label {display:block;margin-bottom:5px}
+.sidebar {min-width:0;overflow-wrap:anywhere}
+select {text-overflow:ellipsis}
+select:disabled {color:#394e64;opacity:1}
+h1 {font-size:26px;margin-top:12px}
+#retry {padding:10px;background:#215b94;color:white;border:0;border-radius:6px;cursor:pointer}
+@media(min-width:781px){
+ .sidebar {height:100dvh;overflow-y:auto;padding-top:16px}
+ .map-section {height:100dvh;min-height:0}
+}
+@media(max-width:780px){
+ .sidebar-bottom:not([hidden]) {display:block;padding-top:0}
+ .sidebar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+ .sidebar>* {grid-column:1/-1}
+ .field:has(#kind),.field:has(#year) {grid-column:auto}
+ .legend,.sidebar-bottom,.stats {order:2}
+ .sidebar {display:contents}
+ .app-shell {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;column-gap:10px}
+ .map-section {grid-column:1/-1;height:58dvh;min-height:330px;margin:0 -14px}
+ .legend {margin-top:10px}
+}

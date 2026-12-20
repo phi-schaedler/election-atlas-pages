@@ -3,33 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Election Atlas – interaktive Karte der Bundestagswahl 2025 nach Wahlkreisen">
-  <title>Election Atlas · Bundestagswahl 2025</title>
+  <meta name="description" content="Election Atlas – interaktive Karte deutscher Wahlergebnisse">
+  <title>Election Atlas</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-labelledby="atlas-title">
       <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span> ELECTION ATLAS</div>
-      <h1 id="atlas-title">Bundestagswahl <span>2025</span></h1>
-      <p class="lead">Amtliche Zweitstimmenergebnisse nach Bundestagswahlkreis.</p>
+      <h1 id="atlas-title">Wahlatlas</h1>
+      <p class="lead">Verfügbare Wahlen werden geladen …</p>
 
-      <div class="separator"></div>
+      <div class="field"><label class="form-label" for="kind">Wahltyp</label><select disabled id="kind"></select></div>
+      <div class="field"><label class="form-label" for="year">Wahljahr</label><select disabled id="year"></select></div>
+      <div class="field"><label class="form-label" for="election">Wahl und Gebiet</label><select disabled id="election"></select></div>
+      <div class="field"><label class="form-label" for="layer">Stimmenart und Gebietsebene</label><select disabled id="layer"></select></div>
       <label for="party-select" class="form-label">Partei auswählen</label>
       <select id="party-select" disabled aria-describedby="filter-hint">
         <option>Parteien werden geladen …</option>
       </select>
-      <p id="filter-hint" class="hint">Die Wahlkreise werden automatisch neu eingefärbt.</p>
+      <p id="filter-hint" class="hint">Die Gebiete werden automatisch neu eingefärbt.</p>
 
       <section class="stats" aria-label="Datenübersicht">
-        <div class="stat"><span id="regions-count" class="stat-number">–</span><span class="stat-label">Wahlkreise</span></div>
+        <div class="stat"><span id="regions-count" class="stat-number">–</span><span class="stat-label">Gebiete</span></div>
         <div class="stat"><span id="results-count" class="stat-number">–</span><span class="stat-label">mit Parteiergebnis</span></div>
       </section>
 
+      <button id="retry" hidden>Erneut versuchen</button>
       <section class="legend" aria-label="Kartenlegende">
         <h2>Legende</h2>
-        <p>Zweitstimmenanteil der ausgewählten Partei</p>
+        <p>Stimmenanteil der ausgewählten Partei</p>
         <div class="legend-row"><i style="background:#eff6ff"></i> 0 bis unter 5 %</div>
         <div class="legend-row"><i style="background:#cfe4ff"></i> 5 bis unter 10 %</div>
         <div class="legend-row"><i style="background:#a5c9f5"></i> 10 bis unter 15 %</div>
@@ -39,7 +43,7 @@
         <div class="legend-row"><i style="background:#d7dce2"></i> Kein Parteiergebnis</div>
       </section>
 
-      <div class="sidebar-bottom">
+      <div class="sidebar-bottom" hidden>
         <p><strong>Datenquelle:</strong> Die Bundeswahlleiterin, Bundestagswahl 2025 (endgültiges Ergebnis).</p>
         <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Originaldaten und Hinweise zur Nutzung</a>
         <p class="hint">Kartendarstellung im Aufbau · Datenlizenz Deutschland – Namensnennung 2.0</p>
@@ -47,12 +51,12 @@
     </aside>
     <main class="map-section">
       <div id="status" class="map-status" role="status" aria-live="polite">Karte wird vorbereitet …</div>
-      <div id="map" aria-label="Interaktive Karte der Bundestagswahlkreise 2025"></div>
-      <button id="reset-map" type="button" class="reset-map">Deutschland anzeigen</button>
+      <div id="map" aria-label="Interaktive Karte der Wahlgebiete"></div>
+      <button id="reset-map" type="button" class="reset-map">Gesamtes Wahlgebiet</button>
     </main>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./config.js"></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=2" defer></script>
 </body>
 </html>
