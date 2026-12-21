@@ -1,7 +1,7 @@
 # Election Atlas – Bundestagswahlen auf der Karte
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
-**Dokumentierter Stand 21.12.2026** · Deutschland · 2017, 2021 und 2025 · 299 Wahlkreise pro Wahl
+**Dokumentierter Stand 21.12.2026** · Deutschland · 2013, 2017, 2021 und 2025 · 299 Wahlkreise pro Wahl
 
 [Hauptkarte](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/index.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
@@ -13,8 +13,8 @@ Die Ergebnisse sind aggregierte Gebietsdaten. Die Karte zeigt weder individuelle
 
 | Bereich | Umgesetzt | Derzeitige Grenze |
 | --- | --- | --- |
-| Einzelwahlen | Bundestagswahlen 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
-| Zeitvergleich | 2017 → 2021 und 2021 → 2025, Schieberegler und Differenzkarte | Kein direkter Vergleich 2017 → 2025 |
+| Einzelwahlen | Bundestagswahlen 2013, 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
+| Zeitvergleich | 2013 → 2017, 2017 → 2021 und 2021 → 2025, Schieberegler und Differenzkarte | Kein direkter Vergleich 2017 → 2025 |
 | Datenbank | PostgreSQL und PostGIS bei Supabase, Zugriff über die Edge Function election-atlas | Kein öffentliches Schreib- oder Importformular |
 | Hauptkarte | Eingebetteter Datenstand und optionale Aktualisierung zur Laufzeit | Neue Wahljahre erfordern auch eine Anpassung der Hauptkarte |
 | Register | Dynamische Auswahl aus dem veröffentlichten Datenkatalog | Benötigt eine Freigabe für Supabase und eine Verbindung |
@@ -36,11 +36,12 @@ Die Links oben führen zum veröffentlichten Projekt. Dieses Paket dokumentiert 
 
 | Wahl | Datenstand im Projekt | Einzelkarte | Als Vorwahl |
 | --- | --- | --- | --- |
+| 22.09.2013 | Endgültiges Ergebnis | Grenzen 2013 | Umgerechnet auf 2017 |
 | 24.09.2017 | Endgültig, Stand 06.10.2017 | Grenzen 2017 | Umgerechnet auf 2021 |
 | 26.09.2021 | Einschließlich Teilwiederholung in Berlin vom 11.02.2024, Stand 23.02.2024 | Grenzen 2021 | Umgerechnet auf 2025 |
 | 23.02.2025 | Endgültig, Stand 14.03.2025 | Grenzen 2025 | Noch kein Folgejahr |
 
-Der am 21.12.2026 abgerufene Katalog meldete sechs Kombinationen aus Wahljahr und Stimmenart mit jeweils 299 Gebieten. Das sind sechs Ansichten derselben drei Wahlen. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
+Die Hauptkarte enthält vier Wahljahre. Das Register zeigt 2013 nach Freigabe der geprüften Datensätze bt13 und bt13_g17 in Supabase. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
 
 **Warum die Gebietsstände wichtig sind.** Ein Wahlkreis kann bei gleicher Nummer andere Gemeinden enthalten. Die Einzelansicht verwendet die damalige Abgrenzung. Der Vergleich arbeitet für beide Jahre auf den Grenzen der späteren Wahl. Dafür werden die amtlich umgerechneten Vorwahlwerte aus der Spalte `VorpAnzahl` verwendet. Bei einzelnen Wahlvorschlägen enthalten diese Daten nur einen Sammelwert „Übrige“. Eine getrennte Veränderung lässt sich daraus nicht herleiten.
 
@@ -79,10 +80,12 @@ Der Wert von `layer` kommt aus der Katalog-ID und wird per URLSearchParams kodie
 
 Die Projektimporte trennen Wahlereignisse (`registry.wm_elections`), Gebiete mit Geometrien (`wm_regions`), Datensätze und Freigabe (`wm_sets`), Wahlberechtigte und Wählende (`wm_participation`), gültige und ungültige Stimmen (`wm_totals`), Einzelwerte (`wm_votes`) und Vergleichspaare (`wm_pairs`). Die API beschreibt ihren Speicher als `registry.wm`. Grundlage dieser Beschreibung sind die Projektimporte und der öffentliche Katalog. Ein administrativer Datenbankabzug ist nicht enthalten.
 
-Für den nächsten Import, etwa die BTW 2013, sind folgende Arbeitsschritte vorgesehen.
+Das private Python-Importprofil für 2013 prüft beide Gebietsstände, die 16 Landessummen, die Bundeswerte und die Geometrien. Die Datenbankprobe nutzt einen Rollback. Import und Freigabe erfolgen separat.
+
+Für den nächsten Import, etwa die BTW 2009, sind folgende Arbeitsschritte vorgesehen.
 
 1. Amtliche Ergebnisse, Grenzen und Lizenzangaben sichern. Veröffentlichungsstand, Korrekturen und Gebietskennungen festhalten.
-2. Historischen Originalstand und eine gegebenenfalls verfügbare Umrechnung auf 2017 getrennt normalisieren. Parteien, Einzelbewerbungen, Sammelpositionen und fehlende Werte prüfen.
+2. Historischen Originalstand und eine gegebenenfalls verfügbare Umrechnung auf 2013 getrennt normalisieren. Parteien, Einzelbewerbungen, Sammelpositionen und fehlende Werte prüfen.
 3. Geometrien in PostGIS validieren, für das Web vereinfachen und als GeoJSON in WGS84 ausgeben. Stimmen je Gebiet und Stimmenart gegen amtliche Summen prüfen.
 4. Zunächst unveröffentlicht importieren. Abdeckung, Duplikate und Vergleichbarkeit prüfen. Erst dann Datensätze und zulässige Vergleichspaare freigeben.
 5. Katalog, Parteienliste und Stichproben im Register kontrollieren. Für die Hauptkarte zusätzlich Jahresauswahl, Paarlogik, Prüfregeln und eingebettete Daten aktualisieren.
@@ -121,9 +124,11 @@ python -m http.server 8000 --bind 127.0.0.1
 
 **Veröffentlichung.** Zuerst die Verantwortlichkeit und Anbieterangaben bestätigen. Dann die vier HTML-Dateien im bestehenden Pages-Verzeichnis gemeinsam aktualisieren. README.md im Repository-Stamm ablegen. Nach dem Deployment in einem neuen Browserprofil testen. Keine Datenbankpasswörter, Service-Role-Schlüssel, privaten Backups oder Rohdaten mit Zugangsdaten veröffentlichen.
 
-**Abnahmetest.** Im Netzwerkmonitor die Protokollierung aktivieren und die Seite frisch öffnen. Vor jeder Freigabe und nach Ablehnung dürfen keine Anfragen an Supabase, terrestris oder OSM erscheinen. Dienste einzeln zulassen. Karte verschieben, den Hintergrund wechseln und erneut widerrufen. Den Status für alle drei Wahljahre, beide Stimmenarten und beide Vergleichspaare prüfen. Im Register die Abdeckung kontrollieren. Impressum und Datenschutz müssen ohne Freigabe erreichbar sein.
+**Abnahmetest.** Im Netzwerkmonitor die Protokollierung aktivieren und die Seite frisch öffnen. Vor jeder Freigabe und nach Ablehnung dürfen keine Anfragen an Supabase, terrestris oder OSM erscheinen. Dienste einzeln zulassen. Karte verschieben, den Hintergrund wechseln und erneut widerrufen. Den Status für alle vier Wahljahre, beide Stimmenarten und alle drei Vergleichspaare prüfen. Im Register die Abdeckung kontrollieren. Impressum und Datenschutz müssen ohne Freigabe erreichbar sein.
 
 ## Quellen und Abgabeumfang
+
+- [Ergebnisse 2013](https://www.bundeswahlleiterin.de/bundestagswahlen/2013/ergebnisse.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2013](https://www.bundeswahlleiterin.de/bundestagswahlen/2013/wahlkreiseinteilung/downloads.html), © Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2012, Wahlkreiskarte für die Wahl zum 18. Deutschen Bundestag. Grundlage der Geoinformationen © Geobasis-DE / BKG (2011). Bearbeitung für Election Atlas, Transformation nach WGS84.
 
 - Die Bundeswahlleiterin bzw. der Bundeswahlleiter, Wiesbaden. [Ergebnisse 2017](https://www.bundeswahlleiterin.de/bundestagswahlen/2017/ergebnisse.html), [2021](https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse.html), [2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html). Aufbereitung, Prozentwerte und kartographische Darstellung im Projekt. [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0).
 - Wahlkreiskarten und jeweilige Geobasisnachweise für [2017](https://www.bundeswahlleiterin.de/bundestagswahlen/2017/wahlkreiseinteilung/downloads.html), [2021](https://www.bundeswahlleiterin.de/bundestagswahlen/2021/wahlkreiseinteilung/downloads.html) und [2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung/downloads.html). Vollständige Quellen im Dialog „Quellen & Hinweise“.
