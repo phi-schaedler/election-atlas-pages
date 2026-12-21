@@ -783,14 +783,53 @@ h1 {font-size:26px;margin-top:12px}
 .sidebar .ea-project+h1{margin-top:12px}
 @media(max-width:780px){.ea-project{padding:2px 14px}.sidebar .ea-project{margin:4px 0 0}.ea-project a{min-height:34px}}
 </style>
+<style>
+html:has(#ea-consent[open]){overflow:hidden}
+.ea-project{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding-block:6px;align-items:center}
+.ea-project span{grid-column:1/-1;color:#405675}
+.ea-project a,.ea-project button,[data-ea-open]{text-align:left;color:#114ea7;text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer;font:600 12px/1.5 system-ui;padding:0;min-height:27px}
+.ea-project button:focus-visible,#ea-consent :focus-visible{outline:3px solid #65a2ee;outline-offset:3px}
+.sidebar .ea-project{padding-block:6px}
+#ea-consent{box-sizing:border-box;width:min(510px,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;background:white;color:#142941;border:1px solid #d5e0ec;padding:24px;border-radius:17px;font:14px/1.46 system-ui,sans-serif;box-shadow:0 12px 64px #10284340;overscroll-behavior:contain;overflow:auto}
+#ea-consent::backdrop{background:rgba(13,31,53,.54)}
+#ea-consent .ea-kicker{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#1153bb}
+#ea-consent h2{margin:9px 0 6px;font-size:23px;line-height:1.2;letter-spacing:-.6px}
+#ea-consent p{font-size:14px;color:#425870;margin:5px 0 11px;line-height:1.45}
+#ea-consent .ea-services{border:1px solid #d7e1ed;border-radius:11px;margin:15px 0;background:#f6f9fd}
+#ea-consent label{display:flex;gap:11px;cursor:pointer;padding:12px;font-size:13px;color:#425870;align-items:flex-start}
+#ea-consent label+label{border-top:1px solid #dae4ed}
+#ea-consent strong{display:block;color:#162d49;margin-bottom:3px;font-size:14px}
+#ea-consent input{width:19px;height:19px;flex-shrink:0;accent-color:#1153bb;margin:1px 0 0}
+#ea-consent .ea-fine,#ea-consent details p{font-size:12.5px;margin:7px 0}
+#ea-consent a,#ea-consent summary{font-weight:600;color:#114ea7;font-size:13px;cursor:pointer}
+#ea-consent summary{padding:4px 0}
+#ea-consent .ea-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 10px}
+#ea-consent button{width:auto;height:auto;float:none;border:1px solid #1753a9;background:#114ea7;color:white;cursor:pointer;font:600 14px/1.28 system-ui;border-radius:8px;padding:11px 5px}
+#ea-consent button:hover{background:#0b397d}
+#ea-consent #ea-save{grid-column:1/-1;background:white;color:#114ea7}
+#ea-consent #ea-save:hover{background:#edf5ff}
+.ea-links{text-align:center}
+#about [data-ea-open]{float:none;width:auto;height:auto;font-size:14px;text-decoration:underline;background:none;border-radius:0}
+#ea-imprint [data-ea-open]{font-size:14px}
+@media(max-width:780px){
+ .ea-project,.sidebar .ea-project{padding-block:4px;display:flex;gap:0 10px}
+ .ea-project span{flex-basis:100%}
+ #ea-consent{padding:16px}
+ #ea-consent h2{font-size:21px}
+ #ea-consent label{padding:9px 10px}
+ #ea-consent .ea-services{margin:10px 0}
+ #ea-consent button{font-size:13px}
+}
+</style>
+
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-labelledby="atlas-title">
       <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span> ELECTION ATLAS</div>
-<div class="ea-project"><span>Dies ist ein Studienprojekt</span><a href="./impressum.html">Impressum</a></div>
+<div class="ea-project"><span>Dies ist ein Studienprojekt</span><button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button><a href="./impressum.html">Impressum</a></div>
       <h1 id="atlas-title">Wahlatlas</h1>
-      <p class="lead">Verfügbare Wahlen werden geladen …</p>
+      <p class="lead">Verfügbare Wahlen werden geladen …</p><a id="ea-return" href="./index.html" style="font-size:13px;margin:0 0 12px;color:#114ea7">Zur Hauptkarte ohne Live-Daten</a>
 
       <div class="field"><label class="form-label" for="kind">Wahltyp</label><select disabled id="kind"></select></div>
       <div class="field"><label class="form-label" for="year">Wahljahr</label><select disabled id="year"></select></div>
@@ -867,6 +906,89 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  -->
+<dialog id="ea-consent" aria-labelledby="ea-heading" aria-describedby="ea-lead">
+ <div class="ea-kicker"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8 12 3 3 5-6"/></svg>Election Atlas · Datenschutz</div>
+ <h2 id="ea-heading">Cookies und externe Dienste</h2>
+ <p id="ea-lead">Du kannst die Wahlkarte mit den mitgelieferten Daten nutzen. Wähle, welche externen Dienste zusätzlich geladen werden dürfen.</p>
+ <div class="ea-services">
+  <label><input id="ea-db" type="checkbox" autocomplete="off"><span><strong>Live-Wahldaten · Supabase</strong>Ruft Wahlergebnisse und im Wahlregister auch Gebietsgrenzen ab. Das separate Register benötigt diese Verbindung.</span></label>
+  <label><input id="ea-tiles" type="checkbox" autocomplete="off"><span><strong>Hintergrundkarte · OpenStreetMap</strong>Lädt Kartenkacheln für den sichtbaren Ausschnitt. Die farbigen Wahlkreise funktionieren auch ohne Hintergrundkarte.</span></label>
+ </div>
+ <p class="ea-fine">Aktivierte Dienste erhalten deine IP-Adresse und Browserinformationen. Du kannst deine Auswahl jederzeit unter „Cookie-Einstellungen“ ändern oder widerrufen.</p>
+ <p class="ea-fine" id="ea-memory">Ein Cookie speichert deine Auswahl für 30 Tage. Der Wahlatlas setzt keine Werbe- oder Analyse-Cookies.</p>
+ <details><summary>Weitere Informationen</summary>
+ <p>GitHub Pages stellt die Website bereit. Dafür entsteht bereits beim Öffnen eine Verbindung zu GitHub. Die Abfrage hier betrifft die beiden optionalen Dienste. Suchbegriffe für Wahlkreise bleiben in der Hauptkarte im Browser.</p>
+ <p>Das Cookie <code>ea_services_v1</code> enthält nur die beiden Einstellungen. Auch eine Ablehnung wird gespeichert. Sind Cookies gesperrt, gilt die Auswahl nur für die geöffnete Seite.</p>
+ <p>Datenschutzhinweise der Anbieter<br><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> · <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
+ </details>
+ <div class="ea-actions">
+  <button type="button" id="ea-no">Alle ablehnen</button>
+  <button type="button" id="ea-yes">Alle erlauben</button>
+  <button type="button" id="ea-save">Auswahl speichern</button>
+ </div>
+ <div class="ea-links"><a href="./impressum.html">Impressum</a> · <a href="./index.html#quellen">Quellen</a></div>
+</dialog>
+<script>
+// Beide Karten verwenden dasselbe Cookie im Projektpfad. Unbekannte Werte geben nichts frei.
+const eaChoice=(()=>{
+ const get=id=>document.getElementById(id);
+ const modal=get('ea-consent'),db=get('ea-db'),tiles=get('ea-tiles');
+ const path=new URL('./',location.href).pathname;
+ const key='ea_services_v1=',web=/^https?:$/.test(location.protocol);
+ function read(){
+   if(!web)return null;
+   try{
+    const raw=document.cookie.split(/;\s*/).find(x=>x.startsWith(key))?.slice(key.length);
+    return /^[01]{2}$/.test(raw)?raw:null;
+   }catch{return null}
+ }
+ let choice=read(),temporary=false;
+ const allowed=()=>choice||'00';
+ function show(){
+  db.checked=allowed()[0]==='1';tiles.checked=allowed()[1]==='1';
+  modal.querySelector('details').open=false;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+ }
+ function notify(value){
+  const before=allowed();choice=value;
+  if(before!==allowed())window.dispatchEvent(new CustomEvent('ea-choice',{detail:before}));
+ }
+ function refresh(){
+  if(temporary||!web)return;
+  const now=read();
+  if(now===choice)return;
+  const wasOpen=modal.open;
+  notify(now);
+  if(wasOpen)show();
+ }
+ let channel;
+ if(web&&'BroadcastChannel' in window){
+  try{channel=new BroadcastChannel('ea-consent-v1:'+path);channel.onmessage=refresh}catch{}
+ }
+ function save(value){
+  if(web){
+   try{document.cookie=key+value+'; Max-Age=2592000; Path='+path+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch{}
+  }
+  temporary=read()!==value;
+  modal.close();notify(value);
+  if(!temporary)channel?.postMessage('changed');
+ }
+ get('ea-no').onclick=()=>save('00');
+ get('ea-yes').onclick=()=>save('11');
+ get('ea-save').onclick=()=>save((db.checked?'1':'0')+(tiles.checked?'1':'0'));
+ document.querySelectorAll('[data-ea-open]').forEach(btn=>btn.onclick=()=>{btn.closest('dialog')?.close();show()});
+ if(!web)get('ea-memory').textContent='Lokale Vorschau ohne Cookie. Die Auswahl gilt für diese Seite. Die Hauptkarte verwendet in der lokalen Datei immer die mitgelieferten Wahldaten.';
+ addEventListener('pageshow',refresh);
+ addEventListener('focus',refresh);
+ document.addEventListener('visibilitychange',refresh);
+ if(web)setInterval(refresh,30000);
+ // Escape verwirft Änderungen. Beim ersten Besuch bleiben dadurch beide Dienste aus.
+ if(!choice && !document.getElementById('ea-imprint') && location.hash!=='#quellen')show();
+ return {show,db:()=>allowed()[0]==='1',tiles:()=>allowed()[1]==='1'};
+})();
+</script>
+
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -911,12 +1033,11 @@ const background = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap-Mitwirkende</a>',
   maxZoom: 18
 });
-const toggle=document.createElement('button');
-toggle.textContent='OSM laden';toggle.className='reset-map';toggle.style.left='auto';toggle.style.right='14px';
-toggle.title='Hintergrundkarte von OpenStreetMap laden. Dabei erhält OpenStreetMap die IP-Adresse.';
-toggle.onclick=()=>{if(map.hasLayer(background)){background.remove();toggle.textContent='OSM laden'}else{background.addTo(map);toggle.textContent='OSM aus'}};
-document.querySelector('.map-section').append(toggle);
-
+function applyBackground(){
+ if(eaChoice.tiles())background.addTo(map);
+ else background.remove();
+}
+let listRequest;
 let geojsonLayer = null;
 let dataBounds = null;
 let activeRequest = null;
@@ -1102,6 +1223,7 @@ function buildPopup(properties) {
 }
 
 async function getJSON(url, signal) {
+  if(!eaChoice.db())throw new Error('Supabase ist deaktiviert.');
   const response = await fetch(url, { signal, headers: { Accept: 'application/json' } });
   let body;
   try { body = await response.json(); } catch { throw new Error(`Ungültige Serverantwort (HTTP ${response.status}).`); }
@@ -1148,6 +1270,7 @@ function filter(changed) {
 // Große GeoJSON-Daten in Blöcken lesen. Der sichtbare Fortschritt unterscheidet
 // eine laufende Übertragung von einem abgebrochenen Datenabruf.
 async function fetchMap(url, signal, message) {
+  if(!eaChoice.db())throw new Error('Supabase ist deaktiviert.');
   const response = await fetch(url,{signal,headers:{Accept:'application/json'}});
   if (!response.ok) {
     const body = await response.json().catch(()=>({}));
@@ -1274,6 +1397,7 @@ function showResults(collection,party,selection) {
 mode.onchange=()=>current?.update();
 
 async function load(refresh) {
+  if(!eaChoice.db())return;
   activeRequest?.abort();
   const controller=new AbortController();
   activeRequest=controller;
@@ -1328,14 +1452,18 @@ async function load(refresh) {
 }
 
 async function start(){
+  if(!eaChoice.db())return;
+  listRequest?.abort();
   retry.hidden=true;
   mode.disabled=true;
   statusEl.setAttribute('aria-busy','true');
   setStatus('Wahlverzeichnis wird geladen …');
   const controller=new AbortController();
+  listRequest=controller;
   const timer=setTimeout(()=>controller.abort(),30000);
   try {
     const data=await getJSON(endpoint('elections'),controller.signal);
+    if(!eaChoice.db()||listRequest!==controller)return;
     if(!data.elections?.length) throw new Error('Keine kartierbaren Wahlen gefunden.');
     catalog=data.elections;
     filter(null);
@@ -1355,7 +1483,35 @@ for(const control of [kind,year,election,layer]) {
 partySelect.onchange=()=>{partySelect.title=partySelect.value;preferred=partySelect.value;load(false);};
 retry.onclick=()=>catalog.length?load(!partySelect.value):start();
 resetMapButton.onclick=()=>{if(dataBounds?.isValid()) map.fitBounds(dataBounds,{padding:[14,14],maxZoom:14});};
-start();
+function setRegister(){
+  document.getElementById('ea-return').hidden=eaChoice.db();
+  if(eaChoice.db()){
+    document.querySelector('.lead').textContent='Verfügbare Wahlen werden geladen …';
+    start();return;
+  }
+  listRequest?.abort();listRequest=null;
+  activeRequest?.abort();activeRequest=null;
+  if(geojsonLayer)geojsonLayer.remove();
+  geojsonLayer=null;dataBounds=null;current=null;lastLayer='';cachedLayer='';
+  savedResults.clear();shapes.clear();catalog=[];
+  for(const control of [kind,year,election,layer,partySelect]){
+    control.replaceChildren(new Option('Supabase deaktiviert',''));control.disabled=true;
+  }
+  document.getElementById('atlas-title').textContent='Wahlregister';
+  document.querySelector('.lead').textContent='Das Register benötigt Supabase. Du kannst den Dienst in den Cookie-Einstellungen erlauben oder die Hauptkarte ohne externe Dienste nutzen.';
+  regionsCountEl.textContent=resultsCountEl.textContent='–';
+  document.querySelector('.legend').textContent='';
+  document.getElementById('preview').replaceChildren();
+  document.getElementById('filter-hint').textContent='';
+  document.querySelector('.sidebar-bottom').hidden=false;
+  retry.hidden=true;mode.disabled=true;statusEl.setAttribute('aria-busy','false');
+  setStatus('Live-Wahldaten deaktiviert');
+}
+window.addEventListener('ea-choice',e=>{
+  applyBackground();
+  if((e.detail[0]==='1')!==eaChoice.db())setRegister();
+});
+applyBackground();setRegister();
 
   })();
   </script>
