@@ -775,11 +775,20 @@ pre{white-space:pre-wrap;font-size:11px}
 #pairRow .switch button{font-size:13px}
 @media(max-width:760px){#settings{grid-template-columns:1fr 1fr}#years,#ballots{grid-column:1/-1}#pairRow{margin-top:0}}
 </style>
+<style>
+.ea-project{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font:500 12px/1.45 system-ui,sans-serif;color:#3f5672;background:#f2f6fc;border-bottom:1px solid #dce4ec;padding:3px 22px;flex-shrink:0;grid-column:1/-1}
+.ea-project a{font-weight:650;color:#114ea7;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:30px}
+.ea-project a:focus-visible{outline:2px solid #1153bb;outline-offset:2px}
+.sidebar .ea-project{padding:3px 10px;margin:6px -10px 0;border-radius:6px;border:0}
+.sidebar .ea-project+h1{margin-top:12px}
+@media(max-width:780px){.ea-project{padding:2px 14px}.sidebar .ea-project{margin:4px 0 0}.ea-project a{min-height:34px}}
+</style>
 </head>
 <body>
 <aside aria-label="Kartensteuerung">
   <header><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1153bb"/><path d="M6 22V10l7-3v12zm9-3V7l5 4v13zm7 5V11l4-2v13z" fill="#fff"/></svg>
   Election Atlas<button id="info" aria-label="Bedienhilfe und Quellen" title="Bedienhilfe und Quellen">i</button></header>
+<div class="ea-project"><span>Dies ist ein Studienprojekt</span><a href="./impressum.html">Impressum</a></div>
   <div id="settings">
     <h1>Bundestagswahl</h1>
     <div class="switch" id="years" role="group" aria-label="Wahljahr">
@@ -832,7 +841,7 @@ pre{white-space:pre-wrap;font-size:11px}
   <p><b>Stimmenanteil</b> zeigt den Anteil an allen gültigen Stimmen. Bei einem Median unter 8 % bildet die Automatik bis zu sechs Quantilklassen. Die tatsächlichen Grenzwerte werden zur Anzeige gerundet. Parteien ohne vorgegebene Hauptfarbe erscheinen violett.</p>
   <p><b>Vergleich</b> zeigt links das frühere und rechts das spätere Wahljahr mit derselben Skala. Ziehe den runden Griff oder verwende die Pfeiltasten am Regler. <b>Gewinn / Verlust</b> zeigt den Anteil der späteren Wahl abzüglich des früheren Anteils in Prozentpunkten. Die beiden Klassengrenzen teilen die unterschiedlichen absoluten Veränderungen in drei etwa gleich große Gruppen. Fehlende Einzelwerte sind grau. Die Auswahlliste enthält nur Parteien mit mindestens einem vergleichbaren Wahlkreis.</p>
   <p>Jede Einzelkarte zeigt die historischen Wahlkreise. Bei Vergleich oder Gewinn / Verlust wählst du 2017 → 2021 oder 2021 → 2025. Beide Vergleichsansichten verwenden die amtlich umgerechneten Vorwahlergebnisse aus der Spalte <code>VorpAnzahl</code> und die Grenzen des jeweils späteren Wahljahres. Kleine Wahlvorschläge sind dort teils unter „Übrige“ zusammengefasst. Beim Wechsel der Gebietsstände wird die Auswahl aufgehoben.</p>
-  <h2>Quellen und Datenstand</h2>
+  <h2 id="quellen">Quellen und Datenstand</h2>
   <p>© Der Bundeswahlleiter, Wiesbaden 2017. <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2017/ergebnisse.html">Bundestagswahl 2017</a>, endgültiges Ergebnis vom 24.09.2017, Stand 06.10.2017. <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung 2.0</a>. Für die Karte in GeoJSON umgewandelt und Anteile berechnet.</p>
 <p><a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2017/wahlkreiseinteilung/downloads.html">Grenzen 2017</a><br>© Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2016, Wahlkreiskarte für die Wahl zum 19. Deutschen Bundestag<br>Grundlage der Geoinformationen © Geobasis-DE / BKG (2016)</p><p>© Die Bundeswahlleiterin, Wiesbaden 2024 und 2025. Endgültige <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse.html">BTW 2021</a> vom 26.09.2021 einschließlich Teilwiederholung in Berlin am 11.02.2024, Stand 23.02.2024. <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html">BTW 2025</a> vom 23.02.2025, Stand 14.03.2025. Bearbeitung für Election Atlas 4.1, Prozentwerte aus Stimmenzahlen berechnet. <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>.</p>
   <p><a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2021/wahlkreiseinteilung/downloads.html">Grenzen 2021</a><br>© Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2020, Wahlkreiskarte für die Wahl zum 20. Deutschen Bundestag<br>Grundlage der Geoinformationen © Geobasis-DE / BKG 2020</p>
@@ -1299,6 +1308,14 @@ load();
 let timer;
 new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{map.invalidateSize();if(!picked&&map.getZoom()<7)fit(areas.getBounds());clip()},100)}).observe($('map'));
 })();
+</script>
+<script>
+if(location.hash==='#quellen'){
+ const dialog=document.getElementById('about');
+ dialog.showModal();
+ document.getElementById('quellen').scrollIntoView({block:'start'});
+ dialog.addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search),{once:true});
+}
 </script>
 </body>
 </html>
