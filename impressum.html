@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impressum · Election Atlas</title>
 <style>
@@ -62,7 +62,34 @@ html:has(#ea-consent[open]){overflow:hidden}
 }
 </style>
 
-</head>
+<meta name="referrer" content="strict-origin-when-cross-origin"><style>#map{background:#242a30}
+#map .ea-muted{filter:grayscale(1) invert(1) contrast(.66) brightness(.94)}
+#map.ea-external .leaflet-overlay-pane path.leaflet-interactive,#map.ea-external .leaflet-before-pane path{fill-opacity:.88}
+#map .leaflet-bottom{max-width:100%}
+#map .leaflet-control-attribution{white-space:normal;max-width:100%;font:10.5px/1.35 system-ui;color:#24374a;background:#fffffff0;padding:2px 6px}
+#caption{bottom:38px;pointer-events:none}
+.ea-project,.sidebar .ea-project{display:flex;flex-wrap:wrap;justify-content:flex-start;column-gap:12px}
+.ea-project span{flex-basis:100%}
+.ea-layer{grid-column:1/-1;margin:7px 0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px 9px}
+.ea-layer label{font:600 12px system-ui;color:#324760}
+#ea-layer{width:100%;max-width:100%;min-width:0;height:35px;font:550 13px system-ui;border:1px solid #c9d6e5;background:#f7f9fc;color:#132b44;border-radius:8px;padding:4px 6px;appearance:auto}
+#ea-note{grid-column:1/-1;color:#4f627a;font:11px/1.35 system-ui}
+#ea-note:empty{display:none}
+#ea-consent label{padding:9px}
+#ea-consent .ea-services{margin:10px 0}
+#ea-consent .ea-fine{margin:6px 0}
+#ea-consent .ea-links{margin-top:8px}
+#ea-consent #ea-intent{font-weight:650;color:#114ea7}
+#ea-consent #ea-intent:empty{display:none}
+@media(max-width:760px){#caption{bottom:46px}.ea-layer{margin:0}#ea-consent{padding:15px}#ea-consent label{font-size:12px}#ea-consent p{font-size:13px}}
+#map .leaflet-bottom.leaflet-right{display:flex;flex-direction:column;align-items:flex-end}
+#map .leaflet-control-attribution{order:10;margin-top:8px;max-width:calc(100vw - 12px)}
+#ea-imprint h2{font-size:21px;line-height:1.3;margin:28px 0 10px}
+#ea-imprint article{overflow-wrap:anywhere}
+#ea-imprint article button[data-ea-open]{font-size:15px}
+@media(max-width:760px){#map.ea-external~#chart{bottom:52px;max-height:calc(100% - 115px)}}
+#map.ea-external .leaflet-beforePane-pane path{fill-opacity:.88}
+</style></head>
 <body id="ea-imprint">
 <main>
 <a class="brand" href="./index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1153bb"/><path d="M6 22V10l7-3v12zm9-3V7l5 4v13zm7 5V11l4-2v13z" fill="#fff"/></svg> Election Atlas</a>
@@ -76,47 +103,52 @@ html:has(#ea-consent[open]){overflow:hidden}
 <div><dt>E-Mail</dt><dd><a href="mailto:phsc3459@bht-berlin.de">phsc3459@bht-berlin.de</a></dd></div>
 </dl>
 </article>
-<nav aria-label="Wahlatlas"><a href="./index.html">Zur Karte</a><a href="./register.html">Wahlregister</a><a href="./index.html#quellen">Quellen</a><button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button></nav>
+<nav aria-label="Wahlatlas"><a href="./index.html">Zur Karte</a><a href="./register.html">Wahlregister</a><a href="./index.html#quellen">Quellen</a><button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button><a href="./datenschutz.html">Datenschutz</a></nav>
 </main>
 <dialog id="ea-consent" aria-labelledby="ea-heading" aria-describedby="ea-lead">
  <div class="ea-kicker"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8 12 3 3 5-6"/></svg>Election Atlas · Datenschutz</div>
  <h2 id="ea-heading">Cookies und externe Dienste</h2>
- <p id="ea-lead">Du kannst die Wahlkarte mit den mitgelieferten Daten nutzen. Wähle, welche externen Dienste zusätzlich geladen werden dürfen.</p>
- <div class="ea-services">
-  <label><input id="ea-db" type="checkbox" autocomplete="off"><span><strong>Live-Wahldaten · Supabase</strong>Ruft Wahlergebnisse und im Wahlregister auch Gebietsgrenzen ab. Das separate Register benötigt diese Verbindung.</span></label>
-  <label><input id="ea-tiles" type="checkbox" autocomplete="off"><span><strong>Hintergrundkarte · OpenStreetMap</strong>Lädt Kartenkacheln für den sichtbaren Ausschnitt. Die farbigen Wahlkreise funktionieren auch ohne Hintergrundkarte.</span></label>
+ <p id="ea-lead">Die Hauptkarte funktioniert ohne Freigabe. Für das Register brauchst du Supabase.</p>
+ <p id="ea-intent"></p><div class="ea-services">
+  <label><input id="ea-dark" type="checkbox" autocomplete="off"><span><strong>Dunkelgraue Karte · terrestris</strong>Beschriftungsfreie Kacheln zum Kartenausschnitt. Standard bei Freigabe.</span></label>
+  <label><input id="ea-db" type="checkbox" autocomplete="off"><span><strong>Live-Wahldaten · Supabase</strong>Das Register sendet auch die gewählte Partei und lädt Ergebnisse sowie Grenzen.</span></label>
+  <label><input id="ea-tiles" type="checkbox" autocomplete="off"><span><strong>Hintergrundkarte · OpenStreetMap</strong>Alternative mit Ortsnamen und Straßen zum Kartenausschnitt.</span></label>
  </div>
- <p class="ea-fine">Aktivierte Dienste erhalten deine IP-Adresse und Browserinformationen. Du kannst deine Auswahl jederzeit unter „Cookie-Einstellungen“ ändern oder widerrufen.</p>
+ <p class="ea-fine">GitHub hostet die Seite. Freigegebene Dienste erhalten IP-Adresse und Browserdaten. Verarbeitung außerhalb der EU ist möglich. Du kannst deine Auswahl jederzeit unter „Cookie-Einstellungen“ ändern oder widerrufen.</p>
  <p class="ea-fine" id="ea-memory">Ein Cookie speichert deine Auswahl für 30 Tage. Der Wahlatlas setzt keine Werbe- oder Analyse-Cookies.</p>
  <details><summary>Weitere Informationen</summary>
- <p>GitHub Pages stellt die Website bereit. Dafür entsteht bereits beim Öffnen eine Verbindung zu GitHub. Die Abfrage hier betrifft die beiden optionalen Dienste. Suchbegriffe für Wahlkreise bleiben in der Hauptkarte im Browser.</p>
- <p>Das Cookie <code>ea_services_v1</code> enthält nur die beiden Einstellungen. Auch eine Ablehnung wird gespeichert. Sind Cookies gesperrt, gilt die Auswahl nur für die geöffnete Seite.</p>
- <p>Datenschutzhinweise der Anbieter<br><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> · <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
+ <p>GitHub Pages stellt die Website bereit. Dafür entsteht bereits beim Öffnen eine Verbindung zu GitHub. Die Abfrage hier betrifft die drei optionalen Dienste. Suchbegriffe für Wahlkreise bleiben in der Hauptkarte im Browser.</p>
+ <p>Das Cookie <code>ea_services_v2</code> enthält nur die drei Einstellungen. Auch eine Ablehnung wird gespeichert. Sind Cookies gesperrt, gilt die Auswahl nur für die geöffnete Seite.</p>
+ <p>Datenschutzhinweise der Anbieter<br><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://terrestris.de/datenschutzerklaerung/" target="_blank" rel="noopener noreferrer">terrestris</a> · <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> · <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
  </details>
  <div class="ea-actions">
   <button type="button" id="ea-no">Alle ablehnen</button>
   <button type="button" id="ea-yes">Alle erlauben</button>
   <button type="button" id="ea-save">Auswahl speichern</button>
  </div>
- <div class="ea-links"><a href="./impressum.html">Impressum</a> · <a href="./index.html#quellen">Quellen</a></div>
+ <div class="ea-links"><a href="./datenschutz.html">Datenschutz</a> · <a href="./impressum.html">Impressum</a> · <a href="./index.html#quellen">Quellen</a></div>
 </dialog>
 <script>
 // Beide Karten verwenden dasselbe Cookie im Projektpfad. Unbekannte Werte geben nichts frei.
 const eaChoice=(()=>{
  const get=id=>document.getElementById(id);
- const modal=get('ea-consent'),db=get('ea-db'),tiles=get('ea-tiles');
+ const modal=get('ea-consent'),db=get('ea-db'),tiles=get('ea-tiles'),dark=get('ea-dark');
  const path=new URL('./',location.href).pathname;
- const key='ea_services_v1=',web=/^https?:$/.test(location.protocol);
+ const key='ea_services_v2=',web=/^https?:$/.test(location.protocol);
  function read(){
    if(!web)return null;
    try{
     const raw=document.cookie.split(/;\s*/).find(x=>x.startsWith(key))?.slice(key.length);
-    return /^[01]{2}$/.test(raw)?raw:null;
+    return /^[01]{3}$/.test(raw)?raw:null;
    }catch{return null}
  }
  let choice=read(),temporary=false;
- const allowed=()=>choice||'00';
- function show(){
+ const allowed=()=>choice||'000';
+ let requested='';modal.addEventListener('cancel',()=>{requested=''});
+ function show(pick=''){
+  requested=pick;
+  get('ea-intent').textContent=pick?'Für diese Karte bitte '+(pick==='dark'?'terrestris':'OpenStreetMap')+' freigeben.':'';
+  dark.checked=allowed()[2]==='1';
   db.checked=allowed()[0]==='1';tiles.checked=allowed()[1]==='1';
   modal.querySelector('details').open=false;
   if(!modal.open)modal.showModal();
@@ -136,28 +168,28 @@ const eaChoice=(()=>{
  }
  let channel;
  if(web&&'BroadcastChannel' in window){
-  try{channel=new BroadcastChannel('ea-consent-v1:'+path);channel.onmessage=refresh}catch{}
+  try{channel=new BroadcastChannel('ea-consent-v2:'+path);channel.onmessage=refresh}catch{}
  }
  function save(value){
   if(web){
-   try{document.cookie=key+value+'; Max-Age=2592000; Path='+path+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch{}
+   try{document.cookie='ea_services_v1=; Max-Age=0; Path='+path+'; SameSite=Lax';document.cookie=key+value+'; Max-Age=2592000; Path='+path+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch{}
   }
   temporary=read()!==value;
-  modal.close();notify(value);
+  modal.close();notify(value);requested='';
   if(!temporary)channel?.postMessage('changed');
  }
- get('ea-no').onclick=()=>save('00');
- get('ea-yes').onclick=()=>save('11');
- get('ea-save').onclick=()=>save((db.checked?'1':'0')+(tiles.checked?'1':'0'));
+ get('ea-no').onclick=()=>save('000');
+ get('ea-yes').onclick=()=>save('111');
+ get('ea-save').onclick=()=>save((db.checked?'1':'0')+(tiles.checked?'1':'0')+(dark.checked?'1':'0'));
  document.querySelectorAll('[data-ea-open]').forEach(btn=>btn.onclick=()=>{btn.closest('dialog')?.close();show()});
  if(!web)get('ea-memory').textContent='Lokale Vorschau ohne Cookie. Die Auswahl gilt für diese Seite. Die Hauptkarte verwendet in der lokalen Datei immer die mitgelieferten Wahldaten.';
  addEventListener('pageshow',refresh);
  addEventListener('focus',refresh);
  document.addEventListener('visibilitychange',refresh);
  if(web)setInterval(refresh,30000);
- // Escape verwirft Änderungen. Beim ersten Besuch bleiben dadurch beide Dienste aus.
+ // Escape verwirft Änderungen. Beim ersten Besuch bleiben dadurch alle Dienste aus.
  if(!choice && !document.getElementById('ea-imprint') && location.hash!=='#quellen')show();
- return {show,db:()=>allowed()[0]==='1',tiles:()=>allowed()[1]==='1'};
+ return {show,target:()=>requested,flags:allowed,dark:()=>allowed()[2]==='1',db:()=>allowed()[0]==='1',tiles:()=>allowed()[1]==='1'};
 })();
 </script>
 </body>
