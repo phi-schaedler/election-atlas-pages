@@ -13,13 +13,17 @@
     <link rel="stylesheet" href="css/index.css?v=f14c9173a2cc" />
     <link rel="stylesheet" href="css/index-responsive.css?v=fded6cde1831" />
     <link rel="stylesheet" href="css/style.css?v=2d32aa42e80e" />
+
     <script defer src="js/cookies.js?v=34719b879eef"></script>
     <script defer src="assets/libraries/leaflet.js?v=dc71f8a6880b"></script>
     <script defer src="js/config.js?v=ec682258688a"></script>
     <link rel="stylesheet" href="css/atlas.css?v=397ab8919632" />
+    <link rel="stylesheet" href="css/statistics.css?v=cf28300ed933" />
     <script defer src="data/sitze.js?v=4910e6c84ec3"></script>
     <script defer src="js/parliament.js?v=380a94f73242"></script>
-    <script defer src="js/colors.js?v=ab8fdbdfead7"></script>
+    <script defer src="js/colors.js?v=7e4b722c315b"></script>
+    <script defer src="js/statistics.js?v=296b4a136256"></script>
+    <script defer src="js/class-controls.js?v=ba3b1554652d"></script>
     <script defer src="js/database.js?v=fb6f0a4d5035"></script>
     <script defer src="data/boundaries/europe.js?v=1f7940da6e21"></script>
     <script defer src="js/background.js?v=6bbc927f54e8"></script>
@@ -51,9 +55,9 @@
     <script defer src="data/results/2025.js?v=91b2d1b4993e"></script>
     <script defer src="data/boundaries/2025.js?v=4f159e682d89"></script>
     <script defer src="js/elections.js?v=e7e08e705e47"></script>
-    <script defer src="js/legend.js?v=90c10b2f3181"></script>
-    <script defer src="js/charts.js?v=251828e7d264"></script>
-    <script defer src="js/map.js?v=310c31857d1d"></script>
+    <script defer src="js/legend.js?v=972b2d09e145"></script>
+    <script defer src="js/charts.js?v=87bf10cb0251"></script>
+    <script defer src="js/map.js?v=2a8130b160b1"></script>
   </head>
   <body>
     <aside aria-label="Kartensteuerung">
@@ -112,12 +116,20 @@
             <svg viewBox="0 0 24 24"><path d="M4 20V4m1 1q4-3 8 0t7 0v10q-4 3-8 0t-7 0" /></svg>Stärkste
             Partei
           </button>
+          <button data-val="lead" title="Stärkste Partei nach Vorsprung">
+            <svg viewBox="0 0 24 24"><path d="M3 19h18M5 15V8h4v7m5 0V4h4v11M9 5h3m-1 0v3" /></svg
+            >Vorsprung
+          </button>
           <button data-val="share">
             <svg viewBox="0 0 24 24">
               <path d="M3 19 19 3M5 5h.01M17 17h.01" />
               <circle cx="6" cy="6" r="3" />
               <circle cx="17" cy="17" r="3" /></svg
             >Stimmenanteil
+          </button>
+          <button data-val="national" title="Abweichung vom Bundesergebnis">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M4 8h8m0 8h8M7 5 4 8l3 3m10 2 3 3-3 3" /></svg
+            >Abstand zum Bund
           </button>
           <button data-val="delta">
             <svg viewBox="0 0 24 24"><path d="M7 20V4m-5 5 5-5 5 5m5-5v16m-5-5 5 5 5-5" /></svg>Gewinn /
@@ -132,14 +144,17 @@
           <label for="party">Partei</label
           ><select id="party"></select>
         </div>
-        <div id="scaleRow">
-          <label for="scale">Klassen</label
-          ><select id="scale">
-            <option value="auto">Automatisch</option>
-            <option value="adaptive">Quantile</option>
-            <option value="fixed">Feste Klassen</option>
-          </select>
+        <div id="scaleRow" class="scale-box" hidden>
+          <label for="scale">Methode</label
+          ><select id="scale"></select>
         </div>
+        <details id="leftOptions" hidden>
+          <summary>Skala links · früherer Stimmenanteil</summary>
+          <div id="leftScaleRow" class="scale-box">
+            <label for="scaleLeft">Methode</label
+            ><select id="scaleLeft"></select>
+          </div>
+        </details>
       </div>
       <section id="legend" aria-label="Legende"></section>
       <footer>
@@ -229,9 +244,26 @@
       </p>
       <p>
         <b>Stimmenanteil</b> teilt die Parteistimmen durch die gültigen Stimmen im jeweiligen Gebiet. Die
-        Automatik verwendet unter 8 % Median bis zu sechs Quantilklassen. Weiß bedeutet null, Grau einen
-        fehlenden Wert. PDS und Die Linke teilen sich Lila. Bei Vergleichen über 2002 hinaus steht „PDS →
-        Die Linke“ für die verbundene Zeitreihe. Ab 2005 lautet die Anzeige „Die Linke“.
+        Automatik verwendet unter 8 % Median Quantile, sonst feste Klassen. Weiß bedeutet null, Grau
+        einen fehlenden Wert. PDS und Die Linke teilen sich Lila. Bei Vergleichen über 2002 hinaus steht
+        „PDS → Die Linke“ für die verbundene Zeitreihe. Ab 2005 lautet die Anzeige „Die Linke“.
+      </p>
+      <p>
+        <b>Vorsprung</b> zeigt die Farbe der stärksten Partei. Ihre Intensität steht für den Abstand zum
+        zweiten Platz in Prozentpunkten (Pp.). Weiß zeigt einen Gleichstand. Die Rangfolge berücksichtigt
+        einzeln ausgewiesene Parteien. Sammelwerte und Einzelbewerbungen bleiben außen vor.
+      </p>
+      <p>
+        <b>Abstand zum Bund</b> zeigt den lokalen Anteil abzüglich des bundesweiten Anteils derselben
+        Partei und Stimmenart. Der bundesweite Anteil verwendet alle gültigen Stimmen, auch in Gebieten
+        ohne Antritt dieser Partei. In der Karte bleiben Gebiete ohne Einzelwert grau.
+      </p>
+      <p>
+        <b>Klassen und Histogramm</b> · Über das kleine i neben der Klassenzahl erhältst du Hinweise zur
+        Methode. Die Balken zählen Gebiete je Klasse. Bei zwei Jahren steht der obere Balken für die
+        frühere Wahl. Die Zahlen daneben folgen derselben Reihenfolge. Die Skala ist gemeinsam. „Grenzen
+        fixieren“ erhält die Werte bis zum Entsperren oder Neuladen. Für eigene Klassen trage
+        aufsteigende Grenzwerte ein. Die Karte reagiert sofort auf gültige Eingaben.
       </p>
       <p>
         <b>Vergleich mit Schieberegler</b> funktioniert in jeder Darstellung. Ziehe den runden Griff oder

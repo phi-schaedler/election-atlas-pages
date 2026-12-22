@@ -1,5 +1,5 @@
 'use strict';
-// Darstellung und verwendete Skala entstehen zusammen.
+// Eine gemeinsame Skala pro Messgröße verhindert abweichende Farben auf den zwei Kartenhälften.
 Atlas.legend = function ({
   $,
   asText,
@@ -8,7 +8,6 @@ Atlas.legend = function ({
   ballot,
   ids,
   get,
-  year,
   vintage,
   top,
   slider,
@@ -17,149 +16,118 @@ Atlas.legend = function ({
   diff,
   names,
   share,
-  isCompare,
+  statistics,
+  controls,
+  leftControls,
+  active,
 }) {
-  let winners = {},
-    scale;
-  function entry(color, text, n, choose = null, hatch = false) {
-    const el = asText(choose ? 'button' : 'div', '', 'entry');
-    const box = asText('i', '', hatch ? 'stripe' : '');
-    box.style.backgroundColor = color;
-    el.append(box, asText('span', text));
-    if (n !== null) el.append(asText('b', String(n)));
-    if (choose) el.onclick = choose;
-    $('legend').append(el);
-  }
-
   const root = $('legend');
   root.replaceChildren();
-  const desc = (heading, note) => root.append(asText('h2', heading), asText('p', note));
-  if (mode === 'winner') {
-    const level = vintage === 'states' ? 'Bundesländer' : 'Wahlkreise';
-    const count = (k) => {
-      const m = new Map();
+  const heading = (text) => root.append(asText('h2', text));
+  const note = (text) => root.append(asText('p', text));
+  const groups = slider ? ['prior', active()] : [active()];
+  const series = (fn) =>
+    groups.map((key) => ({ name: names[key], values: ids.map((nr) => fn(key, nr)) }));
+  const level = vintage === 'states' ? 'Bundesländer' : 'Wahlkreise';
+  let scale = null;
+  if (mode === 'winner' || mode === 'lead') {
+    const byYear = groups.map((key) => {
+      const counts = new Map();
       for (const nr of ids) {
-        const winner = top(get(k, nr));
-        if (k === vintage) winners[nr] = winner;
-        m.set(winner, (m.get(winner) || 0) + 1);
+        const name = top(get(key, nr));
+
+        counts.set(name, (counts.get(name) || 0) + 1);
       }
-      return m;
-    };
-    const recent = count(vintage),
-      earlier = slider ? count('prior') : null;
-    desc(
-      'Stärkste Partei · ' + ids.length + ' ' + level,
-      slider
-        ? 'Anzahl der Gebiete mit den meisten ' + voteTitle() + ' · ' + names.old + ' → ' + names.new
-        : 'Anzahl der Gebiete mit den meisten ' + voteTitle() + '. Partei anklicken für ihre Anteile.',
+      return counts;
+    });
+    const parties = [...new Set(byYear.flatMap((m) => [...m.keys()]))].sort(
+      (a, b) => (byYear.at(-1).get(b) || 0) - (byYear.at(-1).get(a) || 0),
     );
-    const parties = Array.from(new Set([...recent.keys(), ...(earlier?.keys() || [])]));
-    for (const name of parties.sort((a, b) => (recent.get(b) || 0) - (recent.get(a) || 0))) {
-      const n = recent.get(name) || 0;
-      entry(
-        main(name),
-        name,
-        slider ? (earlier.get(name) || 0) + ' → ' + n : n,
-        name === 'Gleichstand' ? null : () => chooseParty(name),
+    if (mode === 'lead') {
+      const sets = series((k, nr) => statistics.lead(get(k, nr)));
+      scale = Atlas.stats.calculate(
+        mode,
+        party,
+        sets.flatMap((s) => s.values),
       );
+      controls(mode, scale);
+      heading('Vorsprung · ' + ids.length + ' ' + level);
+      note('Je kräftiger die Parteifarbe, desto größer der Abstand zum zweiten Platz.');
+      Atlas.histogram(root, scale, sets, 'Pp.');
+      const ramps = new Map(
+        parties.map((p) => [p, scale.colors.map((_, i) => statistics.shade(p, i, scale.colors.length))]),
+      );
+      scale.winnerFill = (name, gap) => {
+        if (name === 'Gleichstand') return zero;
+        return Number.isFinite(gap) ? ramps.get(name)[scale.classify(gap)] : missing;
+      };
+      scale.ramps = ramps;
+    }
+    heading('Stärkste Partei · ' + ids.length + ' ' + level);
+    note(
+      (slider ? names.prior + ' → ' + names.new + ' · ' : '') +
+        'Gebiete mit den meisten ' +
+        voteTitle() +
+        '. Partei für ihre Anteile auswählen.',
+    );
+    for (const name of parties) {
+      const tie = name === 'Gleichstand';
+      const row = asText(tie ? 'div' : 'button', '', 'entry');
+      if (!tie) row.onclick = () => chooseParty(name);
+      if (mode === 'lead' && !tie) {
+        const samples = asText('span', '', 'lead-ramp');
+        for (const color of scale.ramps.get(name)) {
+          const chip = asText('i', '');
+          chip.style.backgroundColor = color;
+          samples.append(chip);
+        }
+        row.append(samples);
+      } else {
+        const chip = asText('i', '');
+        chip.style.backgroundColor = tie ? zero : main(name);
+        row.append(chip);
+      }
+      row.append(asText('span', name), asText('b', byYear.map((c) => c.get(name) || 0).join(' → ')));
+      root.append(row);
     }
     if (ballot === 'first')
-      root.append(
-        asText(
-          'p',
-          'Die Erststimme gilt der kandidierenden Person. Die Karte zeigt keine Sitzverteilung.',
-        ),
-      );
-    return { winners, scale };
+      note('Erststimmen gelten den Kandidierenden. Die Karte summiert sie nach Partei und Gebiet.');
+    return scale;
   }
-  let missingN = 0;
   if (mode === 'delta') {
-    const values = ids.map((n) => diff(n)),
-      abs = values
-        .filter(Number.isFinite)
-        .map(Math.abs)
-        .sort((a, b) => a - b);
-    missingN = ids.length - abs.length;
-    // Symmetrische Klassen aus den Terzilen des Betrags. Das erzeugt auch
-    // für Parteien mit überwiegend negativer Veränderung räumliche Kontraste.
-    const distinct = [...new Set(abs.filter((v) => v > 0))];
-    const step = distinct[Math.floor(distinct.length / 3)] || 0.01;
-    const high =
-      distinct[Math.floor((distinct.length * 2) / 3)] > step
-        ? distinct[Math.floor((distinct.length * 2) / 3)]
-        : step * 2;
-    const t = labelNumber.format(step),
-      u = labelNumber.format(high);
-    const palette = ['#9B3A0F', '#DF803C', '#F9CF9B', '#F9F9F3', '#A4DEDA', '#239A96', '#005952'];
-    scale = {
-      paint: (n) =>
-        !Number.isFinite(n)
-          ? missing
-          : palette[
-              n === 0 ? 3 : n <= -high ? 0 : n <= -step ? 1 : n < 0 ? 2 : n < step ? 4 : n < high ? 5 : 6
-            ],
-    };
-    desc(
-      (slider ? 'Rechts · ' : '') + party + ' · ' + names.new + ' minus ' + names.old,
-      'Veränderung in Prozentpunkten. Die Skala passt sich der Partei an.',
-    );
-    [
-      '≤ −' + u,
-      '> −' + u + ' bis −' + t,
-      '> −' + t + ' bis < 0',
-      '0',
-      '> 0 bis < +' + t,
-      '+' + t + ' bis < +' + u,
-      '≥ +' + u,
-    ].forEach((txt, i) => entry(palette[i], txt, null));
+    const values = ids.map((nr) => diff(nr));
+    scale = Atlas.stats.calculate(mode, party, values);
+    controls(mode, scale);
+    heading((slider ? 'Rechts · ' : '') + party + ' · ' + names.new + ' − ' + names.old);
+    note('Veränderung in Prozentpunkten. Orange zeigt Verluste, Türkis Gewinne.');
+    Atlas.histogram(root, scale, [{ name: 'Differenz', values }], 'Pp.');
+    if (slider) {
+      const left = ids.map((nr) => share(get('prior', nr)));
+      scale.left = Atlas.stats.calculate('share', party, left);
+      leftControls('share', scale.left);
+      heading('Links · ' + names.old + ' · ' + party);
+      Atlas.histogram(root, scale.left, [{ name: names.old, values: left }], '%');
+    }
   } else {
-    const values = ids.map((n) => share(get(vintage, n))),
-      old = slider ? ids.map((n) => share(get('prior', n))) : [];
-    const all = slider ? [...old, ...values] : values;
-    missingN = ids.filter((_, i) => values[i] == null || (slider && old[i] == null)).length;
-    scale = makeScale(party, all, $('scale').value);
-    desc(
-      party + ' · ' + voteTitle(),
-      (scale.adaptive ? 'Quantile' : 'Feste Klassen') +
-        (slider ? ' für beide Jahre.' : ' in Prozent.') +
-        (!scale.known ? ' Ersatzfarbe ohne Farbcode.' : ''),
+    const national = mode === 'national';
+    const sets = series((key, nr) => (national ? statistics.deviation(key, nr) : share(get(key, nr))));
+    scale = Atlas.stats.calculate(
+      mode,
+      party,
+      sets.flatMap((s) => s.values),
     );
-    const cuts = scale.cuts.map((v) => labelNumber.format(v));
-    scale.colors.forEach((c, i) =>
-      entry(
-        c,
-        (i === 0 ? '> 0' : cuts[i - 1]) +
-          (i < cuts.length ? ' bis < ' + cuts[i] : '') +
-          ' %' +
-          (i > 0 && i === cuts.length ? ' und mehr' : ''),
-        null,
-      ),
-    );
-    if (all.includes(0)) entry(zero, '0 %', null);
+    controls(mode, scale);
+    heading(party + ' · ' + voteTitle());
+    if (national) {
+      note(
+        'Bundesergebnis · ' + groups.map((k) => names[k] + ' ' + statistics.reference(k)).join('  /  '),
+      );
+      note('Orange liegt unter dem Bundesergebnis, Türkis darüber. Δ in Prozentpunkten.');
+    } else if (slider) note('Gemeinsame Grenzen für beide Wahljahre.');
+    Atlas.histogram(root, scale, sets, national ? 'Pp.' : '%');
   }
-  if (missingN) entry(missing, isCompare() ? 'Kein Vergleichswert' : 'Kein Ergebnis', missingN);
-  if (mode === 'delta' && slider) {
-    const values = ids.map((n) => share(get('prior', n)));
-    scale.left = makeScale(party, values, $('scale').value);
-    desc('Links · ' + names.old, 'Stimmenanteil in Prozent');
-    const cuts = scale.left.cuts.map((v) => labelNumber.format(v));
-    scale.left.colors.forEach((c, i) =>
-      entry(
-        c,
-        !cuts.length
-          ? '> 0 %'
-          : (i === 0 ? '> 0' : cuts[i - 1]) +
-              (i < cuts.length ? ' bis < ' + cuts[i] : ' und mehr') +
-              ' %',
-        null,
-      ),
-    );
-    if (values.includes(0)) entry(zero, '0 %', null);
-  }
-  if (slider && missingN)
-    root.append(
-      asText('p', 'Grau kennzeichnet fehlende Werte. Eine Differenz setzt zwei gültige Anteile voraus.'),
-    );
-
-  return { winners, scale };
+  if (!scale.known && (mode === 'share' || (mode === 'delta' && slider)))
+    note('Ersatzfarbe für eine Partei ohne Farbcode.');
+  if (slider) note('Grau kennzeichnet fehlende Ergebnisse. Ein Vergleich benötigt zwei Einzelwerte.');
+  return scale;
 };

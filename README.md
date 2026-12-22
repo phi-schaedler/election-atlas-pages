@@ -79,9 +79,45 @@ Die Einzelansichten tragen bis einschließlich 2002 die Kurzbezeichnung **PDS**.
 
 - **Stärkste Partei** zeigt den höchsten Stimmenwert. Erststimmen gelten den Bewerberinnen und Bewerbern. Gleichstände bilden eine eigene Kategorie. Bei den Erststimmen auf Landesebene werden die Stimmen der Kandidierenden je Partei summiert.
 - **Stimmenanteil** berechnet 100 × Stimmen für die Partei ÷ gültige Stimmen der gewählten Stimmenart im Wahlkreis oder Land. Die Farbrampe basiert auf der hinterlegten Hauptfarbe der Partei. Für fehlende Farbcodes gibt es eine Ersatzfarbe.
-- **Automatische Klassen** verwenden bei einem Median unter 8 Prozent bis zu sechs Quantilklassen. Quantile verteilen Gebiete nach Rang. Dieselbe Farbstufe kann bei verschiedenen Parteien unterschiedliche Werte bedeuten. Für absolute Vergleiche die Legende lesen und feste Klassen verwenden.
+- **Vorsprung** zeigt den Abstand der beiden stimmenstärksten einzeln ausgewiesenen Parteien in Prozentpunkten. Die Rechnung lautet 100 × (Stimmen für Platz 1 − Stimmen für Platz 2) ÷ gültige Stimmen. Auf Landesebene wird zuerst summiert, anschließend die Rangfolge gebildet. Einzelbewerbungen und Sammelkategorien sind bei der Rangfolge ausgenommen. Ein Gleichstand ist weiß, eine fehlende zweite Partei grau. Die sechs Standardstufen beginnen bei einem positiven Abstand sowie ab 1, 3, 5, 10 und 20 Prozentpunkten. Die Mischung der Parteifarbe mit Weiß steigt von 20 auf 100 Prozent Parteifarbe. Die Wahlflächen bleiben vollständig deckend, auch beim Schieben über OSM und terrestris.
+- **Abstand zum Bund** subtrahiert vom lokalen Stimmenanteil den Bundesanteil der Partei im selben Jahr und derselben Stimmenart. Der Bundeswert ergibt sich aus der Summe der Parteistimmen geteilt durch alle bundesweit gültigen Stimmen, multipliziert mit 100. Dafür verwendet der Atlas die Originalergebnisse des jeweiligen Jahres, auch wenn die Karte die Grenzen des späteren Jahres zeigt. Der Nenner umfasst auch Gebiete außerhalb des Wahlgebiets regionaler Parteien. Fehlende einzelne Gebietsergebnisse bleiben grau. Ändert sich beim Vergleich 1990 die Gruppierung der grünen Listen, folgt auch der Referenzwert dieser Gruppierung.
 - **Gewinn / Verlust** berechnet den späteren Anteil minus den früheren Anteil auf der jeweiligen Vergleichsebene. Ein Anstieg von 12 auf 15 Prozent bedeutet **+3 Prozentpunkte**. Die Differenz ist keine relative Wachstumsrate.
 - Fehlende oder zusammengefasste Ergebnisse müssen bei der Interpretation von gemessenen null Stimmen unterschieden werden. Generalisierte Grenzen sind für die Bildschirmdarstellung bestimmt. Die Geometrie Augsburg-Land 2021 wurde im Projekt repariert.
+
+## Klasseneinteilung und Histogramm
+
+Die Hauptkarte bietet die Klasseneinteilung unter **Stimmenanteil** und **Vorsprung** an. Im Register ist sie für den ausgewählten Parteianteil verfügbar. **Stärkste Partei** bleibt eine kategoriale Karte, in der jede Farbe eine Partei bezeichnet. Das kleine **i** bei der Klassenzahl erklärt die aktuelle Methode.
+
+| Methode | Berechnung und Verwendung |
+| --- | --- |
+| Automatisch | Bei einem Median der positiven Anteile unter 8 % nutzt der Atlas Quantile, sonst feste Klassen. Beim Vorsprung gelten voreingestellte feste Grenzen. |
+| Feste Klassen | Identische Grenzen für dieselbe Klassenzahl über alle Wahlen hinweg. Bei sechs Klassen für Anteile liegen die Schwellen bei 5, 10, 15, 20 und 30 %. |
+| Quantile | Aufteilung nach Rang. Gleiche Werte bleiben zusammen. Kleine Unterschiede können zu verschiedenen Farbstufen führen. |
+| Gleiche Intervalle | Die Spanne vom kleinsten bis zum größten positiven Wert wird gleichmäßig geteilt. |
+| Natural Breaks (Jenks) | Die Fisher-Jenks-Berechnung minimiert per dynamischer Programmierung die Summe der quadratischen Abweichungen innerhalb der Klassen. Häufigkeiten gleicher Werte bleiben erhalten. Die Schwellen liegen in den Lücken zwischen Gruppen. |
+| Standardabweichung | Ausgangspunkt ist das ungewichtete Mittel der positiven Gebietswerte. Grenzen liegen jeweils eine Standardabweichung der Grundgesamtheit auseinander, symmetrisch um das Mittel. Grenzen außerhalb des zulässigen Bereichs entfallen. |
+| Geometrische Intervalle | Multiplikativ gleich große Schritte vom kleinsten bis zum größten positiven Wert. Besonders feine Differenzierung am unteren Ende der Skala. |
+| Benutzerdefiniert | Aufsteigende Grenzen mit Dezimalpunkt oder Komma eingeben. Die letzte gültige Einteilung bleibt bei Eingabefehlern sichtbar. |
+
+Für diese Skalen lassen sich drei bis neun Klassen wählen. Standardmäßig sind es sechs. Der Grenzwert gehört zur jeweils höheren Klasse. Die Legende zeigt gerundete Werte, die Zuordnung verwendet die Rechengenauigkeit der zugrundeliegenden Schwellen. Null und fehlende Werte werden gesondert behandelt. Bei gleichen Werten können Klassen zusammenfallen. Die Klassen der Standardabweichung beschreiben die regionale Verteilung und unterscheiden sich vom nach gültigen Stimmen gewichteten Bundesergebnis.
+
+**Histogramm und Zeitvergleich**
+
+Die Balken in der Legende zählen Gebiete je Klasse. Die Zahlen beziehen sich auf das gesamte Wahlgebiet. Bei zwei vergleichbaren Karten steht der obere, hellere Balken für die frühere Wahl und der untere für die spätere. Beide verwenden dasselbe Balkenmaximum und dieselben Klassengrenzen. Der Atlas berechnet diese Grenzen aus beiden Verteilungen gemeinsam. Mit **Grenzen fixieren** bleiben die Schwellen bei weiteren Wechseln des Wahljahres, der Ebene, der Partei oder der Stimmenart erhalten. Einstellungen gelten pro Darstellung bis zum Neuladen der Seite. **Zurücksetzen** löst die Fixierung und stellt die Vorgabe wieder her.
+
+**Prozentpunkte und divergierende Farben**
+
+Unter **Gewinn / Verlust** und **Abstand zum Bund** zeigen Orangetöne negative, Türkistöne positive Abweichungen. Die Skala ist um null gespiegelt. Die dynamische Einteilung gruppiert positive Beträge nach Quantilen und spiegelt deren Grenzen. Nur null ist neutral. Für dynamische und eigene Skalen stehen 3, 5, 7 oder 9 Klassen einschließlich Mitte zur Wahl. Die festen Skalen verwenden jeweils neun Klassen.
+
+| Voreinstellung | Schwellen in Prozentpunkten |
+| --- | --- |
+| Fein | ±0,5 · ±1 · ±2 · ±5 |
+| Mittel | ±1 · ±2 · ±5 · ±10 |
+| Grob | ±2 · ±5 · ±10 · ±20 |
+
+Bei festen und selbst definierten Schwellen ist der Bereich innerhalb der kleinsten Schwelle neutral. Der Grenzwert selbst gehört der kräftigeren Klasse an. Für eine neutrale Mitte nur bei exakter Gleichheit kann die erste eigene Schwelle auf 0 gesetzt werden. Im Modus **Gewinn / Verlust** kann links der frühere Stimmenanteil in Prozent eingeblendet werden. Seine Skala wird separat über **Skala links** konfiguriert. Rechts bleibt die Differenz in Prozentpunkten sichtbar.
+
+**Beispiel für die Kontrolle** – Unter 2025, Zweitstimmen, Wahlkreise, Stimmenanteil, Volt, Benutzerdefiniert und sechs Klassen die Grenzen 0,4 · 0,6 · 0,8 · 1 · 1,2 eingeben. Die Legende zeigt aufsteigend 34, 87, 86, 48, 27 und 17 Gebiete. Die Summe beträgt 299. Mit den sechs festen Standardklassen liegen alle 299 Gebiete unter 5 %.
 
 ## Sitzverteilung im Bundestag
 
@@ -120,7 +156,9 @@ Der Browser lädt die Sitzdaten direkt mit der Website. Beim Öffnen des Diagram
 | `js/register.js` | Dynamischer Katalog, Filter, GeoJSON und Ergebnisanzeige |
 | `js/database.js` | API-Adressen, Datenabrufe und Plausibilitätskontrollen |
 | `js/background.js` | Gemeinsame Hintergrundauswahl und Rückfall auf die lokale Karte |
-| `js/colors.js` | Parteifarben, historische Namen, Quantile und feste Klassen |
+| `js/colors.js` | Parteifarben, historische Namen und Farbrampen |
+| `js/statistics.js` | Klassengrenzen, Fisher-Jenks, Standardabweichung und symmetrische Skalen |
+| `js/class-controls.js`, `css/statistics.css` | Eingabeprüfung, Fixierung, Erklärungen und Histogramme in Hauptkarte und Register |
 | `js/legend.js`, `js/charts.js` | Legende, Differenzklassen und Diagramm der Hauptkarte |
 | `js/cookies.js` | Freigaben, Widerruf und Synchronisation |
 | `css/` | Gemeinsame Regeln und getrennte Styles für Hauptkarte, Register, Rechtstexte und kleine Bildschirme |

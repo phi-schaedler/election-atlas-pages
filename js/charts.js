@@ -39,7 +39,7 @@ Atlas.chart = function (
     (p, q) => (b.p[q] ?? -1) - (b.p[p] ?? -1) || (prior?.p[q] ?? 0) - (prior?.p[p] ?? 0),
   );
   const others = [...new Set([...Object.keys(b.other), ...Object.keys(prior?.other || {})])];
-  if (prior && names.old === '1990' && mode !== 'winner')
+  if (prior && names.old === '1990' && !['winner', 'lead'].includes(mode))
     el.append(
       asText(
         'p',
@@ -56,7 +56,7 @@ Atlas.chart = function (
     const line = asText(
       allowed ? 'button' : 'div',
       '',
-      'bar' + (p === party && mode !== 'winner' ? ' active' : ''),
+      'bar' + (p === party && !['winner', 'lead'].includes(mode) ? ' active' : ''),
     );
     if (allowed) {
       line.onclick = () => chooseParty(p);

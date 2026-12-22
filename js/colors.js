@@ -29,8 +29,6 @@ const mainColors = new Map([
 const fallback = '#5D527D';
 const missing = '#BFCBD8';
 const zero = '#FFFFFF';
-const fixedCuts = [5, 10, 15, 20, 30];
-const labelNumber = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 4 });
 // Rohbezeichnungen und API-Schlüssel bleiben erhalten. Nur die Anzeige wird vereinheitlicht.
 const isLeft = (value) => /^(?:pds|die linke\.?|pds → die linke)$/i.test(String(value).trim());
 function displayParty(value) {
@@ -69,35 +67,6 @@ function ramp(main, count) {
         .toUpperCase()
     );
   });
-}
-
-function makeScale(party, shares, method) {
-  const code = partyKey(party);
-  const main = mainColors.get(code) || fallback;
-  const values = shares.filter((v) => Number.isFinite(v) && v > 0).sort((a, b) => a - b);
-  const median = values.length
-    ? (values[Math.floor((values.length - 1) / 2)] + values[Math.floor(values.length / 2)]) / 2
-    : 0;
-  const adaptive = method === 'adaptive' || (method === 'auto' && median < 8);
-  let cuts = fixedCuts;
-  if (adaptive) {
-    // Gleiche Ergebnisse bleiben zusammen. Keine doppelten Grenzen bei Gleichständen.
-    const distinct = [...new Set(values)];
-    cuts = distinct.slice(1);
-    if (distinct.length > 6) {
-      const proposed = [1, 2, 3, 4, 5].map((k) => values[Math.floor((k * values.length) / 6)]);
-      cuts = [...new Set(proposed)].filter((v) => v > values[0]);
-      if (cuts.length < 2)
-        cuts = [1, 2, 3, 4, 5].map((k) => distinct[Math.floor((k * distinct.length) / 6)]);
-    }
-  }
-  const colors = ramp(main, cuts.length + 1);
-  function paint(value) {
-    if (!Number.isFinite(value)) return missing;
-    if (value === 0) return zero;
-    return colors[cuts.filter((c) => value >= c).length];
-  }
-  return { colors, cuts, paint, adaptive, known: mainColors.has(code), values };
 }
 
 const main = (p) => mainColors.get(partyKey(p)) || fallback;

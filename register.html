@@ -12,14 +12,17 @@
     <link rel="stylesheet" href="css/register.css?v=b856f351e938" />
     <link rel="stylesheet" href="css/register-responsive.css?v=92483152af5c" />
     <link rel="stylesheet" href="css/style.css?v=2d32aa42e80e" />
+    <link rel="stylesheet" href="css/statistics.css?v=cf28300ed933" />
     <script defer src="js/cookies.js?v=34719b879eef"></script>
     <script defer src="assets/libraries/leaflet.js?v=dc71f8a6880b"></script>
     <script defer src="js/config.js?v=ec682258688a"></script>
-    <script defer src="js/colors.js?v=ab8fdbdfead7"></script>
+    <script defer src="js/colors.js?v=7e4b722c315b"></script>
+    <script defer src="js/statistics.js?v=296b4a136256"></script>
+    <script defer src="js/class-controls.js?v=ba3b1554652d"></script>
     <script defer src="js/database.js?v=fb6f0a4d5035"></script>
     <script defer src="data/boundaries/europe.js?v=1f7940da6e21"></script>
     <script defer src="js/background.js?v=6bbc927f54e8"></script>
-    <script defer src="js/register.js?v=c1faaa1d9ee9"></script>
+    <script defer src="js/register.js?v=b01b8cfa1fc2"></script>
   </head>
   <body>
     <div class="app-shell">
@@ -64,13 +67,9 @@
         </select>
         <div id="preview" aria-hidden="true"></div>
         <p id="filter-hint" class="hint">Farbstufen der gewählten Partei</p>
-        <div class="field">
-          <label class="form-label" for="class-mode">Klasseneinteilung</label>
-          <select id="class-mode">
-            <option value="auto">Automatisch</option>
-            <option value="fixed">Feste Klassen</option>
-            <option value="adaptive">Quantile</option>
-          </select>
+        <div id="registerScale" class="scale-box">
+          <label for="class-mode">Methode</label
+          ><select id="class-mode" disabled></select>
         </div>
         <section class="stats" aria-label="Datenübersicht">
           <div class="stat">

@@ -57,7 +57,6 @@
     side,
     scale,
     roster = [],
-    winners = {},
     results = {},
     version = 0;
   let slider = false,
@@ -145,20 +144,93 @@
   function keyFor(nr) {
     return vintage === 'states' ? Atlas.states[nr] : stored[vintage][nr];
   }
+  const controls = Atlas.classControls($('scaleRow'), redraw);
+  const leftControls = Atlas.classControls($('leftScaleRow'), redraw);
+  const partyMode = () => mode === 'winner' || mode === 'lead';
+  // Prozentpunkte aus ungerundeten Stimmen. Sammelposten zählen nicht als Partei.
+  function lead(row) {
+    const ordered = Object.values(row.p).sort((a, b) => b - a);
+    return ordered.length < 2 || !row.valid ? null : ((ordered[0] - ordered[1]) * 100) / row.valid;
+  }
+  function shade(p, i, n) {
+    const weight = n === 1 ? 1 : 0.2 + (0.8 * i) / (n - 1);
+    const channels = main(p)
+      .slice(1)
+      .match(/../g)
+      .map((c) => Math.round(255 + (parseInt(c, 16) - 255) * weight));
+    return (
+      '#' +
+      channels
+        .map((x) => x.toString(16).padStart(2, '0'))
+        .join('')
+        .toUpperCase()
+    );
+  }
+  // Gesamtanteil aus den historischen Originalstimmen, auch wenn die Karte umgerechnete Wahlkreise verwendet.
+  function nationalShare(key) {
+    const source = key === 'prior' ? 'old' : key;
+    const rows = Atlas.prepareRows(
+      rawResults[source],
+      stored[source],
+      names[source],
+      false,
+      isCompare(),
+      names,
+      isCompare(),
+    );
+    let sum = 0,
+      total = 0,
+      listed = false;
+    for (const row of Object.values(rows)) {
+      total += row.valid;
+      if (Object.hasOwn(row.p, party)) {
+        listed = true;
+        sum += row.p[party];
+      }
+    }
+    return listed && total > 0 ? (sum * 100) / total : null;
+  }
+  let benchmarks = {};
+  function deviation(key, nr) {
+    const x = share(get(key, nr)),
+      ref = benchmarks[key];
+    return x == null || ref == null ? null : x - ref;
+  }
+  const statistics = { lead, shade, deviation, reference: (key) => percent(benchmarks[key]) };
+  function detail(nr) {
+    const entries = slider ? ['prior', active()] : [active()];
+    if (mode === 'lead')
+      return entries
+        .map((k) => {
+          const r = get(k, nr),
+            v = lead(r);
+          return names[k] + ' · ' + top(r) + ' · Vorsprung ' + (v == null ? '–' : signed(v));
+        })
+        .join(' / ');
+    if (mode === 'national')
+      return (
+        party +
+        ' · ' +
+        entries
+          .map((k) => names[k] + ' · Bund ' + statistics.reference(k) + ' · ' + signed(deviation(k, nr)))
+          .join(' / ')
+      );
+    return '';
+  }
   function tooltip(nr) {
     const line = nr + ' · ' + keyFor(nr).name;
-    if (isCompare() && mode === 'winner')
-      return (
-        line +
-        '\n' +
-        ['prior', 'new']
-          .map((k) => {
-            const b = get(k, nr),
-              winner = top(b);
-            return names[k] + ' · ' + winner + ' ' + percent(share(b, winner));
-          })
-          .join('\n')
-      );
+    if (partyMode() || mode === 'national')
+      return [
+        line,
+        ...(slider ? ['prior', active()] : [active()]).map((k) => {
+          const r = get(k, nr),
+            p = partyMode() ? top(r) : party;
+          let value = names[k] + ' · ' + p + ' ' + percent(share(r, p));
+          if (mode === 'lead') value += ' · Vorsprung ' + signed(lead(r));
+          if (mode === 'national') value += ' · zum Bund ' + signed(deviation(k, nr));
+          return value;
+        }),
+      ].join('\n');
     if (isCompare())
       return (
         line +
@@ -171,8 +243,7 @@
         '\n' +
         signed(diff(nr))
       );
-    const p = mode === 'winner' ? winners[nr] : party;
-    return line + '\n' + p + '  ' + percent(share(get(year, nr), p));
+    return line + '\n' + party + '  ' + percent(share(get(year, nr)));
   }
   const paths = new Map();
   function makeLayers() {
@@ -214,7 +285,9 @@
   function style(nr, before) {
     let fill;
     const row = get(before ? 'prior' : vintage, nr);
-    if (mode === 'winner') fill = main(top(row));
+    if (mode === 'winner') fill = top(row) === 'Gleichstand' ? zero : main(top(row));
+    else if (mode === 'lead') fill = scale.winnerFill(top(row), lead(row));
+    else if (mode === 'national') fill = scale.paint(deviation(before ? 'prior' : active(), nr));
     else if (mode === 'delta') fill = before ? scale.left.paint(share(row)) : scale.paint(diff(nr));
     else fill = scale.paint(share(row));
     return { ...outline(nr), fillColor: fill, fillOpacity: 1, opacity: 1, fill: true };
@@ -257,12 +330,21 @@
     const pick = selectedParty(p);
     if (!pick) return;
     party = pick;
-    if (mode === 'winner') mode = 'share';
+    if (partyMode()) mode = 'share';
     redraw();
   }
 
   function legend() {
-    ({ winners, scale } = Atlas.legend({
+    if (mode === 'national')
+      benchmarks = {
+        [active()]: nationalShare(active()),
+        prior: slider ? nationalShare('prior') : null,
+      };
+    scale = Atlas.legend({
+      statistics,
+      controls,
+      leftControls,
+      active,
       $,
       asText,
       mode,
@@ -270,7 +352,6 @@
       ballot,
       ids,
       get,
-      year,
       vintage,
       top,
       slider,
@@ -279,8 +360,7 @@
       diff,
       names,
       share,
-      isCompare,
-    }));
+    });
   }
   function chart(nr) {
     Atlas.chart(nr, {
@@ -302,6 +382,7 @@
       chooseParty,
       signed,
     });
+    if (detail(nr)) $('stats').textContent += ' · ' + detail(nr);
   }
   function closeChart() {
     picked = null;
@@ -366,7 +447,7 @@
         states(),
         isCompare(),
         names,
-        isCompare() && mode !== 'winner',
+        isCompare() && !partyMode(),
       );
     results = {};
     results[active()] = normalize(active(), stored[active()], names[active()]);
@@ -417,14 +498,16 @@
         : states()
           ? '16 Bundesländer · Originalstimmen je Land summiert'
           : 'Wahlkreisgrenzen ' + names.new + ' · Vorwahl umgerechnet';
-      if (names.old === '1990' && mode !== 'winner') note += ' · 1990 inkl. B90/Gr bei GRÜNE';
+      if (names.old === '1990' && !partyMode()) note += ' · 1990 inkl. B90/Gr bei GRÜNE';
       if (pair.includes('2021')) note += ' · inkl. Teilwiederholung in Berlin';
       if (pair.includes('2005')) note += ' · inkl. Nachwahl Dresden I';
     } else if (states()) note = note.split(' · ')[0] + ' · 16 Bundesländer';
     $('subtitle').textContent = note;
-    $('partyRow').hidden = mode === 'winner';
-    $('scaleRow').hidden = mode === 'winner' || (mode === 'delta' && !slider);
-    $('scaleRow').querySelector('label').textContent = mode === 'delta' ? 'Links' : 'Klassen';
+    $('partyRow').hidden = partyMode();
+    $('scaleRow').hidden = mode === 'winner';
+    $('leftOptions').hidden = mode !== 'delta' || !slider;
+    $('scaleRow').querySelector('label').textContent =
+      mode === 'delta' ? 'Differenz' : mode === 'national' ? 'Abstand' : 'Methode';
     $('divider').hidden = !slider;
     $('swipe').setAttribute(
       'aria-label',
@@ -434,8 +517,13 @@
     );
     const start = years.indexOf(names[isCompare() ? 'old' : year]),
       end = years.indexOf(names[active()]);
-    const caption =
-      mode === 'delta' ? 'Gewinn / Verlust' : mode === 'winner' ? 'Stärkste Partei' : 'Stimmenanteil';
+    const caption = {
+      winner: 'Stärkste Partei',
+      share: 'Stimmenanteil',
+      lead: 'Vorsprung',
+      national: 'Abstand zum Bund',
+      delta: 'Gewinn / Verlust',
+    }[mode];
     $('caption').textContent =
       (isCompare() ? names.old + ' – ' + names.new : names[year]) +
       ' · ' +
@@ -516,7 +604,7 @@
     load();
   });
   $('party').onchange = () => chooseParty($('party').value);
-  $('scale').onchange = redraw;
+
   $('sources').onclick = $('info').onclick = () => $('about').showModal();
   let pending;
   function status(text, state) {

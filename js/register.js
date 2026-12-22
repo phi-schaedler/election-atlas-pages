@@ -74,7 +74,7 @@
     if (votes !== null && total !== null) {
       if (!total || votes > total) return null;
       const value = (votes * 100) / total;
-      return Number(value.toFixed(value < 1 ? 4 : 2));
+      return value;
     }
     const supplied = typeof p.prozent === 'string' ? p.prozent.trim().replace(/\s*%$/, '') : p.prozent;
     return parseShare(supplied);
@@ -92,39 +92,15 @@
     hint.textContent = party + ' · ' + (main ? 'Parteifarbe ' + main : 'Ersatzfarbe ' + fallback);
   }
 
-  function drawLegend(party, scale, caption) {
+  const updateControls = Atlas.classControls(document.getElementById('registerScale'), () =>
+    current?.update(),
+  );
+  function drawLegend(party, scale, caption, shares) {
+    updateControls('share', scale);
     const heading = document.createElement('h2');
     heading.textContent = party + ' · ' + caption;
-    const info = document.createElement('p');
-    info.textContent =
-      (scale.adaptive
-        ? 'Angepasste Klassen je Auswahl. Farbintensität nur innerhalb dieser Ansicht vergleichen.'
-        : 'Feste Grenzen für den Vergleich der Stimmenanteile.') +
-      (scale.known ? '' : ' Ersatzfarbe für fehlenden Farbcode.');
-    legend.replaceChildren(heading, info);
-    const row = (color, label) => {
-      const line = document.createElement('div'),
-        chip = document.createElement('i');
-      line.className = 'legend-row';
-      chip.style.backgroundColor = color;
-      line.append(chip, ' ' + label);
-      legend.append(line);
-    };
-    const n = (v) => labelNumber.format(v);
-    row(zero, '0 %');
-    const { cuts, colors, values } = scale;
-    if (values.length)
-      colors.forEach((color, i) => {
-        const lo = i ? n(cuts[i - 1]) : 'über 0';
-        const label =
-          cuts.length === 0
-            ? n(values[0]) + ' %'
-            : i < cuts.length
-              ? lo + ' bis unter ' + n(cuts[i]) + ' %'
-              : 'ab ' + lo + ' %';
-        row(color, label);
-      });
-    row(missing, 'Nicht angetreten / keine Angabe');
+    legend.replaceChildren(heading);
+    Atlas.histogram(legend, scale, [{ name: 'Gebiete', values: shares }], '%');
   }
 
   function buildPopup(properties) {
@@ -340,7 +316,7 @@
     const data = {
       party,
       caption: party + ' · ' + caption + ' · ' + selection.boundary + ' · Runde ' + selection.round_no,
-      scale: makeScale(party, shares, mode.value),
+      scale: Atlas.stats.calculate('share', party, shares),
       shares,
     };
 
@@ -396,15 +372,15 @@
     lastLayer = selection.id;
     dataBounds = bounds;
     data.update = () => {
-      data.scale = makeScale(party, shares, mode.value);
+      data.scale = Atlas.stats.calculate('share', party, shares);
       next.setStyle(style);
       applyFills();
-      drawLegend(party, data.scale, caption);
+      drawLegend(party, data.scale, caption, shares);
       showRamp(party, data.scale.colors);
     };
     current = data;
     showRamp(party, data.scale.colors);
-    drawLegend(party, data.scale, caption);
+    drawLegend(party, data.scale, caption, shares);
     const count = shares.filter((value) => Number.isFinite(value)).length;
     regionsCountEl.textContent = numberFormat.format(shares.length);
     resultsCountEl.textContent = numberFormat.format(count);
@@ -422,8 +398,6 @@
         (absent ? ' Ohne Geometrie: ' + absent + '.' : ''),
     );
   }
-
-  mode.onchange = () => current?.update();
 
   async function load(refresh) {
     if (!eaChoice.db()) return;
@@ -475,7 +449,7 @@
         throw new Error('Für ' + party + ' kam kein gültiger Stimmenanteil an.');
       showResults(collection, party, selection);
       if (!saved) rememberResults(selection.id, party, collection);
-      mode.disabled = false;
+      mode.disabled = !!Atlas.stats.config('share').locked;
     } catch (error) {
       if (activeRequest !== controller) return;
       retry.hidden = false;
@@ -531,7 +505,17 @@
   resetMapButton.onclick = () => {
     if (dataBounds?.isValid()) map.fitBounds(dataBounds, { padding: [14, 14], maxZoom: 14 });
   };
+  // Nach dem Wechsel zwischen Seitenleiste und mobiler Ansicht das Gebiet neu einpassen.
+  const layout = matchMedia('(max-width: 780px)');
+  layout.addEventListener('change', () =>
+    requestAnimationFrame(() => {
+      map.invalidateSize();
+      if (dataBounds?.isValid())
+        map.fitBounds(dataBounds, { padding: [14, 14], maxZoom: 14, animate: false });
+    }),
+  );
   function setRegister() {
+    document.getElementById('registerScale').hidden = !eaChoice.db();
     document.getElementById('ea-return').hidden = eaChoice.db();
     if (eaChoice.db()) {
       document.querySelector('.lead').textContent = 'Verfügbare Wahlen werden geladen …';
