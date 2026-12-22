@@ -247,9 +247,12 @@ html:has(#ea-consent[open]) {
 #map .ea-muted {
   filter: grayscale(1) invert(1) contrast(0.66) brightness(0.94);
 }
-#map.ea-external .leaflet-overlay-pane path.leaflet-interactive,
-#map.ea-external .leaflet-before-pane path {
-  fill-opacity: 0.88;
+/* Die Wahlflächen beider Jahre müssen vollständig decken, damit die
+   Parteifarben unabhängig von der darunterliegenden Karte bleiben. */
+#map .leaflet-overlay-pane path.leaflet-interactive,
+#map .leaflet-before-pane path,
+#map .leaflet-beforePane-pane path {
+  fill-opacity: 1;
 }
 #map .leaflet-bottom {
   max-width: 100%;
@@ -371,9 +374,6 @@ html:has(#ea-consent[open]) {
     bottom: 52px;
     max-height: calc(100% - 115px);
   }
-}
-#map.ea-external .leaflet-beforePane-pane path {
-  fill-opacity: 0.88;
 }
 #ea-return {
   font-size: 13px;
