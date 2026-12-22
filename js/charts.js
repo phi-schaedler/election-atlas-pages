@@ -26,7 +26,8 @@ Atlas.chart = function (
     b = get(vintage, nr),
     prior = isCompare() ? get('prior', nr) : null;
   $('chart').hidden = false;
-  $('kicker').textContent = title() + ' · ' + voteTitle() + ' · WK ' + nr;
+  $('kicker').textContent =
+    title() + ' · ' + voteTitle() + (nr.length === 2 ? ' · Land ' : ' · WK ') + nr;
   $('districtName').textContent = row.name;
   $('stats').textContent = prior
     ? 'Anteil ' + names.old + ' → ' + names.new + ' · Differenz in Prozentpunkten'

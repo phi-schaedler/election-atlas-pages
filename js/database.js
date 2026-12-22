@@ -1,9 +1,9 @@
 'use strict';
 // Eine laufende Anfrage darf eine neuere Auswahl nicht überschreiben.
-Atlas.fetchPair = async function (pair, ballot, signal, ids) {
+Atlas.fetchPair = async function (pair, ballot, signal, stored) {
   if (!eaChoice.db()) throw Error('Keine Freigabe');
   const url = new URL(Atlas.api);
-  url.search = new URLSearchParams({ action: 'atlas', ballot, pair });
+  url.search = new URLSearchParams({ action: stored.byState ? 'originals' : 'atlas', ballot, pair });
   const response = await fetch(url, { signal, cache: 'no-store', credentials: 'omit' });
   if (!response.ok) throw Error('HTTP ' + response.status);
   const data = await response.json();
@@ -11,8 +11,9 @@ Atlas.fetchPair = async function (pair, ballot, signal, ids) {
   function verify(data) {
     if (data.pair !== pair || data.version !== 4 || data.ballot !== ballot)
       throw Error('Version oder Stimmenart passt nicht');
-    for (const key of ['old', 'new', 'prior']) {
-      if (Object.keys(data[key]).length !== 299) throw Error('Gebiete unvollständig');
+    for (const key of stored.byState ? ['old', 'new'] : ['old', 'new', 'prior']) {
+      const ids = Object.keys(stored[key]);
+      if (Object.keys(data[key]).length !== ids.length) throw Error('Gebiete unvollständig');
       for (const nr of ids) {
         const b = data[key][nr];
         if (

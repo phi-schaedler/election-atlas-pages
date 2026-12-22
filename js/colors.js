@@ -1,11 +1,12 @@
 'use strict';
-// Nur Color Code Main aus german-party-color-codes.md verwenden.
+// Color Code Main gemäß Projektliste. PDS mit eigener historischer Darstellungsfarbe.
 const mainColors = new Map([
   ['SPD', '#E3000F'],
   ['CDU', '#000000'],
   ['CSU', '#0570C9'],
   ['GRÜNE', '#1AA037'],
   ['DIE LINKE', '#E3000F'],
+  ['PDS', '#A31758'],
   ['FDP', '#FFEF00'],
   ['AFD', '#0489DB'],
   ['DIE PARTEI', '#B92837'],
@@ -30,6 +31,8 @@ const zero = '#FFFFFF';
 const fixedCuts = [5, 10, 15, 20, 30];
 const labelNumber = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 4 });
 function partyKey(party) {
+  if (party === 'F.D.P.') return 'FDP';
+  if (party === 'Tierschutz') return 'TIERSCHUTZPARTEI';
   if (party === 'Die Linke.') return 'DIE LINKE';
   if (party === 'HEIMAT (2021: NPD)') return 'NPD';
   if (party === 'Wir Bürger (2021: LKR)') return 'LKR';

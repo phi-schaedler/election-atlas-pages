@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-dns-prefetch-control" content="off" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Election Atlas · Bundestagswahlen 2005, 2009, 2013, 2017, 2021 und 2025</title>
+    <title>Election Atlas · Bundestagswahlen 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025</title>
 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="stylesheet" href="assets/libraries/leaflet.css" />
@@ -18,6 +18,12 @@
     <script defer src="js/database.js"></script>
     <script defer src="data/boundaries/europe.js"></script>
     <script defer src="js/background.js"></script>
+    <script defer src="data/results/1998.js"></script>
+    <script defer src="data/boundaries/1998.js"></script>
+    <script defer src="data/results/2002.js"></script>
+    <script defer src="data/boundaries/2002.js"></script>
+    <script defer src="data/results/2002-2005.js"></script>
+    <script defer src="data/boundaries/states-2002.js"></script>
     <script defer src="data/results/2005.js"></script>
     <script defer src="data/boundaries/2005.js"></script>
     <script defer src="data/results/2005-2009.js"></script>
@@ -190,15 +196,37 @@
         einem vergleichbaren Wahlkreis.
       </p>
       <p>
-        Jede Einzelkarte zeigt die historischen Wahlkreise. Bei Vergleich oder Gewinn / Verlust wählst du
-        2005 → 2009, 2009 → 2013, 2013 → 2017, 2017 → 2021 oder 2021 → 2025. Beide Vergleichsansichten
-        verwenden die amtlich umgerechneten Vorwahlergebnisse aus der Datei der späteren Wahl (für 2005
-        und 2009 die Spalten <code>Vorperiode</code> der jeweiligen Folgewahl, danach
-        <code>VorpAnzahl</code>) und die Grenzen des jeweils späteren Wahljahres. Kleine Wahlvorschläge
-        sind dort teils unter „Übrige“ zusammengefasst. Beim Wechsel der Gebietsstände wird die Auswahl
-        aufgehoben.
+        Jede Einzelkarte zeigt die historischen Wahlkreise. 1998 gab es 328, ab 2002 jeweils 299. Der
+        Vergleich 1998 → 2002 summiert die Stimmen beider Wahlen je Bundesland und berechnet die Anteile
+        aus den Landessummen. Die 16 Flächen sind aus den Wahlkreisen von 2002 zusammengeführt. Suche
+        nach Bundesland oder Länderschlüssel. F.D.P. und FDP werden im Vergleich als FDP geführt.
+      </p>
+      <p>
+        Ab 2002 zeigt der Vergleich die Grenzen der späteren Wahl und amtlich umgerechnete Vorwahlwerte.
+        Für 2002, 2005 und 2009 stammen sie aus den Spalten „Vorperiode“ der Folgewahl, danach aus
+        „VorpAnzahl“. Die Vorperiode in der Datei 2005 führt die PDS unter „Die Linke.“. Kleine
+        Wahlvorschläge sind teils unter „Übrige“ zusammengefasst. Eine ausgewiesene Null in den
+        historischen Tabellen kann auch bedeuten, dass die Partei dort nicht antrat.
       </p>
       <h2 id="quellen">Quellen und Datenstand</h2>
+      <p>
+        <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/1998.html">Bundestagswahl 1998</a> ·
+        328 Wahlkreise. © Der Bundeswahlleiter, Wiesbaden 2016.
+        <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/1998/wahlkreiseinteilung.html"
+          >Grenzen 1998</a
+        ><br />© Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 1998, Wahlkreiskarte für die
+        Wahl zum 14. Deutschen Bundestag Grundlage der Geoinformationen © Geobasis-DE / BKG (2016).
+        WGS84, auf sechs Nachkommastellen gerundet.
+      </p>
+      <p>
+        <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2002.html">Bundestagswahl 2002</a> ·
+        299 Wahlkreise. © Der Bundeswahlleiter, Wiesbaden 2016.
+        <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2002/wahlkreiseinteilung.html"
+          >Grenzen 2002</a
+        ><br />© Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2002, Wahlkreiskarte für die
+        Wahl zum 15. Deutschen Bundestag Grundlage der Geoinformationen © Geobasis-DE / BKG (2016).
+        WGS84, auf sechs Nachkommastellen gerundet.
+      </p>
       <p>
         © Der Bundeswahlleiter, Wiesbaden 2016.
         <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2005.html">Bundestagswahl 2005</a>,

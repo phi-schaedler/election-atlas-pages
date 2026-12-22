@@ -41,7 +41,7 @@ Atlas.legend = function ({
       counts.set(win, (counts.get(win) || 0) + 1);
     }
     desc(
-      'Stärkste Partei · 299 Wahlkreise',
+      'Stärkste Partei · ' + ids.length + ' Wahlkreise',
       'Anzahl der Wahlkreise mit den meisten ' + voteTitle() + '. Partei anklicken für ihre Anteile.',
     );
     for (const [name, n] of [...counts].sort((a, b) => b[1] - a[1]))
@@ -97,7 +97,7 @@ Atlas.legend = function ({
     ].forEach((txt, i) => entry(palette[i], txt, null));
   } else {
     const values = ids.map((n) => share(get(vintage, n))),
-      old = ids.map((n) => share(get('prior', n)));
+      old = mode === 'swipe' ? ids.map((n) => share(get('prior', n))) : [];
     const all = mode === 'swipe' ? [...old, ...values] : values;
     missingN = ids.filter((_, i) => values[i] == null || (mode === 'swipe' && old[i] == null)).length;
     scale = makeScale(party, all, $('scale').value);
@@ -125,7 +125,7 @@ Atlas.legend = function ({
     root.append(
       asText(
         'p',
-        'Grau markiert die jeweils fehlende Seite. Die Anzahl zählt Wahlkreise mit mindestens einer Lücke.',
+        'Grau markiert die jeweils fehlende Seite. Die Anzahl zählt Gebiete mit mindestens einer Lücke.',
       ),
     );
 

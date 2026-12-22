@@ -1,7 +1,7 @@
 # Election Atlas – Bundestagswahlen auf der Karte
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
-**Dokumentierter Stand 22.12.2026** · Deutschland · 2005, 2009, 2013, 2017, 2021 und 2025 · 299 Wahlkreise pro Wahl
+**Dokumentierter Stand 22.12.2026** · Deutschland · 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise 1998, danach 299
 
 [Hauptkarte](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/index.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
@@ -13,8 +13,8 @@ Die Ergebnisse sind aggregierte Gebietsdaten. Die Karte zeigt weder individuelle
 
 | Bereich | Umgesetzt | Derzeitige Grenze |
 | --- | --- | --- |
-| Einzelwahlen | Bundestagswahlen 2005, 2009, 2013, 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
-| Zeitvergleich | 2005 → 2009, 2009 → 2013, 2013 → 2017, 2017 → 2021 und 2021 → 2025, Schieberegler und Differenzkarte | Kein direkter Vergleich 2017 → 2025 |
+| Einzelwahlen | Bundestagswahlen 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
+| Zeitvergleich | 1998 → 2002 auf Landesebene, anschließend auf Wahlkreisebene für 2002 → 2005, 2005 → 2009, 2009 → 2013, 2013 → 2017, 2017 → 2021 und 2021 → 2025, Schieberegler und Differenzkarte | Kein direkter Vergleich 2017 → 2025 |
 | Datenbank | PostgreSQL und PostGIS bei Supabase, Zugriff über die Edge Function election-atlas | Kein öffentliches Schreib- oder Importformular |
 | Hauptkarte | Lokaler Datenstand und optionale Aktualisierung zur Laufzeit | Neue Wahljahre erfordern auch eine Anpassung der Hauptkarte |
 | Register | Dynamische Auswahl aus dem veröffentlichten Datenkatalog | Benötigt eine Freigabe für Supabase und eine Verbindung |
@@ -36,6 +36,8 @@ Die Links oben führen zum veröffentlichten Projekt. Dieses Paket dokumentiert 
 
 | Wahl | Datenstand im Projekt | Einzelkarte | Als Vorwahl |
 | --- | --- | --- | --- |
+| 27.09.1998 | Endgültiges Ergebnis | 328 Wahlkreise | Vergleich mit 2002 auf Landesebene |
+| 22.09.2002 | Endgültiges Ergebnis | 299 Wahlkreise | Umgerechnet auf 2005 |
 | 18.09.2005 | Inklusive Nachwahl in Dresden I am 02.10.2005 | Grenzen 2005 | Umgerechnet auf 2009 |
 | 27.09.2009 | Endgültiges Ergebnis | Grenzen 2009 | Umgerechnet auf 2013 |
 | 22.09.2013 | Endgültiges Ergebnis | Grenzen 2013 | Umgerechnet auf 2017 |
@@ -43,21 +45,27 @@ Die Links oben führen zum veröffentlichten Projekt. Dieses Paket dokumentiert 
 | 26.09.2021 | Einschließlich Teilwiederholung in Berlin vom 11.02.2024, Stand 23.02.2024 | Grenzen 2021 | Umgerechnet auf 2025 |
 | 23.02.2025 | Endgültig, Stand 14.03.2025 | Grenzen 2025 | Noch kein Folgejahr |
 
-Die Hauptkarte enthält sechs Wahljahre. Das Register zeigt 2005 nach Freigabe der geprüften Datensätze bt05 und bt05_g09 in Supabase. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
+Die Hauptkarte enthält acht Wahljahre. Das Register zeigt 1998 und 2002 nach Freigabe der Originale in Supabase. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
 
-**Warum die Gebietsstände wichtig sind.** Ein Wahlkreis kann bei gleicher Nummer andere Gemeinden enthalten. Die Einzelansicht verwendet die damalige Abgrenzung. Der Vergleich arbeitet für beide Jahre auf den Grenzen der späteren Wahl. Dafür werden die amtlich umgerechneten Vorwahlwerte aus den Spalten „Vorperiode“ der jeweils folgenden Wahl für die Bundestagswahlen 2005 und 2009 und sonst aus `VorpAnzahl` verwendet. Bei einzelnen Wahlvorschlägen enthalten diese Daten nur einen Sammelwert „Übrige“. Eine getrennte Veränderung lässt sich daraus nicht herleiten.
+**Warum die Gebietsstände wichtig sind.** Ein Wahlkreis kann bei gleicher Nummer andere Gemeinden enthalten. Die Einzelansicht verwendet die damalige Abgrenzung. Im Vergleich 1998 → 2002 würden bei einem bloßen Nummernabgleich 29 Wahlkreise entfallen und weitere falsch zugeordnet. Die verwendete Ergebnisdatei 2002 enthält keine Spalten für die Vorperiode. Die Karte addiert die absoluten Stimmen und die gültigen Stimmen pro Land und Jahr. Der Länderanteil ergibt sich aus dem Verhältnis dieser Summen. Die 16 Vergleichsflächen wurden aus den 2002er Wahlkreisen zusammengeführt. Bei Grenzänderungen im Detail bleibt die Zuordnung zum jeweiligen Land am Wahltag maßgeblich. Eine Umrechnung von 1998 auf die einzelnen Wahlkreise 2002 wird hier nicht angeboten.
+
+**Beispiel Berlin.** Unter Gewinn / Verlust das Paar 1998 → 2002, SPD und Zweitstimmen auswählen. Die Suche nach Berlin zeigt 740.915 von 1.957.959 gegenüber 685.170 von 1.872.133 gültigen Stimmen. Die Anteile sanken von 37,84 % auf 36,60 %. Die Differenz von −1,24 Prozentpunkten wurde vor der Rundung berechnet.
+
+**Ab 2002** arbeitet der Vergleich für beide Jahre auf den Grenzen der späteren Wahl. Dafür werden die amtlich umgerechneten Vorwahlwerte aus den Spalten „Vorperiode“ der jeweils folgenden Wahl für die Bundestagswahlen 2002, 2005 und 2009 und sonst aus `VorpAnzahl` verwendet. Bei einzelnen Wahlvorschlägen enthalten diese Daten nur einen Sammelwert „Übrige“. Eine getrennte Veränderung lässt sich daraus nicht herleiten.
+
+**Historische Namen und Nullen.** F.D.P. und FDP werden im Ländervergleich zusammengeführt. Die Einzelkarten verwenden die Kurzbezeichnung der jeweiligen Wahl. Im Vergleich 2002 → 2005 ist die PDS in der Vorperiode unter „Die Linke.“ aufgeführt. Die Farbe der PDS (#A31758) ist eine eigene Darstellungsentscheidung. Eine in der Quelle ausgewiesene Null kann auch fehlenden Antritt bedeuten. Leere Felder bleiben fehlende Werte.
 
 ### Wie die Farben entstehen
 
 - **Stärkste Partei** zeigt den höchsten Stimmenwert. Erststimmen gelten den Bewerberinnen und Bewerbern. Gleichstände bilden eine eigene Kategorie. Die Schraffur hilft, ähnliche Parteifarben zu unterscheiden.
 - **Stimmenanteil** berechnet 100 × Stimmen für die Partei ÷ gültige Stimmen der gewählten Stimmenart im Wahlkreis. Die Farbrampe basiert auf der hinterlegten Hauptfarbe der Partei. Für fehlende Farbcodes gibt es eine Ersatzfarbe.
 - **Automatische Klassen** verwenden bei einem Median unter 8 Prozent bis zu sechs Quantilklassen. Quantile verteilen Gebiete nach Rang. Dieselbe Farbstufe kann bei verschiedenen Parteien unterschiedliche Werte bedeuten. Für absolute Vergleiche die Legende lesen und feste Klassen verwenden.
-- **Gewinn / Verlust** berechnet den späteren Anteil minus den umgerechneten früheren Anteil. Ein Anstieg von 12 auf 15 Prozent bedeutet **+3 Prozentpunkte**. Die Differenz ist keine relative Wachstumsrate.
+- **Gewinn / Verlust** berechnet den späteren Anteil minus den früheren Anteil auf der jeweiligen Vergleichsebene. Ein Anstieg von 12 auf 15 Prozent bedeutet **+3 Prozentpunkte**. Die Differenz ist keine relative Wachstumsrate.
 - Fehlende oder zusammengefasste Ergebnisse müssen bei der Interpretation von gemessenen null Stimmen unterschieden werden. Generalisierte Grenzen sind für die Bildschirmdarstellung bestimmt. Die Geometrie Augsburg-Land 2021 wurde im Projekt repariert.
 
 ## Technische Architektur
 
-### Verzeichnisstruktur seit der BTW 2005
+### Verzeichnisstruktur
 
 | Pfad | Zuständigkeit |
 | --- | --- |
@@ -73,20 +81,20 @@ Die Hauptkarte enthält sechs Wahljahre. Das Register zeigt 2005 nach Freigabe d
 | `css/` | Gemeinsame Regeln und getrennte Styles für Hauptkarte, Register, Rechtstexte und kleine Bildschirme |
 | `assets/libraries/` | Leaflet inklusive Lizenz und Bilddateien |
 | `data/boundaries/` | Geometrien als GeoJSON-Objekte je Wahljahr und lokale Europaübersicht |
-| `data/results/` | Originalergebnisse je Jahr und umgerechnete Vorwahlergebnisse je Wahlpaar |
+| `data/results/` | Originalergebnisse je Jahr und umgerechnete Vorwahlergebnisse ab 2002 |
 
 Die HTML-Seiten laden klassische Skripte mit `defer` in festgelegter Reihenfolge. Die Daten sind JavaScript-Dateien mit einer einzigen Zuweisung pro Datei. Dadurch funktioniert die vollständig entpackte Hauptkarte auch über `file:`. Beim Start lädt sie alle lokalen Jahrgänge. Die Aufteilung verkleinert die HTML-Datei und erlaubt dem Browser, unveränderte Jahresdateien separat zwischenzuspeichern. Das übertragene Datenvolumen beim ersten Besuch umfasst weiterhin alle lokalen Daten.
 
 **Beispiel Dresden.** Wähle 2005, Zweitstimmen und Wahlkreis 160. Das Endergebnis enthält die Nachwahl am 2. Oktober bereits. Für Dresden I erscheinen 156.581 gültige Zweitstimmen. Im Vergleich 2005 → 2009 sind die Grenzen von 2009 maßgeblich. Eine identische Nummer garantiert keine identische Fläche.
 
-**Neues Wahljahr.** Nach Prüfung der Quelle zuerst die Datenbank inklusive Vergleichspaar ergänzen. Für die lokale Vorschau anschließend Original, umgerechnete Vorwahl und Grenzen als separate Dateien liefern. Diese in index.html vor map.js einbinden, den Wahltag in config.js hinzufügen, die Datenquellen in beiden Seiten ergänzen und die Vergleichspaare testen. Die vorhandene Automatik bildet nur Paare aufeinanderfolgender hinterlegter Wahlen.
+**Neues Wahljahr.** Nach Prüfung der Quelle zuerst die Datenbank inklusive Vergleichspaar ergänzen. Für die lokale Vorschau anschließend Original, umgerechnete Vorwahl und Grenzen als separate Dateien liefern. Diese in index.html vor map.js einbinden, Wahltag und erwartete Gebietsanzahl in config.js hinzufügen, die Datenquellen in beiden Seiten ergänzen und die Vergleichspaare testen. Die vorhandene Automatik bildet nur Paare aufeinanderfolgender hinterlegter Wahlen.
 
 
 Die Website besteht aus statischen HTML-Dateien mit mitgeliefertem CSS, JavaScript und Leaflet 1.9.4. GitHub Pages liefert die Dateien aus. Die Datenbank läuft bei Supabase. `registry` ist ein Schema innerhalb dieser PostgreSQL-Datenbank. PostGIS verwaltet die räumlichen Geometrien. Die Edge Function vermittelt zwischen dem Browser und dem Datenbestand. Ein eigener PHP-Server und eine lokale MySQL-Installation sind für diese Fassung nicht erforderlich.
 
 ### Hauptkarte und Register haben unterschiedliche Aufgaben
 
-**index.html** zeichnet zuerst die enthaltenen Geometrien und Ergebnisse. Mit Freigabe lädt JavaScript über Fetch aktuelle Zahlen für ein Wahlpaar und eine Stimmenart nach. Die Hauptkarte kontrolliert API-Version 4, Vergleichspaar, Stimmenart, 299 Gebiete je Serie, ganzzahlige nichtnegative Stimmen und Summen. Unter anderem müssen gültige und ungültige Stimmen zusammen die Zahl der Wählenden ergeben. Eine abgebrochene, fehlerhafte oder unvollständige Anfrage lässt die lokale Fassung als Grundlage stehen. Der Status zeigt den aktiven Datenstand.
+**index.html** zeichnet zuerst die enthaltenen Geometrien und Ergebnisse. Mit Freigabe lädt JavaScript über Fetch aktuelle Zahlen für ein Wahlpaar und eine Stimmenart nach. Die Hauptkarte kontrolliert API-Version 4, Vergleichspaar, Stimmenart, die vollständigen Gebietsnummern je Gebietsstand, ganzzahlige nichtnegative Stimmen und Summen. Unter anderem müssen gültige und ungültige Stimmen zusammen die Zahl der Wählenden ergeben. Eine abgebrochene, fehlerhafte oder unvollständige Anfrage lässt die lokale Fassung als Grundlage stehen. Der Status zeigt den aktiven Datenstand.
 
 **register.html** lädt zuerst den Katalog. Die Auswahl von Wahltyp, Jahr, Gebiet, Ebene und Partei hängt vom Ergebnis der vorherigen Abfrage ab. Das Register verarbeitet die zurückgelieferten GeoJSON-Features und zeigt Gebietsabdeckung und Legende. Beim Widerruf von Supabase werden laufende Anfragen abgebrochen, Geometrien und Registerergebnisse entfernt. Die lokale Hauptkarte bleibt zugänglich.
 
@@ -99,6 +107,7 @@ Basisadresse der [Edge Function mit Wahlkatalog](https://gxhhcxmxnhlkgolvprpk.su
 | `elections` | keine weiteren | Veröffentlichte Wahl- und Gebietskombinationen |
 | `parties` | `layer` | Parteien der ausgewählten Kombination |
 | `results` | `layer`, `party` | Gebietsumrisse und ausgewählte Ergebnisse als GeoJSON |
+| `originals` | `ballot`, `pair=1998-2002` | Zwei Originalserien, getrennt nach Wahljahr. Die Länderwerte berechnet der Browser. |
 | `atlas` | `ballot`, `pair` | Zahlen für historische Wahl, umgerechnete Vorwahl und spätere Wahl |
 
 Der Wert von `layer` kommt aus der Katalog-ID und wird per URLSearchParams kodiert. Beispiel für die [Zweitstimmen 2021 → 2025](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas?action=atlas&ballot=second&pair=2021-2025). Der Direktaufruf eines API-Links stellt eine Verbindung zu Supabase her.
@@ -107,12 +116,12 @@ Der Wert von `layer` kommt aus der Katalog-ID und wird per URLSearchParams kodie
 
 Die Projektimporte trennen Wahlereignisse (`registry.wm_elections`), Gebiete mit Geometrien (`wm_regions`), Datensätze und Freigabe (`wm_sets`), Wahlberechtigte und Wählende (`wm_participation`), gültige und ungültige Stimmen (`wm_totals`), Einzelwerte (`wm_votes`) und Vergleichspaare (`wm_pairs`). Die API beschreibt ihren Speicher als `registry.wm`. Grundlage dieser Beschreibung sind die Projektimporte und der öffentliche Katalog. Ein administrativer Datenbankabzug ist nicht enthalten.
 
-Das private Python-Importsystem für 2005, 2009 und 2013 prüft beide Gebietsstände, die 16 Landessummen, die Bundeswerte und die Geometrien. Die Datenbankprobe nutzt einen Rollback. Import und Freigabe erfolgen separat.
+Das private Python-Importsystem v4 für 1998, 2002, 2005, 2009 und 2013 verarbeitet mehrere Wahljahre in einer Transaktion. Es prüft die verfügbaren Gebietsstände, die 16 Landessummen, die Bundeswerte und die Geometrien. Die Datenbankprobe nutzt einen Rollback. Import und Freigabe erfolgen separat.
 
-Für den nächsten Import, etwa die BTW 2002, sind folgende Arbeitsschritte vorgesehen.
+Für den nächsten Import, etwa die BTW 1994, sind folgende Arbeitsschritte vorgesehen.
 
 1. Amtliche Ergebnisse, Grenzen und Lizenzangaben sichern. Veröffentlichungsstand, Korrekturen und Gebietskennungen festhalten.
-2. Historischen Originalstand und eine gegebenenfalls verfügbare Umrechnung auf 2005 getrennt normalisieren. Parteien, Einzelbewerbungen, Sammelpositionen und fehlende Werte prüfen.
+2. Historischen Originalstand und eine gegebenenfalls verfügbare Umrechnung auf 1998 getrennt normalisieren. Parteien, Einzelbewerbungen, Sammelpositionen und fehlende Werte prüfen.
 3. Geometrien in PostGIS validieren, für das Web vereinfachen und als GeoJSON in WGS84 ausgeben. Stimmen je Gebiet und Stimmenart gegen amtliche Summen prüfen.
 4. Zunächst unveröffentlicht importieren. Abdeckung, Duplikate und Vergleichbarkeit prüfen. Erst dann Datensätze und zulässige Vergleichspaare freigeben.
 5. Katalog, Parteienliste und Stichproben im Register kontrollieren. Für die Hauptkarte zusätzlich Jahresauswahl, Paarlogik, Prüfregeln und mitgelieferte Daten aktualisieren.
@@ -154,6 +163,10 @@ python -m http.server 8000 --bind 127.0.0.1
 **Abnahmetest.** Im Netzwerkmonitor die Protokollierung aktivieren und die Seite frisch öffnen. Vor jeder Freigabe und nach Ablehnung dürfen keine Anfragen an Supabase, terrestris oder OSM erscheinen. Dienste einzeln zulassen. Karte verschieben, den Hintergrund wechseln und erneut widerrufen. Den Status für alle sechs Wahljahre, beide Stimmenarten und alle fünf Vergleichspaare prüfen. Im Register die Abdeckung kontrollieren. Impressum und Datenschutz müssen ohne Freigabe erreichbar sein.
 
 ## Quellen und Abgabeumfang
+
+- [Ergebnisse 1998](https://www.bundeswahlleiterin.de/bundestagswahlen/1998.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 1998](https://www.bundeswahlleiterin.de/bundestagswahlen/1998/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 1998, Wahlkreiskarte für die Wahl zum 14. Deutschen Bundestag Grundlage der Geoinformationen © Geobasis-DE / BKG (2016).
+
+- [Ergebnisse 2002](https://www.bundeswahlleiterin.de/bundestagswahlen/2002.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2002](https://www.bundeswahlleiterin.de/bundestagswahlen/2002/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2002, Wahlkreiskarte für die Wahl zum 15. Deutschen Bundestag Grundlage der Geoinformationen © Geobasis-DE / BKG (2016).
 
 - [Ergebnisse 2005](https://www.bundeswahlleiterin.de/bundestagswahlen/2005.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2005](https://www.bundeswahlleiterin.de/bundestagswahlen/2005/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2005, Wahlkreiskarte für die Wahl zum 16. Deutschen Bundestag. Grundlage der Geoinformationen © Geobasis-DE / BKG (2016). Generalisierte WGS84-Geometrien auf sechs Dezimalstellen gerundet. Anteile aus gültigen Stimmen berechnet.
 

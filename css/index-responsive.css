@@ -155,7 +155,7 @@
 }
 
 #years {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 #pairRow {
   margin-top: 11px;
