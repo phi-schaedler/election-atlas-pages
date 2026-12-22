@@ -1,9 +1,10 @@
 'use strict';
-// Color Code Main gemäß Projektliste. PDS mit eigener historischer Darstellungsfarbe.
+// Color Code Main gemäß Projektliste. PDS und B90/Gr mit eigener Darstellungsfarbe.
 const mainColors = new Map([
   ['SPD', '#E3000F'],
   ['CDU', '#000000'],
   ['CSU', '#0570C9'],
+  ['B90/GR', '#007A6D'],
   ['GRÜNE', '#1AA037'],
   ['DIE LINKE', '#E3000F'],
   ['PDS', '#A31758'],

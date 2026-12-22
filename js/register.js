@@ -335,7 +335,8 @@
     const caption =
       (ballots[selection.ballot] || selection.ballot) +
       ' · ' +
-      selection.day.split('-').reverse().join('.');
+      selection.day.split('-').reverse().join('.') +
+      (['bt90', 'bt94'].includes(selection.dataset) ? ' · Grenzen rekonstruiert von ZEIT ONLINE' : '');
     const data = {
       party,
       caption: party + ' · ' + caption + ' · ' + selection.boundary + ' · Runde ' + selection.round_no,
@@ -417,6 +418,7 @@
         ' von ' +
         shares.length +
         ' Gebieten mit Ergebnissen.' +
+        (['bt90', 'bt94'].includes(selection.dataset) ? ' Grenzen rekonstruiert von ZEIT ONLINE.' : '') +
         (absent ? ' Ohne Geometrie: ' + absent + '.' : ''),
     );
   }

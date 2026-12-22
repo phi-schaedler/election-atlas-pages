@@ -350,8 +350,8 @@
     results =
       next === 'states'
         ? {
-            prior: Atlas.aggregate(rawResults.old, stored.old),
-            new: Atlas.aggregate(rawResults.new, stored.new),
+            prior: Atlas.aggregate(rawResults.old, stored.old, names.old),
+            new: Atlas.aggregate(rawResults.new, stored.new, names.new),
           }
         : rawResults;
     if (next !== vintage) {
@@ -383,7 +383,8 @@
     const dates = Atlas.dates;
     $('subtitle').textContent = isCompare()
       ? vintage === 'states'
-        ? '16 Bundesländer · 328 bzw. 299 Wahlkreise, je Land summiert'
+        ? '16 Bundesländer · Stimmen je Land summiert' +
+          (names.old === '1990' ? ' · GRÜNE 1990 inkl. B90/Gr' : '')
         : 'Vergleich auf Grenzen von ' +
           names.new +
           (pair.includes('2005')

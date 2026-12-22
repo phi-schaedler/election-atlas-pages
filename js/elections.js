@@ -34,7 +34,7 @@ Atlas.series = function (pair) {
   return record;
 };
 // Vergleich ohne gemeinsame Wahlkreise. Erst Stimmen summieren, dann Anteile bilden.
-Atlas.aggregate = (rows, areas) => {
+Atlas.aggregate = (rows, areas, year) => {
   const sums = {};
   for (const [nr, row] of Object.entries(rows)) {
     const state = areas[nr].land;
@@ -42,7 +42,8 @@ Atlas.aggregate = (rows, areas) => {
     for (const k of ['eligible', 'voters', 'valid', 'invalid']) dest[k] += row[k];
     for (const kind of ['p', 'other'])
       for (const [raw, n] of Object.entries(row[kind])) {
-        const name = raw === 'F.D.P.' ? 'FDP' : raw;
+        // 1990 sind beide Listen in den Originalzahlen getrennt und nur für diesen Vergleich summiert.
+        const name = raw === 'F.D.P.' ? 'FDP' : year === '1990' && raw === 'B90/Gr' ? 'GRÜNE' : raw;
         dest[kind][name] = (dest[kind][name] ?? 0) + n;
       }
   }
@@ -54,7 +55,8 @@ Atlas.addOptions = function (id, items) {
     ...items.map((value) => {
       const button = document.createElement('button');
       button.dataset.val = value;
-      button.textContent = value.replace('-', ' → ');
+      button.textContent = value.replace('-', '–');
+      button.setAttribute('aria-label', value.replace('-', ' bis '));
       return button;
     }),
   );

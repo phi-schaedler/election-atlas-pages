@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-dns-prefetch-control" content="off" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Election Atlas · Bundestagswahlen 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025</title>
+    <title>
+      Election Atlas · Bundestagswahlen 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025
+    </title>
 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="stylesheet" href="assets/libraries/leaflet.css" />
@@ -18,6 +20,10 @@
     <script defer src="js/database.js"></script>
     <script defer src="data/boundaries/europe.js"></script>
     <script defer src="js/background.js"></script>
+    <script defer src="data/results/1990.js"></script>
+    <script defer src="data/boundaries/1990.js"></script>
+    <script defer src="data/results/1994.js"></script>
+    <script defer src="data/boundaries/1994.js"></script>
     <script defer src="data/results/1998.js"></script>
     <script defer src="data/boundaries/1998.js"></script>
     <script defer src="data/results/2002.js"></script>
@@ -193,13 +199,21 @@
         Anteil der späteren Wahl abzüglich des früheren Anteils in Prozentpunkten. Die beiden
         Klassengrenzen teilen die unterschiedlichen absoluten Veränderungen in drei etwa gleich große
         Gruppen. Fehlende Einzelwerte sind grau. Die Auswahlliste enthält nur Parteien mit mindestens
-        einem vergleichbaren Wahlkreis.
+        einem vergleichbaren Gebiet.
       </p>
       <p>
-        Jede Einzelkarte zeigt die historischen Wahlkreise. 1998 gab es 328, ab 2002 jeweils 299. Der
-        Vergleich 1998 → 2002 summiert die Stimmen beider Wahlen je Bundesland und berechnet die Anteile
-        aus den Landessummen. Die 16 Flächen sind aus den Wahlkreisen von 2002 zusammengeführt. Suche
-        nach Bundesland oder Länderschlüssel. F.D.P. und FDP werden im Vergleich als FDP geführt.
+        Die Einzelkarten zeigen von 1990 bis 1998 jeweils 328 Wahlkreise, ab 2002 jeweils 299. Für 1990
+        und 1994 sind die Grenzen rekonstruiert. Die Wahlkreisnummern änderten sich. Suche beispielsweise
+        nach Nummer 249 in Berlin und wechsle zwischen 1990 und 1994.
+      </p>
+      <p>
+        Die Vergleiche 1990 → 1994, 1994 → 1998 und 1998 → 2002 summieren die gültigen Stimmen und die
+        Parteistimmen je Bundesland. Die 16 Flächen sind aus den Wahlkreisen von 2002 zusammengeführt.
+        Suche nach Bundesland oder Länderschlüssel. F.D.P. und FDP werden im Vergleich als FDP geführt.
+      </p>
+      <p>
+        1990 sind GRÜNE und B90/Gr in der Einzelkarte getrennt. Nur für den Vergleich mit 1994 werden
+        ihre Stimmen zusammengezählt und als GRÜNE dargestellt. Diese Summe ist eine eigene Berechnung.
       </p>
       <p>
         Ab 2002 zeigt der Vergleich die Grenzen der späteren Wahl und amtlich umgerechnete Vorwahlwerte.
@@ -209,6 +223,26 @@
         historischen Tabellen kann auch bedeuten, dass die Partei dort nicht antrat.
       </p>
       <h2 id="quellen">Quellen und Datenstand</h2>
+      <p>
+        <b>1990 und 1994 · jeweils 328 Wahlkreise</b><br />
+        Amtliche Ergebnisse der
+        <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/1990.html">Bundestagswahl 1990</a>
+        und der
+        <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/1994.html">Bundestagswahl 1994</a>.
+        © Der Bundeswahlleiter, Wiesbaden 2016.
+      </p>
+      <p>
+        Die
+        <a
+          href="https://github.com/ZeitOnline/bundestagswahl-historische-wahlkreis-daten/tree/a786c09c90e6ac5a10c47ac3cfaa711e836234d7/shapes_historical"
+          >Wahlkreisgrenzen 1990 und 1994</a
+        >
+        hat ZEIT ONLINE auf Basis von 1998 rekonstruiert. Die Linien können von den damaligen Grenzen
+        abweichen. Election Atlas hat die Wahlkreisnummern vereinheitlicht und die Koordinaten auf acht
+        Nachkommastellen gerundet. Die bearbeiteten Geometrien stehen wie die Vorlage unter
+        <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        Grundlage und Geobasisnachweis siehe 1998.
+      </p>
       <p>
         <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/1998.html">Bundestagswahl 1998</a> ·
         328 Wahlkreise. © Der Bundeswahlleiter, Wiesbaden 2016.

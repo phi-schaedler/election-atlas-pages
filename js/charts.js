@@ -39,6 +39,13 @@ Atlas.chart = function (
     (p, q) => (b.p[q] ?? -1) - (b.p[p] ?? -1) || (prior?.p[q] ?? 0) - (prior?.p[p] ?? 0),
   );
   const others = [...new Set([...Object.keys(b.other), ...Object.keys(prior?.other || {})])];
+  if (prior && names.old === '1990')
+    el.append(
+      asText(
+        'p',
+        'GRÜNE 1990 umfasst hier GRÜNE und B90/Gr zusammen. Die Einzelkarte weist beide getrennt aus.',
+      ),
+    );
   const max = Math.max(...listedParties.flatMap((p) => [share(b, p) || 0, share(prior, p) || 0]), 1);
   function bar(p, other) {
     const val = (row) => row?.[other ? 'other' : 'p'][p] ?? null;

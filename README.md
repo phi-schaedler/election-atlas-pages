@@ -1,7 +1,7 @@
 # Election Atlas – Bundestagswahlen auf der Karte
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
-**Dokumentierter Stand 22.12.2026** · Deutschland · 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise 1998, danach 299
+**Dokumentierter Stand 22.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
 
 [Hauptkarte](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/index.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
@@ -13,8 +13,8 @@ Die Ergebnisse sind aggregierte Gebietsdaten. Die Karte zeigt weder individuelle
 
 | Bereich | Umgesetzt | Derzeitige Grenze |
 | --- | --- | --- |
-| Einzelwahlen | Bundestagswahlen 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
-| Zeitvergleich | 1998 → 2002 auf Landesebene, anschließend auf Wahlkreisebene für 2002 → 2005, 2005 → 2009, 2009 → 2013, 2013 → 2017, 2017 → 2021 und 2021 → 2025, Schieberegler und Differenzkarte | Kein direkter Vergleich 2017 → 2025 |
+| Einzelwahlen | Bundestagswahlen 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
+| Zeitvergleich | 1990 → 1994, 1994 → 1998 und 1998 → 2002 auf Landesebene, anschließend auf Wahlkreisebene für 2002 → 2005, 2005 → 2009, 2009 → 2013, 2013 → 2017, 2017 → 2021 und 2021 → 2025, Schieberegler und Differenzkarte | Kein direkter Vergleich 2017 → 2025 |
 | Datenbank | PostgreSQL und PostGIS bei Supabase, Zugriff über die Edge Function election-atlas | Kein öffentliches Schreib- oder Importformular |
 | Hauptkarte | Lokaler Datenstand und optionale Aktualisierung zur Laufzeit | Neue Wahljahre erfordern auch eine Anpassung der Hauptkarte |
 | Register | Dynamische Auswahl aus dem veröffentlichten Datenkatalog | Benötigt eine Freigabe für Supabase und eine Verbindung |
@@ -36,6 +36,8 @@ Die Links oben führen zum veröffentlichten Projekt. Dieses Paket dokumentiert 
 
 | Wahl | Datenstand im Projekt | Einzelkarte | Als Vorwahl |
 | --- | --- | --- | --- |
+| 02.12.1990 | Endgültiges Ergebnis | 328 rekonstruierte Wahlkreise | Vergleich mit 1994 auf Landesebene |
+| 16.10.1994 | Endgültiges Ergebnis | 328 rekonstruierte Wahlkreise | Vergleich mit 1998 auf Landesebene |
 | 27.09.1998 | Endgültiges Ergebnis | 328 Wahlkreise | Vergleich mit 2002 auf Landesebene |
 | 22.09.2002 | Endgültiges Ergebnis | 299 Wahlkreise | Umgerechnet auf 2005 |
 | 18.09.2005 | Inklusive Nachwahl in Dresden I am 02.10.2005 | Grenzen 2005 | Umgerechnet auf 2009 |
@@ -45,7 +47,13 @@ Die Links oben führen zum veröffentlichten Projekt. Dieses Paket dokumentiert 
 | 26.09.2021 | Einschließlich Teilwiederholung in Berlin vom 11.02.2024, Stand 23.02.2024 | Grenzen 2021 | Umgerechnet auf 2025 |
 | 23.02.2025 | Endgültig, Stand 14.03.2025 | Grenzen 2025 | Noch kein Folgejahr |
 
-Die Hauptkarte enthält acht Wahljahre. Das Register zeigt 1998 und 2002 nach Freigabe der Originale in Supabase. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
+Die Hauptkarte enthält zehn Wahljahre. Das Register zeigt 1990 und 1994 nach Freigabe der Originale in Supabase. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
+
+### 1990 und 1994
+
+Die Wahlkreisgrenzen beider Jahrgänge sind Rekonstruktionen von ZEIT ONLINE. Alle Stimmen kommen aus den endgültigen amtlichen Ergebnissen. Wahlkreis 249 zeigt, warum sich die Nummern nicht für Differenzkarten eignen. 1990 bezeichnete er Berlin-Tiergarten, Wedding und Nord-Charlottenburg, 1994 Berlin-Mitte und Prenzlauer Berg. Deshalb zeigen die ersten drei Vergleiche die 16 Länder. Die Berechnung verwendet die Zugehörigkeit eines Wahlkreises zum jeweiligen Land am Wahltag. Der Grenzverlauf der Rekonstruktionen beeinflusst die Summen nicht.
+
+**Grüne Listen 1990.** Die Einzelkarte führt GRÜNE (1.788.200 Zweitstimmen) und B90/Gr (559.207) wie die amtliche Tabelle getrennt. B90/Gr erhält einen eigenen Grünton (#007A6D). Nur im Ländervergleich mit 1994 werden beide zu einer analytischen Gruppe GRÜNE zusammengefasst. Das ergibt 2.347.407 Zweitstimmen für 1990. Einzelbewerber 1994 sind eine Sammelkategorie, die bei der stärksten Partei und den Parteifiltern außen vor bleibt.
 
 **Warum die Gebietsstände wichtig sind.** Ein Wahlkreis kann bei gleicher Nummer andere Gemeinden enthalten. Die Einzelansicht verwendet die damalige Abgrenzung. Im Vergleich 1998 → 2002 würden bei einem bloßen Nummernabgleich 29 Wahlkreise entfallen und weitere falsch zugeordnet. Die verwendete Ergebnisdatei 2002 enthält keine Spalten für die Vorperiode. Die Karte addiert die absoluten Stimmen und die gültigen Stimmen pro Land und Jahr. Der Länderanteil ergibt sich aus dem Verhältnis dieser Summen. Die 16 Vergleichsflächen wurden aus den 2002er Wahlkreisen zusammengeführt. Bei Grenzänderungen im Detail bleibt die Zuordnung zum jeweiligen Land am Wahltag maßgeblich. Eine Umrechnung von 1998 auf die einzelnen Wahlkreise 2002 wird hier nicht angeboten.
 
@@ -107,7 +115,7 @@ Basisadresse der [Edge Function mit Wahlkatalog](https://gxhhcxmxnhlkgolvprpk.su
 | `elections` | keine weiteren | Veröffentlichte Wahl- und Gebietskombinationen |
 | `parties` | `layer` | Parteien der ausgewählten Kombination |
 | `results` | `layer`, `party` | Gebietsumrisse und ausgewählte Ergebnisse als GeoJSON |
-| `originals` | `ballot`, `pair=1998-2002` | Zwei Originalserien, getrennt nach Wahljahr. Die Länderwerte berechnet der Browser. |
+| `originals` | `ballot`, `pair=1990-1994`, `1994-1998` oder `1998-2002` | Zwei Originalserien, getrennt nach Wahljahr. Die Länderwerte berechnet der Browser. |
 | `atlas` | `ballot`, `pair` | Zahlen für historische Wahl, umgerechnete Vorwahl und spätere Wahl |
 
 Der Wert von `layer` kommt aus der Katalog-ID und wird per URLSearchParams kodiert. Beispiel für die [Zweitstimmen 2021 → 2025](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas?action=atlas&ballot=second&pair=2021-2025). Der Direktaufruf eines API-Links stellt eine Verbindung zu Supabase her.
@@ -116,12 +124,12 @@ Der Wert von `layer` kommt aus der Katalog-ID und wird per URLSearchParams kodie
 
 Die Projektimporte trennen Wahlereignisse (`registry.wm_elections`), Gebiete mit Geometrien (`wm_regions`), Datensätze und Freigabe (`wm_sets`), Wahlberechtigte und Wählende (`wm_participation`), gültige und ungültige Stimmen (`wm_totals`), Einzelwerte (`wm_votes`) und Vergleichspaare (`wm_pairs`). Die API beschreibt ihren Speicher als `registry.wm`. Grundlage dieser Beschreibung sind die Projektimporte und der öffentliche Katalog. Ein administrativer Datenbankabzug ist nicht enthalten.
 
-Das private Python-Importsystem v4 für 1998, 2002, 2005, 2009 und 2013 verarbeitet mehrere Wahljahre in einer Transaktion. Es prüft die verfügbaren Gebietsstände, die 16 Landessummen, die Bundeswerte und die Geometrien. Die Datenbankprobe nutzt einen Rollback. Import und Freigabe erfolgen separat.
+Das private Python-Importsystem v5 für 1990, 1994, 1998, 2002, 2005, 2009 und 2013 verarbeitet mehrere Wahljahre in einer Transaktion. Es prüft die verfügbaren Gebietsstände, die 16 Landessummen, die Bundeswerte und die Geometrien. Die Datenbankprobe nutzt einen Rollback. Import und Freigabe erfolgen separat.
 
-Für den nächsten Import, etwa die BTW 1994, sind folgende Arbeitsschritte vorgesehen.
+Für den nächsten Import, etwa die BTW 1987, sind folgende Arbeitsschritte vorgesehen.
 
 1. Amtliche Ergebnisse, Grenzen und Lizenzangaben sichern. Veröffentlichungsstand, Korrekturen und Gebietskennungen festhalten.
-2. Historischen Originalstand und eine gegebenenfalls verfügbare Umrechnung auf 1998 getrennt normalisieren. Parteien, Einzelbewerbungen, Sammelpositionen und fehlende Werte prüfen.
+2. Historischen Originalstand und eine gegebenenfalls verfügbare Umrechnung auf das folgende Wahlgebiet getrennt normalisieren. Parteien, Einzelbewerbungen, Sammelpositionen und fehlende Werte prüfen.
 3. Geometrien in PostGIS validieren, für das Web vereinfachen und als GeoJSON in WGS84 ausgeben. Stimmen je Gebiet und Stimmenart gegen amtliche Summen prüfen.
 4. Zunächst unveröffentlicht importieren. Abdeckung, Duplikate und Vergleichbarkeit prüfen. Erst dann Datensätze und zulässige Vergleichspaare freigeben.
 5. Katalog, Parteienliste und Stichproben im Register kontrollieren. Für die Hauptkarte zusätzlich Jahresauswahl, Paarlogik, Prüfregeln und mitgelieferte Daten aktualisieren.
@@ -160,9 +168,12 @@ python -m http.server 8000 --bind 127.0.0.1
 
 **Veröffentlichung.** Zuerst die Verantwortlichkeit und Anbieterangaben bestätigen. Dann alle vier HTML-Dateien und die vier Ordner im bestehenden Pages-Verzeichnis gemeinsam aktualisieren. Die früheren Dateien app.js, config.js und style.css im Stamm sind entfallen. Die neuen Dateien in js und css bleiben erforderlich. README.md im Repository-Stamm ablegen. Nach dem Deployment in einem neuen Browserprofil testen. Keine Datenbankpasswörter, Service-Role-Schlüssel, privaten Backups oder Rohdaten mit Zugangsdaten veröffentlichen.
 
-**Abnahmetest.** Im Netzwerkmonitor die Protokollierung aktivieren und die Seite frisch öffnen. Vor jeder Freigabe und nach Ablehnung dürfen keine Anfragen an Supabase, terrestris oder OSM erscheinen. Dienste einzeln zulassen. Karte verschieben, den Hintergrund wechseln und erneut widerrufen. Den Status für alle sechs Wahljahre, beide Stimmenarten und alle fünf Vergleichspaare prüfen. Im Register die Abdeckung kontrollieren. Impressum und Datenschutz müssen ohne Freigabe erreichbar sein.
+**Abnahmetest.** Im Netzwerkmonitor die Protokollierung aktivieren und die Seite frisch öffnen. Vor jeder Freigabe und nach Ablehnung dürfen keine Anfragen an Supabase, terrestris oder OSM erscheinen. Dienste einzeln zulassen. Karte verschieben, den Hintergrund wechseln und erneut widerrufen. Den Status für alle zehn Wahljahre, beide Stimmenarten und alle neun Vergleichspaare prüfen. Im Register die Abdeckung kontrollieren. Impressum und Datenschutz müssen ohne Freigabe erreichbar sein.
 
 ## Quellen und Abgabeumfang
+
+- [Ergebnisse 1990](https://www.bundeswahlleiterin.de/bundestagswahlen/1990.html) und [Ergebnisse 1994](https://www.bundeswahlleiterin.de/bundestagswahlen/1994.html), © Der Bundeswahlleiter, Wiesbaden 2016.
+- [ZEIT ONLINE, rekonstruierte Wahlkreise 1990 und 1994](https://github.com/ZeitOnline/bundestagswahl-historische-wahlkreis-daten/tree/a786c09c90e6ac5a10c47ac3cfaa711e836234d7/shapes_historical), auf Grundlage der Wahlkreiskarte 1998 mit dem unten genannten Geobasisnachweis. Die bearbeiteten Geometrien in `data/boundaries/1990.js` und `1994.js` sowie im Register stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bearbeitung durch Election Atlas mit dreistelligen Schlüsseln, WGS84-Koordinaten auf acht Nachkommastellen und Zuordnung der amtlichen Namen. Die Rekonstruktion hat räumliche Unsicherheiten und eignet sich für die Übersicht, nicht für parzellenscharfe Aussagen.
 
 - [Ergebnisse 1998](https://www.bundeswahlleiterin.de/bundestagswahlen/1998.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 1998](https://www.bundeswahlleiterin.de/bundestagswahlen/1998/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 1998, Wahlkreiskarte für die Wahl zum 14. Deutschen Bundestag Grundlage der Geoinformationen © Geobasis-DE / BKG (2016).
 
