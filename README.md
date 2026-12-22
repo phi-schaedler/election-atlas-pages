@@ -1,7 +1,7 @@
 # Election Atlas – Bundestagswahlen auf der Karte
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
-**Dokumentierter Stand 22.12.2026** · Deutschland · 2009, 2013, 2017, 2021 und 2025 · 299 Wahlkreise pro Wahl
+**Dokumentierter Stand 22.12.2026** · Deutschland · 2005, 2009, 2013, 2017, 2021 und 2025 · 299 Wahlkreise pro Wahl
 
 [Hauptkarte](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/index.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
@@ -13,10 +13,10 @@ Die Ergebnisse sind aggregierte Gebietsdaten. Die Karte zeigt weder individuelle
 
 | Bereich | Umgesetzt | Derzeitige Grenze |
 | --- | --- | --- |
-| Einzelwahlen | Bundestagswahlen 2009, 2013, 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
-| Zeitvergleich | 2009 → 2013, 2013 → 2017, 2017 → 2021 und 2021 → 2025, Schieberegler und Differenzkarte | Kein direkter Vergleich 2017 → 2025 |
+| Einzelwahlen | Bundestagswahlen 2005, 2009, 2013, 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
+| Zeitvergleich | 2005 → 2009, 2009 → 2013, 2013 → 2017, 2017 → 2021 und 2021 → 2025, Schieberegler und Differenzkarte | Kein direkter Vergleich 2017 → 2025 |
 | Datenbank | PostgreSQL und PostGIS bei Supabase, Zugriff über die Edge Function election-atlas | Kein öffentliches Schreib- oder Importformular |
-| Hauptkarte | Eingebetteter Datenstand und optionale Aktualisierung zur Laufzeit | Neue Wahljahre erfordern auch eine Anpassung der Hauptkarte |
+| Hauptkarte | Lokaler Datenstand und optionale Aktualisierung zur Laufzeit | Neue Wahljahre erfordern auch eine Anpassung der Hauptkarte |
 | Register | Dynamische Auswahl aus dem veröffentlichten Datenkatalog | Benötigt eine Freigabe für Supabase und eine Verbindung |
 | Hintergrund | Dunkler WMS ohne Beschriftung, OSM Standard und lokale Länderkarte | Freie Dienste ohne zugesicherte Verfügbarkeit |
 | Datenschutz | Drei getrennte Freigaben, Widerruf, Impressum und Datenschutzhinweise | Betreiber- und Vertragsprüfung vor Freigabe abschließen |
@@ -36,15 +36,16 @@ Die Links oben führen zum veröffentlichten Projekt. Dieses Paket dokumentiert 
 
 | Wahl | Datenstand im Projekt | Einzelkarte | Als Vorwahl |
 | --- | --- | --- | --- |
+| 18.09.2005 | Inklusive Nachwahl in Dresden I am 02.10.2005 | Grenzen 2005 | Umgerechnet auf 2009 |
 | 27.09.2009 | Endgültiges Ergebnis | Grenzen 2009 | Umgerechnet auf 2013 |
 | 22.09.2013 | Endgültiges Ergebnis | Grenzen 2013 | Umgerechnet auf 2017 |
 | 24.09.2017 | Endgültig, Stand 06.10.2017 | Grenzen 2017 | Umgerechnet auf 2021 |
 | 26.09.2021 | Einschließlich Teilwiederholung in Berlin vom 11.02.2024, Stand 23.02.2024 | Grenzen 2021 | Umgerechnet auf 2025 |
 | 23.02.2025 | Endgültig, Stand 14.03.2025 | Grenzen 2025 | Noch kein Folgejahr |
 
-Die Hauptkarte enthält fünf Wahljahre. Das Register zeigt 2009 nach Freigabe der geprüften Datensätze bt09 und bt09_g13 in Supabase. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
+Die Hauptkarte enthält sechs Wahljahre. Das Register zeigt 2005 nach Freigabe der geprüften Datensätze bt05 und bt05_g09 in Supabase. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
 
-**Warum die Gebietsstände wichtig sind.** Ein Wahlkreis kann bei gleicher Nummer andere Gemeinden enthalten. Die Einzelansicht verwendet die damalige Abgrenzung. Der Vergleich arbeitet für beide Jahre auf den Grenzen der späteren Wahl. Dafür werden die amtlich umgerechneten Vorwahlwerte aus den Spalten „Vorperiode“ der 2013er Datei für die BTW 2009 und sonst aus `VorpAnzahl` verwendet. Bei einzelnen Wahlvorschlägen enthalten diese Daten nur einen Sammelwert „Übrige“. Eine getrennte Veränderung lässt sich daraus nicht herleiten.
+**Warum die Gebietsstände wichtig sind.** Ein Wahlkreis kann bei gleicher Nummer andere Gemeinden enthalten. Die Einzelansicht verwendet die damalige Abgrenzung. Der Vergleich arbeitet für beide Jahre auf den Grenzen der späteren Wahl. Dafür werden die amtlich umgerechneten Vorwahlwerte aus den Spalten „Vorperiode“ der jeweils folgenden Wahl für die Bundestagswahlen 2005 und 2009 und sonst aus `VorpAnzahl` verwendet. Bei einzelnen Wahlvorschlägen enthalten diese Daten nur einen Sammelwert „Übrige“. Eine getrennte Veränderung lässt sich daraus nicht herleiten.
 
 ### Wie die Farben entstehen
 
@@ -56,7 +57,32 @@ Die Hauptkarte enthält fünf Wahljahre. Das Register zeigt 2009 nach Freigabe d
 
 ## Technische Architektur
 
-Die Website besteht aus statischen HTML-Dateien mit eingebettetem CSS, JavaScript und Leaflet 1.9.4. GitHub Pages liefert die Dateien aus. Die Datenbank läuft bei Supabase. `registry` ist ein Schema innerhalb dieser PostgreSQL-Datenbank. PostGIS verwaltet die räumlichen Geometrien. Die Edge Function vermittelt zwischen dem Browser und dem Datenbestand. Ein eigener PHP-Server und eine lokale MySQL-Installation sind für diese Fassung nicht erforderlich.
+### Verzeichnisstruktur seit der BTW 2005
+
+| Pfad | Zuständigkeit |
+| --- | --- |
+| `js/config.js` | Öffentliche API-Adresse, Wahltermine und zeitliche Reihenfolge |
+| `js/elections.js` | Jahres- und Paarwahl, Zuordnung der historischen und umgerechneten Daten |
+| `js/map.js` | Hauptkarte, Suchfunktion, Kartenebenen, Zeitvergleich und Status |
+| `js/register.js` | Dynamischer Katalog, Filter, GeoJSON und Ergebnisanzeige |
+| `js/database.js` | API-Adressen, Datenabrufe und Plausibilitätskontrollen |
+| `js/background.js` | Gemeinsame Hintergrundauswahl und Rückfall auf die lokale Karte |
+| `js/colors.js` | Parteifarben, historische Namen, Quantile und feste Klassen |
+| `js/legend.js`, `js/charts.js` | Legende, Differenzklassen und Diagramm der Hauptkarte |
+| `js/cookies.js` | Freigaben, Widerruf und Synchronisation |
+| `css/` | Gemeinsame Regeln und getrennte Styles für Hauptkarte, Register, Rechtstexte und kleine Bildschirme |
+| `assets/libraries/` | Leaflet inklusive Lizenz und Bilddateien |
+| `data/boundaries/` | Geometrien als GeoJSON-Objekte je Wahljahr und lokale Europaübersicht |
+| `data/results/` | Originalergebnisse je Jahr und umgerechnete Vorwahlergebnisse je Wahlpaar |
+
+Die HTML-Seiten laden klassische Skripte mit `defer` in festgelegter Reihenfolge. Die Daten sind JavaScript-Dateien mit einer einzigen Zuweisung pro Datei. Dadurch funktioniert die vollständig entpackte Hauptkarte auch über `file:`. Beim Start lädt sie alle lokalen Jahrgänge. Die Aufteilung verkleinert die HTML-Datei und erlaubt dem Browser, unveränderte Jahresdateien separat zwischenzuspeichern. Das übertragene Datenvolumen beim ersten Besuch umfasst weiterhin alle lokalen Daten.
+
+**Beispiel Dresden.** Wähle 2005, Zweitstimmen und Wahlkreis 160. Das Endergebnis enthält die Nachwahl am 2. Oktober bereits. Für Dresden I erscheinen 156.581 gültige Zweitstimmen. Im Vergleich 2005 → 2009 sind die Grenzen von 2009 maßgeblich. Eine identische Nummer garantiert keine identische Fläche.
+
+**Neues Wahljahr.** Nach Prüfung der Quelle zuerst die Datenbank inklusive Vergleichspaar ergänzen. Für die lokale Vorschau anschließend Original, umgerechnete Vorwahl und Grenzen als separate Dateien liefern. Diese in index.html vor map.js einbinden, den Wahltag in config.js hinzufügen, die Datenquellen in beiden Seiten ergänzen und die Vergleichspaare testen. Die vorhandene Automatik bildet nur Paare aufeinanderfolgender hinterlegter Wahlen.
+
+
+Die Website besteht aus statischen HTML-Dateien mit mitgeliefertem CSS, JavaScript und Leaflet 1.9.4. GitHub Pages liefert die Dateien aus. Die Datenbank läuft bei Supabase. `registry` ist ein Schema innerhalb dieser PostgreSQL-Datenbank. PostGIS verwaltet die räumlichen Geometrien. Die Edge Function vermittelt zwischen dem Browser und dem Datenbestand. Ein eigener PHP-Server und eine lokale MySQL-Installation sind für diese Fassung nicht erforderlich.
 
 ### Hauptkarte und Register haben unterschiedliche Aufgaben
 
@@ -81,15 +107,15 @@ Der Wert von `layer` kommt aus der Katalog-ID und wird per URLSearchParams kodie
 
 Die Projektimporte trennen Wahlereignisse (`registry.wm_elections`), Gebiete mit Geometrien (`wm_regions`), Datensätze und Freigabe (`wm_sets`), Wahlberechtigte und Wählende (`wm_participation`), gültige und ungültige Stimmen (`wm_totals`), Einzelwerte (`wm_votes`) und Vergleichspaare (`wm_pairs`). Die API beschreibt ihren Speicher als `registry.wm`. Grundlage dieser Beschreibung sind die Projektimporte und der öffentliche Katalog. Ein administrativer Datenbankabzug ist nicht enthalten.
 
-Das private Python-Importsystem für 2009 und 2013 prüft beide Gebietsstände, die 16 Landessummen, die Bundeswerte und die Geometrien. Die Datenbankprobe nutzt einen Rollback. Import und Freigabe erfolgen separat.
+Das private Python-Importsystem für 2005, 2009 und 2013 prüft beide Gebietsstände, die 16 Landessummen, die Bundeswerte und die Geometrien. Die Datenbankprobe nutzt einen Rollback. Import und Freigabe erfolgen separat.
 
-Für den nächsten Import, etwa die BTW 2005, sind folgende Arbeitsschritte vorgesehen.
+Für den nächsten Import, etwa die BTW 2002, sind folgende Arbeitsschritte vorgesehen.
 
 1. Amtliche Ergebnisse, Grenzen und Lizenzangaben sichern. Veröffentlichungsstand, Korrekturen und Gebietskennungen festhalten.
-2. Historischen Originalstand und eine gegebenenfalls verfügbare Umrechnung auf 2009 getrennt normalisieren. Parteien, Einzelbewerbungen, Sammelpositionen und fehlende Werte prüfen.
+2. Historischen Originalstand und eine gegebenenfalls verfügbare Umrechnung auf 2005 getrennt normalisieren. Parteien, Einzelbewerbungen, Sammelpositionen und fehlende Werte prüfen.
 3. Geometrien in PostGIS validieren, für das Web vereinfachen und als GeoJSON in WGS84 ausgeben. Stimmen je Gebiet und Stimmenart gegen amtliche Summen prüfen.
 4. Zunächst unveröffentlicht importieren. Abdeckung, Duplikate und Vergleichbarkeit prüfen. Erst dann Datensätze und zulässige Vergleichspaare freigeben.
-5. Katalog, Parteienliste und Stichproben im Register kontrollieren. Für die Hauptkarte zusätzlich Jahresauswahl, Paarlogik, Prüfregeln und eingebettete Daten aktualisieren.
+5. Katalog, Parteienliste und Stichproben im Register kontrollieren. Für die Hauptkarte zusätzlich Jahresauswahl, Paarlogik, Prüfregeln und mitgelieferte Daten aktualisieren.
 
 Landtags-, Europa- und Kommunalwahlen sowie internationale Datensätze sind Ausbauziele. Andere Wahlsysteme verlangen eigene Regeln für Wahlgänge, Kandidaturen, Stimmenarten und Gebietsanzahl. Eine pauschale Prüfung auf 299 Gebiete wäre dort falsch.
 
@@ -99,7 +125,7 @@ Landtags-, Europa- und Kommunalwahlen sowie internationale Datensätze sind Ausb
 | --- | --- | --- |
 | Dunkel · terrestris | [Freier WMS](https://terrestris.de/produkte/freier-osm-wms/), Ebene `OSM-WMS-no-labels` | Standard nach Freigabe, ohne Ortsnamen. CSS entsättigt und invertiert ausschließlich die Kacheln. |
 | OpenStreetMap | [OSM Standard](https://operations.osmfoundation.org/policies/tiles/) | Klassische Karte mit Straßennamen und Orten. Einfach im Feld Hintergrund wechseln. |
-| Dunkel · lokal | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), Admin 0, 1:50 Mio. | Eingebetteter, generalisierter Europaausschnitt. Keine Straßen oder externen Kartenanfragen. |
+| Dunkel · lokal | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), Admin 0, 1:50 Mio. | Mitgelieferter, generalisierter Europaausschnitt. Keine Straßen oder externen Kartenanfragen. |
 
 Die Anwendung hat drei getrennte Freigaben. Der aktive Hintergrund lässt sich während der Sitzung ändern. Gespeichert werden die Freigaben im Cookie `ea_services_v2` für 30 Tage. Bei gleichzeitiger Freigabe beider Kartendienste hat terrestris beim nächsten Seitenaufruf Vorrang. Die Auswahl einer gesperrten Karte öffnet die Einstellungen. Ein vollständiger Kachelausfall führt zur lokalen Übersicht. Es gibt keinen automatischen Wechsel zum anderen Onlineanbieter.
 
@@ -107,7 +133,7 @@ GitHub Pages stellt die Seite in jedem Fall bereit. Die Wahlkreissuche bleibt lo
 
 ## Installation und Prüfung
 
-Die vier HTML-Dateien gehören zusammen in dasselbe Verzeichnis. Es gibt keinen Build-Schritt. Für einen lokalen Test im entpackten Ordner genügt Python 3.
+Alle vier HTML-Dateien und die Ordner js, css, assets und data gehören zusammen ins gleiche Verzeichnis. Es gibt keinen Build-Schritt. Für einen lokalen Test im entpackten Ordner genügt Python 3.
 
 ```bash
 python -m http.server 8000 --bind 127.0.0.1
@@ -123,11 +149,13 @@ python -m http.server 8000 --bind 127.0.0.1
 | [datenschutz.html](./datenschutz.html) | Datenschutzhinweise und Widerruf, vor Veröffentlichung Betreiberangaben prüfen |
 | README.md | Diese Projektdokumentation |
 
-**Veröffentlichung.** Zuerst die Verantwortlichkeit und Anbieterangaben bestätigen. Dann die vier HTML-Dateien im bestehenden Pages-Verzeichnis gemeinsam aktualisieren. README.md im Repository-Stamm ablegen. Nach dem Deployment in einem neuen Browserprofil testen. Keine Datenbankpasswörter, Service-Role-Schlüssel, privaten Backups oder Rohdaten mit Zugangsdaten veröffentlichen.
+**Veröffentlichung.** Zuerst die Verantwortlichkeit und Anbieterangaben bestätigen. Dann alle vier HTML-Dateien und die vier Ordner im bestehenden Pages-Verzeichnis gemeinsam aktualisieren. Die früheren Dateien app.js, config.js und style.css im Stamm sind entfallen. Die neuen Dateien in js und css bleiben erforderlich. README.md im Repository-Stamm ablegen. Nach dem Deployment in einem neuen Browserprofil testen. Keine Datenbankpasswörter, Service-Role-Schlüssel, privaten Backups oder Rohdaten mit Zugangsdaten veröffentlichen.
 
-**Abnahmetest.** Im Netzwerkmonitor die Protokollierung aktivieren und die Seite frisch öffnen. Vor jeder Freigabe und nach Ablehnung dürfen keine Anfragen an Supabase, terrestris oder OSM erscheinen. Dienste einzeln zulassen. Karte verschieben, den Hintergrund wechseln und erneut widerrufen. Den Status für alle fünf Wahljahre, beide Stimmenarten und alle vier Vergleichspaare prüfen. Im Register die Abdeckung kontrollieren. Impressum und Datenschutz müssen ohne Freigabe erreichbar sein.
+**Abnahmetest.** Im Netzwerkmonitor die Protokollierung aktivieren und die Seite frisch öffnen. Vor jeder Freigabe und nach Ablehnung dürfen keine Anfragen an Supabase, terrestris oder OSM erscheinen. Dienste einzeln zulassen. Karte verschieben, den Hintergrund wechseln und erneut widerrufen. Den Status für alle sechs Wahljahre, beide Stimmenarten und alle fünf Vergleichspaare prüfen. Im Register die Abdeckung kontrollieren. Impressum und Datenschutz müssen ohne Freigabe erreichbar sein.
 
 ## Quellen und Abgabeumfang
+
+- [Ergebnisse 2005](https://www.bundeswahlleiterin.de/bundestagswahlen/2005.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2005](https://www.bundeswahlleiterin.de/bundestagswahlen/2005/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2005, Wahlkreiskarte für die Wahl zum 16. Deutschen Bundestag. Grundlage der Geoinformationen © Geobasis-DE / BKG (2016). Generalisierte WGS84-Geometrien auf sechs Dezimalstellen gerundet. Anteile aus gültigen Stimmen berechnet.
 
 - [Ergebnisse 2009](https://www.bundeswahlleiterin.de/bundestagswahlen/2009.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2009](https://www.bundeswahlleiterin.de/bundestagswahlen/2009/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2008, Wahlkreiskarte für die Wahl zum 17. Deutschen Bundestag. Grundlage der Geoinformationen © Bundesamt für Kartographie und Geodäsie (www.bkg.bund.de). Generalisierte Teilflächen je Wahlkreis zusammengeführt. Die Lambert/Bessel-Projektion enthält keine eindeutige Datumstransformation nach WGS84. Die Lage eignet sich zur Übersicht, nicht zur Grenzvermessung.
 

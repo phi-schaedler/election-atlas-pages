@@ -1,0 +1,90 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f2f6fa;
+  color: #142941;
+  font:
+    16px/1.55 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+main {
+  margin: clamp(28px, 8vh, 84px) auto;
+  width: min(620px, 92%);
+}
+a {
+  color: #114ea7;
+  text-underline-offset: 4px;
+}
+a:focus-visible {
+  outline: 3px solid #4487ea;
+  outline-offset: 3px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 19px;
+  letter-spacing: -0.6px;
+  font-weight: 760;
+  text-decoration: none;
+  color: #142941;
+  width: fit-content;
+}
+article {
+  margin: 22px 0 18px;
+  background: white;
+  border: 1px solid #dae2ed;
+  border-radius: 16px;
+  padding: clamp(20px, 5vw, 36px);
+  box-shadow: 0 6px 25px #14294107;
+}
+h1 {
+  font-size: clamp(27px, 5vw, 35px);
+  letter-spacing: -1px;
+  margin: 0;
+}
+p {
+  color: #455f7c;
+  margin: 3px 0 22px;
+}
+dl {
+  margin: 0;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  padding: 15px 0;
+  gap: 4px 12px;
+  border-top: 1px solid #e1e8f0;
+}
+dl div:last-child {
+  padding-bottom: 0;
+}
+dt {
+  font-size: 14px;
+  color: #49617c;
+  font-weight: 600;
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+nav a {
+  padding: 6px 0;
+}
+@media (max-width: 530px) {
+  dl div {
+    grid-template-columns: 1fr;
+  }
+}
