@@ -1,13 +1,13 @@
 'use strict';
-// Color Code Main gemäß Projektliste. PDS und B90/Gr mit eigener Darstellungsfarbe.
+// Color Code Main gemäß Projektliste. PDS und Die Linke teilen den Farbton #8C46A5.
 const mainColors = new Map([
   ['SPD', '#E3000F'],
   ['CDU', '#000000'],
   ['CSU', '#0570C9'],
   ['B90/GR', '#007A6D'],
   ['GRÜNE', '#1AA037'],
-  ['DIE LINKE', '#E3000F'],
-  ['PDS', '#A31758'],
+  ['DIE LINKE', '#8C46A5'],
+
   ['FDP', '#FFEF00'],
   ['AFD', '#0489DB'],
   ['DIE PARTEI', '#B92837'],
@@ -31,10 +31,18 @@ const missing = '#BFCBD8';
 const zero = '#FFFFFF';
 const fixedCuts = [5, 10, 15, 20, 30];
 const labelNumber = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 4 });
+// Rohbezeichnungen und API-Schlüssel bleiben erhalten. Nur die Anzeige wird vereinheitlicht.
+const isLeft = (value) => /^(?:pds|die linke\.?|pds → die linke)$/i.test(String(value).trim());
+function displayParty(value) {
+  if (isLeft(value)) return value === 'PDS' ? 'PDS' : value === 'PDS → Die Linke' ? value : 'Die Linke';
+  if (value === 'F.D.P.') return 'FDP';
+  if (value === 'B90/Gr.') return 'B90/Gr';
+  return value;
+}
 function partyKey(party) {
   if (party === 'F.D.P.') return 'FDP';
   if (party === 'Tierschutz') return 'TIERSCHUTZPARTEI';
-  if (party === 'Die Linke.') return 'DIE LINKE';
+  if (isLeft(party)) return 'DIE LINKE';
   if (party === 'HEIMAT (2021: NPD)') return 'NPD';
   if (party === 'Wir Bürger (2021: LKR)') return 'LKR';
   if (party === 'Die Tierschutzpartei') return 'TIERSCHUTZPARTEI';
@@ -93,4 +101,3 @@ function makeScale(party, shares, method) {
 }
 
 const main = (p) => mainColors.get(partyKey(p)) || fallback;
-const linke = (p) => partyKey(p) === 'DIE LINKE';

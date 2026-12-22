@@ -6,7 +6,15 @@
   const file = location.protocol === 'file:';
 
   Atlas.addOptions('years', Atlas.years);
-  Atlas.addOptions('pairs', Atlas.pairs);
+  Atlas.addOptions('ticks', Atlas.years);
+  const years = Atlas.years;
+  const ticks = Array.from($('ticks').children);
+  ticks.forEach((b, i) => {
+    b.dataset.year = years[i];
+    b.removeAttribute('data-val');
+    b.onclick = () => jump(years[i]);
+  });
+  for (const id of ['from', 'to']) $(id).replaceChildren(...years.map((y) => new Option(y, y)));
   let pair = Atlas.pairs.at(-1),
     stored;
   try {
@@ -39,7 +47,7 @@
     if (cls) el.className = cls;
     return el;
   };
-  let year = 'old',
+  let year = 'new',
     ballot = 'second',
     mode = 'winner',
     party = 'SPD',
@@ -52,12 +60,17 @@
     winners = {},
     results = {},
     version = 0;
-  const isCompare = () => mode === 'swipe' || mode === 'delta';
-  const geoYear = () => (stored.byState && isCompare() ? 'states' : isCompare() ? 'new' : year);
+  let slider = false,
+    preferredLevel = 'districts';
+  const isCompare = () => slider || mode === 'delta';
+  const forcedStates = () => isCompare() && stored.byState;
+  const states = () => preferredLevel === 'states' || forcedStates();
+  const active = () => (isCompare() ? 'new' : year);
+  const geoYear = () => (states() ? 'states' : active());
   const voteTitle = () => (ballot === 'second' ? 'Zweitstimmen' : 'Erststimmen');
   let names = { old: pair.split('-')[0], new: pair.split('-')[1], prior: pair.split('-')[0] };
   const title = () => (isCompare() ? names.old + ' und ' + names.new : names[year]);
-  const get = (set, nr) => results[set === 'states' ? 'new' : set]?.[nr];
+  const get = (set, nr) => results[set === 'states' ? active() : set]?.[nr];
   function share(b, p = party) {
     return b && Object.hasOwn(b.p, p) && b.valid > 0 ? (b.p[p] * 100) / b.valid : null;
   }
@@ -93,26 +106,6 @@
   beforePane.style.zIndex = '405';
   const baseRenderer = L.svg({ padding: 0.32 }).addTo(map);
   const priorRenderer = L.svg({ padding: 0.32, pane: clipPaneName }).addTo(map);
-  // Die beiden roten Parteien bleiben auch in der Flächenkarte unterscheidbar.
-  const svgTag = (name, attrs) => {
-    const e = document.createElementNS('http://www.w3.org/2000/svg', name);
-    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-    return e;
-  };
-  const defs = svgTag('defs', {}),
-    pattern = svgTag('pattern', {
-      id: 'leftHatch',
-      width: 6,
-      height: 6,
-      patternUnits: 'userSpaceOnUse',
-      patternTransform: 'rotate(40)',
-    });
-  pattern.append(
-    svgTag('rect', { width: 6, height: 6, fill: main('Die Linke') }),
-    svgTag('rect', { width: 1.55, height: 6, fill: 'white' }),
-  );
-  defs.append(pattern);
-  $('map').querySelector('.leaflet-overlay-pane svg').prepend(defs);
   function clip() {
     const split = Number($('swipe').value);
     $('divider').style.setProperty('--split', split + '%');
@@ -133,7 +126,7 @@
   $('swipe').oninput = clip;
   map.on('move zoom resize', clip);
   function fit(bounds) {
-    map.fitBounds(bounds, { animate: false, paddingTopLeft: [16, 64], paddingBottomRight: [16, 48] });
+    map.fitBounds(bounds, { animate: false, paddingTopLeft: [16, 64], paddingBottomRight: [16, 111] });
     clip();
   }
   function reset() {
@@ -154,6 +147,18 @@
   }
   function tooltip(nr) {
     const line = nr + ' · ' + keyFor(nr).name;
+    if (isCompare() && mode === 'winner')
+      return (
+        line +
+        '\n' +
+        ['prior', 'new']
+          .map((k) => {
+            const b = get(k, nr),
+              winner = top(b);
+            return names[k] + ' · ' + winner + ' ' + percent(share(b, winner));
+          })
+          .join('\n')
+      );
     if (isCompare())
       return (
         line +
@@ -208,41 +213,43 @@
   }
   function style(nr, before) {
     let fill;
-    if (mode === 'winner') fill = linke(winners[nr]) ? 'url(#leftHatch)' : main(winners[nr]);
-    else if (mode === 'delta') fill = scale.paint(diff(nr));
-    else fill = scale.paint(share(get(before ? 'prior' : vintage, nr)));
+    const row = get(before ? 'prior' : vintage, nr);
+    if (mode === 'winner') fill = main(top(row));
+    else if (mode === 'delta') fill = before ? scale.left.paint(share(row)) : scale.paint(diff(nr));
+    else fill = scale.paint(share(row));
     return { ...outline(nr), fillColor: fill, fillOpacity: 1, opacity: 1, fill: true };
   }
   function paint() {
     areas.setStyle((f) => style(f.id, false));
-    if (mode === 'swipe') {
+    if (slider) {
       if (!map.hasLayer(side)) side.addTo(map);
       side.setStyle((f) => style(f.id, true));
       clip();
     } else side.remove();
     if (picked) {
       paths.get(picked).bringToFront();
-      if (mode === 'swipe')
+      if (slider)
         side.eachLayer((l) => {
           if (l.feature.id === picked) l.bringToFront();
         });
     }
   }
   function options() {
-    // Ein fehlendes Ergebnis bleibt auch im Vergleich fehlend.
     const available = new Map();
     for (const nr of ids) {
-      const row = get(geoYear(), nr);
-      for (const [p, n] of Object.entries(row.p)) {
-        if (isCompare() && diff(nr, p) == null) continue;
-        available.set(p, (available.get(p) || 0) + n);
+      for (const slot of isCompare() ? ['new', 'prior'] : [active()]) {
+        for (const [p, n] of Object.entries(get(slot, nr).p)) {
+          if (mode === 'delta' && diff(nr, p) == null) continue;
+          available.set(p, (available.get(p) || 0) + n);
+        }
       }
     }
     roster = [...available.keys()].sort(
       (a, b) => available.get(b) - available.get(a) || a.localeCompare(b, 'de'),
     );
     if (!roster.length) throw Error('Keine Parteien verfügbar');
-    party = selectedParty(party) || roster[0];
+    party =
+      selectedParty(party) || (party === 'B90/Gr' && roster.includes('GRÜNE') ? 'GRÜNE' : roster[0]);
     $('party').replaceChildren(...roster.map((p) => new Option(p, p)));
     $('party').value = party;
   }
@@ -266,6 +273,7 @@
       year,
       vintage,
       top,
+      slider,
       voteTitle,
       chooseParty,
       diff,
@@ -330,30 +338,42 @@
       maxZoom: 12,
       animate: false,
       paddingTopLeft: [16, 72],
-      paddingBottomRight: wide ? [390, 55] : [16, Math.floor(map.getSize().y * 0.68)],
+      paddingBottomRight: wide
+        ? [Math.min(390, map.getSize().x * 0.52), 112]
+        : [16, Math.floor(map.getSize().y * 0.67)],
     });
   }
   $('search').oninput = () => {
     $('search').setCustomValidity('');
-    if (/^\d{3} · /.test($('search').value)) search();
+    if (/^\d{2,3} · /.test($('search').value)) search();
   };
   $('search').onkeydown = (e) => {
     if (e.key === 'Enter') search();
   };
   $('go').onclick = search;
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !$('about').open) closeChart();
+    if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeChart();
   });
   function redraw() {
     const next = geoYear(),
       initial = !areas;
-    results =
-      next === 'states'
-        ? {
-            prior: Atlas.aggregate(rawResults.old, stored.old, names.old),
-            new: Atlas.aggregate(rawResults.new, stored.new, names.new),
-          }
-        : rawResults;
+    // Nur Originalzahlen auf Landesebene. Auf Wahlkreisebene liegt die Vorwahl auf den neueren Grenzen.
+    const normalize = (key, geos, when) =>
+      Atlas.prepareRows(
+        rawResults[key],
+        geos,
+        when,
+        states(),
+        isCompare(),
+        names,
+        isCompare() && mode !== 'winner',
+      );
+    results = {};
+    results[active()] = normalize(active(), stored[active()], names[active()]);
+    if (isCompare())
+      results.prior = states()
+        ? normalize('old', stored.old, names.old)
+        : normalize('prior', stored.new, names.old);
     if (next !== vintage) {
       picked = null;
       $('chart').hidden = true;
@@ -364,7 +384,7 @@
       ['years', names[year]],
       ['modes', mode],
       ['ballots', ballot],
-      ['pairs', pair],
+      ['levels', states() ? 'states' : 'districts'],
     ]) {
       for (const b of $(id).children)
         b.setAttribute(
@@ -377,31 +397,63 @@
         );
     }
     $('pairRow').hidden = !isCompare();
+    $('years').hidden = isCompare();
+    $('compare').setAttribute('aria-checked', String(slider));
+    $('levels').firstElementChild.disabled = forcedStates();
+    $('levels').firstElementChild.title = forcedStates()
+      ? 'Für dieses Paar fehlen umgerechnete Wahlkreisdaten.'
+      : '';
+    $('from').value = names.old;
+    $('to').value = names.new;
+    for (const el of $('from').options) el.disabled = el.value >= names.new;
+    for (const el of $('to').options) el.disabled = el.value <= names.old;
     const labels = document.querySelectorAll('.tags b');
-    labels[0].textContent = names.old;
-    labels[1].textContent = names.new;
-    const dates = Atlas.dates;
-    $('subtitle').textContent = isCompare()
-      ? vintage === 'states'
-        ? '16 Bundesländer · Stimmen je Land summiert' +
-          (names.old === '1990' ? ' · GRÜNE 1990 inkl. B90/Gr' : '')
-        : 'Vergleich auf Grenzen von ' +
-          names.new +
-          (pair.includes('2005')
-            ? ' · 2005 einschließlich Nachwahl Dresden I.'
-            : pair.includes('2021')
-              ? ' · 2021 einschließlich Teilwiederholung in Berlin.'
-              : ' · Amtlich umgerechnete Vorwahlwerte für ' + names.old + '.')
-      : dates[names[year]];
+    labels[0].textContent = names.old + (mode === 'delta' ? ' · Anteil' : '');
+    labels[1].textContent = mode === 'delta' ? 'Δ ' + names.new + ' − ' + names.old : names.new;
+    let note = Atlas.dates[names[year]];
+    if (isCompare()) {
+      note = forcedStates()
+        ? 'Nur Bundesländer · keine vergleichbaren Wahlkreisgrenzen'
+        : states()
+          ? '16 Bundesländer · Originalstimmen je Land summiert'
+          : 'Wahlkreisgrenzen ' + names.new + ' · Vorwahl umgerechnet';
+      if (names.old === '1990' && mode !== 'winner') note += ' · 1990 inkl. B90/Gr bei GRÜNE';
+      if (pair.includes('2021')) note += ' · inkl. Teilwiederholung in Berlin';
+      if (pair.includes('2005')) note += ' · inkl. Nachwahl Dresden I';
+    } else if (states()) note = note.split(' · ')[0] + ' · 16 Bundesländer';
+    $('subtitle').textContent = note;
     $('partyRow').hidden = mode === 'winner';
-    $('scaleRow').hidden = mode === 'winner' || mode === 'delta';
-    $('divider').hidden = mode !== 'swipe';
+    $('scaleRow').hidden = mode === 'winner' || (mode === 'delta' && !slider);
+    $('scaleRow').querySelector('label').textContent = mode === 'delta' ? 'Links' : 'Klassen';
+    $('divider').hidden = !slider;
+    $('swipe').setAttribute(
+      'aria-label',
+      mode === 'delta'
+        ? 'Trennlinie zwischen früherem Anteil und Veränderung'
+        : 'Trennlinie zwischen den Wahlen',
+    );
+    const start = years.indexOf(names[isCompare() ? 'old' : year]),
+      end = years.indexOf(names[active()]);
+    const caption =
+      mode === 'delta' ? 'Gewinn / Verlust' : mode === 'winner' ? 'Stärkste Partei' : 'Stimmenanteil';
     $('caption').textContent =
-      mode === 'swipe'
-        ? names.old + ' links · ' + names.new + ' rechts'
-        : mode === 'delta'
-          ? 'Gewinn / Verlust · ' + names.new + ' minus ' + names.old
-          : 'Wahlkreis anklicken für alle Ergebnisse';
+      (isCompare() ? names.old + ' – ' + names.new : names[year]) +
+      ' · ' +
+      caption +
+      ' · ' +
+      (states() ? 'Bundesländer' : 'Wahlkreise');
+    $('earlier').disabled = start === 0;
+    $('later').disabled = end === years.length - 1;
+    ticks.forEach((el, i) => {
+      const marked = i === start || i === end;
+      el.setAttribute('aria-pressed', String(marked));
+      el.classList.toggle('between', i > start && i < end);
+      el.classList.toggle('span', i >= start && i < end);
+      el.title = isCompare() ? years[Math.max(0, i - 1)] + ' – ' + years[Math.max(i, 1)] : years[i];
+      el.setAttribute('aria-label', el.title);
+    });
+    if (isCompare()) $('ticks').ariaLabel = 'Vergleich bis zum gewählten Jahr mit der vorherigen Wahl';
+    else $('ticks').ariaLabel = 'Wahljahr auswählen';
     if (source) status(source, sourceState);
     options();
     legend();
@@ -428,18 +480,37 @@
       redraw();
     }
   }
-  bindGroup('years', (x) => {
-    if (isCompare()) mode = 'share';
-    const defaultPairs = Object.fromEntries(
-      Atlas.years.map((y, i) => [y, Atlas.pairs[i] || Atlas.pairs.at(-1)]),
-    );
-    changePair(defaultPairs[x], x);
+  function jump(x) {
+    const index = Math.max(1, years.indexOf(x));
+    changePair(Atlas.pairs[index - 1], isCompare() ? years[index] : x);
+  }
+  function shift(step) {
+    if (!isCompare()) return jump(years[years.indexOf(names[year]) + step]);
+    const a = years[years.indexOf(names.old) + step],
+      b = years[years.indexOf(names.new) + step];
+    if (a && b) changePair(a + '-' + b, b);
+  }
+  $('earlier').onclick = () => shift(-1);
+  $('later').onclick = () => shift(1);
+  $('from').onchange = $('to').onchange = () => {
+    const a = $('from').value,
+      b = $('to').value;
+    if (a < b) changePair(a + '-' + b, b);
+  };
+  bindGroup('years', jump);
+  bindGroup('levels', (level) => {
+    preferredLevel = level;
+    redraw();
   });
-  bindGroup('pairs', (x) => changePair(x, x.split('-')[1]));
   bindGroup('modes', (x) => {
     mode = x;
     redraw();
   });
+  $('compare').onclick = () => {
+    slider = !slider;
+    redraw();
+  };
+  $('seats').onclick = () => Atlas.openSeats(isCompare() ? [names.old, names.new] : [names[year]]);
   bindGroup('ballots', (x) => {
     ballot = x;
     load();
@@ -481,7 +552,7 @@
     pending = req;
     const timer = setTimeout(() => req.abort(), 20000);
     try {
-      const data = await Atlas.fetchPair(pair, ballot, req.signal, stored);
+      const data = await Atlas.loadSeries(pair, ballot, req.signal, stored);
       if (seq !== version) return;
       rawResults = data;
       redraw();

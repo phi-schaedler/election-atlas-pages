@@ -5,16 +5,17 @@
 
 [Hauptkarte](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/index.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
-Election Atlas ist ein interaktiver Wahlatlas und der erste Teil eines erweiterbaren Wahldatenregisters. Er beantwortet drei Fragen. Welche Partei hat in einem Wahlkreis die meisten Stimmen erhalten? Wo ist eine bestimmte Partei besonders stark? Wie hat sich ihr Stimmenanteil zwischen zwei Wahlen verändert, wenn man für beide Jahre dieselben Gebietsgrenzen verwendet?
+Election Atlas zeigt die Ergebnisse von zehn Bundestagswahlen auf zwei räumlichen Ebenen. Wo hat eine Partei die meisten Stimmen erhalten? Wie hat sich ihr Anteil in einem Bundesland verändert? Wie verteilen sich die Mandate im gewählten Bundestag?
 
-Die Ergebnisse sind aggregierte Gebietsdaten. Die Karte zeigt weder individuelle Wahlentscheidungen noch Hochrechnungen, Mandatsverteilungen oder eine aktuelle Wahlprognose.
+Die Karte verwendet aggregierte Wahlergebnisse. Die Sitzgrafik zeigt die bundesweite Verteilung der Mandate nach der Wahl. Spätere Fraktionswechsel, Nachrücker und aktuelle Umfragen sind darin nicht enthalten.
 
 ## Was bereits funktioniert
 
 | Bereich | Umgesetzt | Derzeitige Grenze |
 | --- | --- | --- |
 | Einzelwahlen | Bundestagswahlen 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
-| Zeitvergleich | 1990 → 1994, 1994 → 1998 und 1998 → 2002 auf Landesebene, anschließend auf Wahlkreisebene für 2002 → 2005, 2005 → 2009, 2009 → 2013, 2013 → 2017, 2017 → 2021 und 2021 → 2025, Schieberegler und Differenzkarte | Kein direkter Vergleich 2017 → 2025 |
+| Zeitvergleich | Alle 45 Kombinationen der zehn Wahlen auf Landesebene, sechs benachbarte Paare zusätzlich auf Wahlkreisebene | Wahlkreise nur mit umgerechneter Vorwahl |
+| Sitzverteilung | Ein farbiger Punkt je Mandat, interaktive Parteienliste und absolute Mehrheit für eine oder zwei Wahlen | Bundesergebnis je Wahl |
 | Datenbank | PostgreSQL und PostGIS bei Supabase, Zugriff über die Edge Function election-atlas | Kein öffentliches Schreib- oder Importformular |
 | Hauptkarte | Lokaler Datenstand und optionale Aktualisierung zur Laufzeit | Neue Wahljahre erfordern auch eine Anpassung der Hauptkarte |
 | Register | Dynamische Auswahl aus dem veröffentlichten Datenkatalog | Benötigt eine Freigabe für Supabase und eine Verbindung |
@@ -29,8 +30,17 @@ Die Links oben führen zum veröffentlichten Projekt. Dieses Paket dokumentiert 
 2. Wähle **2021**, **Zweitstimmen** und **Stärkste Partei**. Die Legende zählt die Wahlkreise pro stärkster Partei. Diese Zahl ist kein bundesweiter Stimmenanteil.
 3. Suche einen Wahlkreis über seinen Namen oder seine Nummer. Ein Klick öffnet das Ergebnisdiagramm. Wähle dort eine Partei, um ihre räumliche Verteilung zu sehen.
 4. Öffne **Stimmenanteil** und vergleiche automatische und feste Klassen. Bei kleinen Parteien zeigen Quantile häufig mehr regionale Unterschiede.
-5. Wechsle zu **Vergleich**, wähle **2021 → 2025** und verschiebe die Trennlinie mit Maus, Touch oder Pfeiltasten. Die frühere Wahl liegt links. Beide Seiten nutzen dieselbe Skala.
-6. Öffne **Gewinn / Verlust**. Prüfe, wo derselbe Parteianteil gestiegen oder gesunken ist. Wechsle anschließend zur Einzelwahl 2021 und beachte den geänderten Gebietsstand.
+5. Aktiviere **Vergleich mit Schieberegler**. Klicke unten auf **2025**. Links siehst du die Werte von 2021 auf den Wahlkreisgrenzen von 2025, rechts die Ergebnisse 2025. Bewege den Griff mit der Maus, per Touch oder mit den Pfeiltasten. Für den Stimmenanteil nutzen beide Seiten eine gemeinsame Skala.
+6. Schalte auf **Bundesländer**. Die Auswahl der Partei bleibt erhalten, wenn sie im neuen Datenstand vorkommt. Die Legende für **Stärkste Partei** zählt jetzt Länder. Die beiden Zahlen pro Partei gelten für die frühere und die spätere Wahl.
+7. Öffne **Gewinn / Verlust**. Links siehst du den früheren Anteil in Prozent, rechts die Veränderung in Prozentpunkten. Die Legende erklärt beide Skalen. Schalte den Regler aus, um die Veränderung auf der ganzen Karte zu sehen.
+8. Wähle **Von** 2002 und **Bis** 2025, danach **PDS → Die Linke** und suche nach Berlin. **Sitze** öffnet die beiden bundesweiten Sitzverteilungen. Bewege die Maus über eine Partei oder wähle sie per Tastatur oder Touch aus, um ihre Mandate hervorzuheben.
+
+### Jahre und Gebietsebene wählen
+
+Die Hauptkarte startet bei den Zweitstimmen 2025 auf Wahlkreisebene. In der Einzelansicht öffnet ein Klick auf die Zeitleiste das gewählte Jahr. Im Vergleich kombiniert der Klick die Wahl mit ihrer direkten Vorwahl. Beim ersten Jahr 1990 öffnet sich 1990–1994. Die Pfeile verschieben beide Enden um jeweils eine Wahl. Die Felder **Von** und **Bis** erlauben längere Zeiträume. Zum Zurückkehren zur Einzelwahl den Regler ausschalten und **Stärkste Partei** oder **Stimmenanteil** wählen.
+
+Für die sechs aufeinanderfolgenden Paare ab 2002 stehen umgerechnete Wahlkreisdaten zur Verfügung. Hier haben Wahlkreise Vorrang. Bei den übrigen 39 Paaren wechselt die Karte automatisch zu Bundesländern. Die zuletzt selbst gewählte Ebene bleibt beim Wechsel zu einem geeigneten Paar erhalten. Die Länderwerte verwenden die Originalergebnisse des jeweiligen Jahres. Pro Land werden die Parteistimmen addiert und durch die Summe der gültigen Stimmen geteilt. So erhalten unterschiedlich große Wahlkreise das richtige Gewicht.
+
 
 ## Wahl- und Gebietsstände
 
@@ -53,23 +63,48 @@ Die Hauptkarte enthält zehn Wahljahre. Das Register zeigt 1990 und 1994 nach Fr
 
 Die Wahlkreisgrenzen beider Jahrgänge sind Rekonstruktionen von ZEIT ONLINE. Alle Stimmen kommen aus den endgültigen amtlichen Ergebnissen. Wahlkreis 249 zeigt, warum sich die Nummern nicht für Differenzkarten eignen. 1990 bezeichnete er Berlin-Tiergarten, Wedding und Nord-Charlottenburg, 1994 Berlin-Mitte und Prenzlauer Berg. Deshalb zeigen die ersten drei Vergleiche die 16 Länder. Die Berechnung verwendet die Zugehörigkeit eines Wahlkreises zum jeweiligen Land am Wahltag. Der Grenzverlauf der Rekonstruktionen beeinflusst die Summen nicht.
 
-**Grüne Listen 1990.** Die Einzelkarte führt GRÜNE (1.788.200 Zweitstimmen) und B90/Gr (559.207) wie die amtliche Tabelle getrennt. B90/Gr erhält einen eigenen Grünton (#007A6D). Nur im Ländervergleich mit 1994 werden beide zu einer analytischen Gruppe GRÜNE zusammengefasst. Das ergibt 2.347.407 Zweitstimmen für 1990. Einzelbewerber 1994 sind eine Sammelkategorie, die bei der stärksten Partei und den Parteifiltern außen vor bleibt.
+**Grüne Listen 1990.** Die Einzelkarte führt GRÜNE (1.788.200 Zweitstimmen) und B90/Gr (559.207) wie die amtliche Tabelle getrennt. B90/Gr erhält einen eigenen Grünton (#007A6D). Bei Vergleichen der Stimmenanteile und Veränderungen von 1990 mit einer späteren Wahl werden beide zu einer analytischen Gruppe GRÜNE zusammengefasst. Das ergibt 2.347.407 Zweitstimmen für 1990. Einzelbewerber 1994 sind eine Sammelkategorie, die bei der stärksten Partei und den Parteifiltern außen vor bleibt.
 
 **Warum die Gebietsstände wichtig sind.** Ein Wahlkreis kann bei gleicher Nummer andere Gemeinden enthalten. Die Einzelansicht verwendet die damalige Abgrenzung. Im Vergleich 1998 → 2002 würden bei einem bloßen Nummernabgleich 29 Wahlkreise entfallen und weitere falsch zugeordnet. Die verwendete Ergebnisdatei 2002 enthält keine Spalten für die Vorperiode. Die Karte addiert die absoluten Stimmen und die gültigen Stimmen pro Land und Jahr. Der Länderanteil ergibt sich aus dem Verhältnis dieser Summen. Die 16 Vergleichsflächen wurden aus den 2002er Wahlkreisen zusammengeführt. Bei Grenzänderungen im Detail bleibt die Zuordnung zum jeweiligen Land am Wahltag maßgeblich. Eine Umrechnung von 1998 auf die einzelnen Wahlkreise 2002 wird hier nicht angeboten.
 
 **Beispiel Berlin.** Unter Gewinn / Verlust das Paar 1998 → 2002, SPD und Zweitstimmen auswählen. Die Suche nach Berlin zeigt 740.915 von 1.957.959 gegenüber 685.170 von 1.872.133 gültigen Stimmen. Die Anteile sanken von 37,84 % auf 36,60 %. Die Differenz von −1,24 Prozentpunkten wurde vor der Rundung berechnet.
 
-**Ab 2002** arbeitet der Vergleich für beide Jahre auf den Grenzen der späteren Wahl. Dafür werden die amtlich umgerechneten Vorwahlwerte aus den Spalten „Vorperiode“ der jeweils folgenden Wahl für die Bundestagswahlen 2002, 2005 und 2009 und sonst aus `VorpAnzahl` verwendet. Bei einzelnen Wahlvorschlägen enthalten diese Daten nur einen Sammelwert „Übrige“. Eine getrennte Veränderung lässt sich daraus nicht herleiten.
+**Beim Wahlkreisvergleich ab 2002** arbeitet die Karte für beide Jahre auf den Grenzen der späteren Wahl. Dafür werden die amtlich umgerechneten Vorwahlwerte aus den Spalten „Vorperiode“ der jeweils folgenden Wahl für die Bundestagswahlen 2002, 2005 und 2009 und sonst aus `VorpAnzahl` verwendet. Bei einzelnen Wahlvorschlägen enthalten diese Daten nur einen Sammelwert „Übrige“. Eine getrennte Veränderung lässt sich daraus nicht herleiten.
 
-**Historische Namen und Nullen.** F.D.P. und FDP werden im Ländervergleich zusammengeführt. Die Einzelkarten verwenden die Kurzbezeichnung der jeweiligen Wahl. Im Vergleich 2002 → 2005 ist die PDS in der Vorperiode unter „Die Linke.“ aufgeführt. Die Farbe der PDS (#A31758) ist eine eigene Darstellungsentscheidung. Eine in der Quelle ausgewiesene Null kann auch fehlenden Antritt bedeuten. Leere Felder bleiben fehlende Werte.
+**Parteien im Zeitvergleich**
+
+Die Einzelansichten tragen bis einschließlich 2002 die Kurzbezeichnung **PDS**. Ab der Wahl 2005 steht **Die Linke** einheitlich ohne Schlusspunkt. Bei einem Vergleich über diesen Wechsel hinweg verbindet die Beschriftung **PDS → Die Linke** beide Zeitreihen. Das ist eine analytische Zuordnung für den Atlas. Alle Varianten verwenden Lila (`#8C46A5`) als Grundfarbe. Die Quellen, Datenbankwerte und Anfragen behalten die jeweilige Originalschreibweise. Auch F.D.P. und FDP erscheinen einheitlich als FDP. Eine ausgewiesene Null kann einen fehlenden Antritt bedeuten. Leere Felder bleiben fehlende Werte.
 
 ### Wie die Farben entstehen
 
-- **Stärkste Partei** zeigt den höchsten Stimmenwert. Erststimmen gelten den Bewerberinnen und Bewerbern. Gleichstände bilden eine eigene Kategorie. Die Schraffur hilft, ähnliche Parteifarben zu unterscheiden.
-- **Stimmenanteil** berechnet 100 × Stimmen für die Partei ÷ gültige Stimmen der gewählten Stimmenart im Wahlkreis. Die Farbrampe basiert auf der hinterlegten Hauptfarbe der Partei. Für fehlende Farbcodes gibt es eine Ersatzfarbe.
+- **Stärkste Partei** zeigt den höchsten Stimmenwert. Erststimmen gelten den Bewerberinnen und Bewerbern. Gleichstände bilden eine eigene Kategorie. Bei den Erststimmen auf Landesebene werden die Stimmen der Kandidierenden je Partei summiert.
+- **Stimmenanteil** berechnet 100 × Stimmen für die Partei ÷ gültige Stimmen der gewählten Stimmenart im Wahlkreis oder Land. Die Farbrampe basiert auf der hinterlegten Hauptfarbe der Partei. Für fehlende Farbcodes gibt es eine Ersatzfarbe.
 - **Automatische Klassen** verwenden bei einem Median unter 8 Prozent bis zu sechs Quantilklassen. Quantile verteilen Gebiete nach Rang. Dieselbe Farbstufe kann bei verschiedenen Parteien unterschiedliche Werte bedeuten. Für absolute Vergleiche die Legende lesen und feste Klassen verwenden.
 - **Gewinn / Verlust** berechnet den späteren Anteil minus den früheren Anteil auf der jeweiligen Vergleichsebene. Ein Anstieg von 12 auf 15 Prozent bedeutet **+3 Prozentpunkte**. Die Differenz ist keine relative Wachstumsrate.
 - Fehlende oder zusammengefasste Ergebnisse müssen bei der Interpretation von gemessenen null Stimmen unterschieden werden. Generalisierte Grenzen sind für die Bildschirmdarstellung bestimmt. Die Geometrie Augsburg-Land 2021 wurde im Projekt repariert.
+
+## Sitzverteilung im Bundestag
+
+Die Bundeswahlleiterin veröffentlicht die Verteilung der Sitze in den Ergebnisgrafiken der einzelnen Wahljahre. Die Links führen zu den jeweiligen Quellen. Die Darstellung für 2021 berücksichtigt die Berliner Teilwiederholung vom 11. Februar 2024.
+
+| Amtliche Quelle | Mandate | Absolute Mehrheit ab |
+| --- | ---: | ---: |
+| [1990](https://www.bundeswahlleiterin.de/bundestagswahlen/1990.html) | 662 | 332 |
+| [1994](https://www.bundeswahlleiterin.de/bundestagswahlen/1994.html) | 672 | 337 |
+| [1998](https://www.bundeswahlleiterin.de/bundestagswahlen/1998.html) | 669 | 335 |
+| [2002](https://www.bundeswahlleiterin.de/bundestagswahlen/2002.html) | 603 | 302 |
+| [2005](https://www.bundeswahlleiterin.de/bundestagswahlen/2005.html) | 614 | 308 |
+| [2009](https://www.bundeswahlleiterin.de/bundestagswahlen/2009.html) | 622 | 312 |
+| [2013](https://www.bundeswahlleiterin.de/bundestagswahlen/2013/ergebnisse.html) | 631 | 316 |
+| [2017](https://www.bundeswahlleiterin.de/bundestagswahlen/2017/ergebnisse.html) | 709 | 355 |
+| [2021](https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse.html) | 735 | 368 |
+| [2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html) | 630 | 316 |
+
+Die Halbkreise sind schematisch angeordnet. Jeder Punkt steht für ein Mandat. Die Mehrheit entspricht der halben Sitzzahl, abgerundet und um eins erhöht. Die Sitzverteilung bleibt bei einem Wechsel der Stimmenart und der Kartenebene gleich. Sie wird direkt aus den amtlichen Angaben übernommen. Gewonnene Wahlkreise allein reichen für ihre Berechnung nicht aus.
+
+**Aktualisieren** – Das separate Wartungsskript `sitze.py` liest die in den amtlichen Ergebnisgrafiken eingebetteten Daten aus. Es prüft die Zahl der Mandate pro Jahr und ersetzt `data/sitze.js` erst nach erfolgreicher Prüfung aller zehn Wahlen. Führe dazu im Hauptordner der entpackten Seite `python3 ../sitze.py` aus, wenn das Skript eine Ebene höher liegt. Für eine neue Wahl müssen die Zuordnung der Quelle und die Kontrollsumme im Skript ergänzt werden. Änderungen am Aufbau der Quellseiten können eine Anpassung des Skripts erfordern. Für 2025 gibt es auch [amtliche Open Data mit Sitzberechnung im XML-Format](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html).
+
+Der Browser lädt die Sitzdaten direkt mit der Website. Beim Öffnen des Diagramms wird keine Verbindung zur Bundeswahlleiterin aufgebaut. Der Quellenlink führt auf ausdrücklichen Klick zur jeweiligen Ergebnisseite.
 
 ## Technische Architektur
 
@@ -80,6 +115,8 @@ Die Wahlkreisgrenzen beider Jahrgänge sind Rekonstruktionen von ZEIT ONLINE. Al
 | `js/config.js` | Öffentliche API-Adresse, Wahltermine und zeitliche Reihenfolge |
 | `js/elections.js` | Jahres- und Paarwahl, Zuordnung der historischen und umgerechneten Daten |
 | `js/map.js` | Hauptkarte, Suchfunktion, Kartenebenen, Zeitvergleich und Status |
+| `js/parliament.js`, `data/sitze.js` | Sitzdiagramm und geprüfte Sitzverteilungen aus amtlichen Quellen |
+| `css/atlas.css` | Ebenenauswahl, Vergleichsschalter, Zeitleiste und Sitzdiagramme |
 | `js/register.js` | Dynamischer Katalog, Filter, GeoJSON und Ergebnisanzeige |
 | `js/database.js` | API-Adressen, Datenabrufe und Plausibilitätskontrollen |
 | `js/background.js` | Gemeinsame Hintergrundauswahl und Rückfall auf die lokale Karte |
@@ -95,14 +132,14 @@ Die HTML-Seiten laden klassische Skripte mit `defer` in festgelegter Reihenfolge
 
 **Beispiel Dresden.** Wähle 2005, Zweitstimmen und Wahlkreis 160. Das Endergebnis enthält die Nachwahl am 2. Oktober bereits. Für Dresden I erscheinen 156.581 gültige Zweitstimmen. Im Vergleich 2005 → 2009 sind die Grenzen von 2009 maßgeblich. Eine identische Nummer garantiert keine identische Fläche.
 
-**Neues Wahljahr.** Nach Prüfung der Quelle zuerst die Datenbank inklusive Vergleichspaar ergänzen. Für die lokale Vorschau anschließend Original, umgerechnete Vorwahl und Grenzen als separate Dateien liefern. Diese in index.html vor map.js einbinden, Wahltag und erwartete Gebietsanzahl in config.js hinzufügen, die Datenquellen in beiden Seiten ergänzen und die Vergleichspaare testen. Die vorhandene Automatik bildet nur Paare aufeinanderfolgender hinterlegter Wahlen.
+**Neues Wahljahr.** Nach Prüfung der Quelle zuerst die Datenbank inklusive Vergleichspaar ergänzen. Für die lokale Vorschau anschließend Original, umgerechnete Vorwahl und Grenzen als separate Dateien liefern. Diese in index.html vor map.js einbinden, Wahltag und erwartete Gebietsanzahl in config.js hinzufügen, die Datenquellen in beiden Seiten ergänzen und die Vergleichspaare testen. Die API liefert jeweils aufeinanderfolgende Paare. Wenn eine Umrechnung fehlt, das Paar in `Atlas.statePairs` ergänzen. Auch die Sitzdaten aktualisieren.
 
 
 Die Website besteht aus statischen HTML-Dateien mit mitgeliefertem CSS, JavaScript und Leaflet 1.9.4. GitHub Pages liefert die Dateien aus. Die Datenbank läuft bei Supabase. `registry` ist ein Schema innerhalb dieser PostgreSQL-Datenbank. PostGIS verwaltet die räumlichen Geometrien. Die Edge Function vermittelt zwischen dem Browser und dem Datenbestand. Ein eigener PHP-Server und eine lokale MySQL-Installation sind für diese Fassung nicht erforderlich.
 
 ### Hauptkarte und Register haben unterschiedliche Aufgaben
 
-**index.html** zeichnet zuerst die enthaltenen Geometrien und Ergebnisse. Mit Freigabe lädt JavaScript über Fetch aktuelle Zahlen für ein Wahlpaar und eine Stimmenart nach. Die Hauptkarte kontrolliert API-Version 4, Vergleichspaar, Stimmenart, die vollständigen Gebietsnummern je Gebietsstand, ganzzahlige nichtnegative Stimmen und Summen. Unter anderem müssen gültige und ungültige Stimmen zusammen die Zahl der Wählenden ergeben. Eine abgebrochene, fehlerhafte oder unvollständige Anfrage lässt die lokale Fassung als Grundlage stehen. Der Status zeigt den aktiven Datenstand.
+**index.html** zeichnet zuerst die enthaltenen Geometrien und Ergebnisse. Mit Freigabe lädt JavaScript über Fetch aktuelle Zahlen für ein Wahlpaar und eine Stimmenart nach. Für weiter auseinanderliegende Wahlen ruft die Karte zwei verfügbare Nachbarpaare ab und verwendet jeweils nur die Originalzahlen der beiden gewählten Jahre. Die Hauptkarte kontrolliert API-Version 4, Vergleichspaar, Stimmenart, die vollständigen Gebietsnummern je Gebietsstand, ganzzahlige nichtnegative Stimmen und Summen. Unter anderem müssen gültige und ungültige Stimmen zusammen die Zahl der Wählenden ergeben. Eine abgebrochene, fehlerhafte oder unvollständige Anfrage lässt die lokale Fassung als Grundlage stehen. Der Status zeigt den aktiven Datenstand.
 
 **register.html** lädt zuerst den Katalog. Die Auswahl von Wahltyp, Jahr, Gebiet, Ebene und Partei hängt vom Ergebnis der vorherigen Abfrage ab. Das Register verarbeitet die zurückgelieferten GeoJSON-Features und zeigt Gebietsabdeckung und Legende. Beim Widerruf von Supabase werden laufende Anfragen abgebrochen, Geometrien und Registerergebnisse entfernt. Die lokale Hauptkarte bleibt zugänglich.
 
@@ -168,7 +205,9 @@ python -m http.server 8000 --bind 127.0.0.1
 
 **Veröffentlichung.** Zuerst die Verantwortlichkeit und Anbieterangaben bestätigen. Dann alle vier HTML-Dateien und die vier Ordner im bestehenden Pages-Verzeichnis gemeinsam aktualisieren. Die früheren Dateien app.js, config.js und style.css im Stamm sind entfallen. Die neuen Dateien in js und css bleiben erforderlich. README.md im Repository-Stamm ablegen. Nach dem Deployment in einem neuen Browserprofil testen. Keine Datenbankpasswörter, Service-Role-Schlüssel, privaten Backups oder Rohdaten mit Zugangsdaten veröffentlichen.
 
-**Abnahmetest.** Im Netzwerkmonitor die Protokollierung aktivieren und die Seite frisch öffnen. Vor jeder Freigabe und nach Ablehnung dürfen keine Anfragen an Supabase, terrestris oder OSM erscheinen. Dienste einzeln zulassen. Karte verschieben, den Hintergrund wechseln und erneut widerrufen. Den Status für alle zehn Wahljahre, beide Stimmenarten und alle neun Vergleichspaare prüfen. Im Register die Abdeckung kontrollieren. Impressum und Datenschutz müssen ohne Freigabe erreichbar sein.
+**Browser-Cache** – Lokale Skripte und Stylesheets erhalten eine Versionskennung aus dem Dateiinhalt. Das separate Wartungsskript aktualisiert diese automatisch beim Erzeugen der Sitzdaten. Nach Änderungen nur an JavaScript oder CSS genügt `python3 ../sitze.py --nur-versionieren` aus dem Website-Hauptordner. Die geänderten HTML-Dateien mit hochladen. Bei einer alten HTML-Version im Browser nach dem Deployment einmal mit Strg + F5 neu laden.
+
+**Abnahmetest.** Im Netzwerkmonitor die Protokollierung aktivieren und die Seite frisch öffnen. Vor jeder Freigabe und nach Ablehnung dürfen keine Anfragen an Supabase, terrestris oder OSM erscheinen. Dienste einzeln zulassen. Karte verschieben, den Hintergrund wechseln und erneut widerrufen. Den Status für alle zehn Wahljahre, beide Stimmenarten und alle 45 Länderpaare sowie die sechs Wahlkreispaare prüfen. Im Register die Abdeckung kontrollieren. Impressum und Datenschutz müssen ohne Freigabe erreichbar sein.
 
 ## Quellen und Abgabeumfang
 

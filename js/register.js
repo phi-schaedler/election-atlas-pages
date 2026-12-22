@@ -137,7 +137,7 @@
     const dl = document.createElement('dl');
     dl.className = 'popup-details';
     const rows = [
-      ['Partei', properties.partei],
+      ['Partei', displayParty(properties.partei)],
       [
         'Stimmen',
         properties.stimmen === null ? 'Keine Angabe' : numberFormat.format(properties.stimmen),
@@ -446,21 +446,22 @@
         if (!parties?.length) throw new Error('Keine Parteien verfügbar.');
         fill(
           partySelect,
-          parties.map((p) => [p, p]),
-          preferred,
+          parties.map((p) => [p, displayParty(p)]),
+          parties.find((p) => partyKey(p) === partyKey(preferred)) || preferred,
         );
       }
-      const party = partySelect.value;
+      const apiParty = partySelect.value;
+      const party = displayParty(apiParty);
       showRamp(party, ramp(mainColors.get(partyKey(party)) || fallback, 6));
       const message = 'Lade ' + party + ' · ' + (ballots[selection.ballot] || selection.ballot) + ' …';
       statusForSelection(message);
       const saved = readResults(selection.id, party);
-      const collection = saved || (await fetchMap(endpoint('results', party), signal, message));
+      const collection = saved || (await fetchMap(endpoint('results', apiParty), signal, message));
       if (activeRequest !== controller) return;
       if (
         collection.metadata?.id !== selection.id ||
         !collection.features?.length ||
-        (collection.metadata.partei && collection.metadata.partei !== party)
+        (collection.metadata.partei && collection.metadata.partei !== apiParty)
       )
         throw new Error('Die Ergebnisse passen nicht zur Auswahl.');
       if (!saved) {
@@ -522,7 +523,7 @@
     };
   }
   partySelect.onchange = () => {
-    partySelect.title = partySelect.value;
+    partySelect.title = displayParty(partySelect.value);
     preferred = partySelect.value;
     load(false);
   };

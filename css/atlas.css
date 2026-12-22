@@ -1,0 +1,482 @@
+/* Bedienung der zwei Kartenebenen */
+:root {
+  --panel: 354px;
+}
+.heading,
+.seat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.heading {
+  margin-bottom: 11px;
+}
+.heading h1 {
+  font-size: 21px;
+  margin: 0;
+}
+#seats,
+#compare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+}
+#seats {
+  padding: 7px 10px;
+  color: #114ca9;
+  background: #eaf2ff;
+}
+#seats:hover {
+  background: #dceafe;
+}
+#levels,
+#ballots {
+  margin-bottom: 7px;
+}
+#levels button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  color: var(--grey);
+}
+#pairRow {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+#pairRow label {
+  flex: 1;
+  font-size: 12px;
+  color: #52657b;
+}
+#pairRow select {
+  margin-top: 3px;
+  color: #142941;
+  font-weight: 650;
+  font-size: 14px;
+}
+#pairRow span {
+  line-height: 36px;
+}
+#subtitle {
+  min-height: 0;
+  margin: 6px 0 10px;
+  font-size: 12px;
+}
+#settings > h2 {
+  display: none;
+}
+#modes {
+  margin-top: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+#modes button {
+  padding: 9px 2px;
+  justify-content: center;
+  gap: 2px;
+  flex-direction: column;
+  font-size: 12px;
+}
+#compare {
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+}
+#compare[aria-checked='true'] {
+  background: #eef5ff;
+  color: var(--blue);
+  border-color: #9bbce7;
+}
+#compare i {
+  margin-left: auto;
+  background: #8496aa;
+  width: 32px;
+  height: 18px;
+  border-radius: 15px;
+  position: relative;
+}
+#compare i::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+}
+#compare[aria-checked='true'] i {
+  background: var(--blue);
+}
+#compare[aria-checked='true'] i::before {
+  left: 17px;
+}
+#legend h2:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 8px;
+}
+#legend .entry {
+  padding-block: 4px;
+}
+#legend .entry span {
+  overflow-wrap: anywhere;
+}
+#legend .entry b {
+  white-space: nowrap;
+}
+#map .leaflet-control-zoom {
+  margin-bottom: 115px;
+}
+#map .leaflet-control-attribution {
+  font-size: 10px;
+}
+#chart {
+  max-height: calc(100% - 183px);
+}
+#swipe {
+  touch-action: none;
+}
+#divider {
+  z-index: 1;
+}
+#divider::before {
+  bottom: 94px;
+}
+#grip {
+  color: #124dad;
+}
+/* Die Zeitleiste lässt den Quellenvermerk der Basiskarte frei. */
+#timeline {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 24px;
+  width: min(745px, calc(100% - 36px));
+  padding: 8px 10px 6px;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 24px #08172736;
+  border: 1px solid #d5dfeb;
+  z-index: 2;
+}
+#caption {
+  position: static;
+  transform: none;
+  padding: 0;
+  white-space: normal;
+  box-shadow: none;
+  background: none;
+  text-align: center;
+  color: #182f4b;
+  font-size: 12px;
+  font-weight: 650;
+}
+.timeline-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.timeline-controls > button {
+  flex: 0 0 30px;
+  background: #edf3fa;
+  border-radius: 50%;
+  color: #184ea1;
+  font-size: 23px;
+  line-height: 28px;
+  height: 30px;
+}
+.timeline-controls > button:disabled {
+  color: #adb8c8;
+  cursor: default;
+}
+#ticks {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+#ticks button {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 0;
+  line-height: 20px;
+  padding: 22px 0 0;
+  font-weight: 550;
+  color: #465b74;
+  font-size: 13px;
+}
+#ticks button::before {
+  content: '';
+  position: absolute;
+  height: 3px;
+  background: #d7e1eb;
+  left: 50%;
+  width: 100%;
+  top: 12px;
+}
+#ticks button:last-child::before {
+  display: none;
+}
+#ticks button::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background: #a1b3c8;
+  top: 13.5px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px white;
+}
+#ticks button.span::before,
+#ticks button.between::after {
+  background: #3371cd;
+}
+#ticks button[aria-pressed='true'],
+#ticks button:hover {
+  color: #104ead;
+  font-weight: 760;
+}
+#ticks button[aria-pressed='true']::after,
+#ticks button:hover::after {
+  background: #1153bb;
+  width: 12px;
+  height: 12px;
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 4px #bcd6ff;
+}
+#ticks button.between::after {
+  box-shadow: none;
+}
+/* Sitzverteilung */
+#parliament {
+  border-radius: 20px;
+  padding: 23px;
+  width: min(510px, 94vw);
+  max-width: 94vw;
+  max-height: 92dvh;
+}
+#parliament.two {
+  width: min(920px, 94vw);
+}
+#parliament .seat-head small {
+  letter-spacing: 1.6px;
+  font-size: 11px;
+  font-weight: 750;
+  color: #2056a9;
+}
+#parliament h2 {
+  margin: 2px 0 0;
+  font-size: 24px;
+  letter-spacing: -0.7px;
+}
+#parliament h3 {
+  text-align: center;
+  margin: 0;
+  font-size: 16px;
+}
+#parliament .seat-head button {
+  float: none;
+  width: 32px;
+  height: 32px;
+}
+#chambers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 14px;
+  margin: 15px 0;
+}
+.chamber {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  min-width: 0;
+}
+.chamber > svg {
+  display: block;
+  width: 100%;
+  margin: 8px auto 10px;
+}
+.seat-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 8px;
+}
+#parliament .seat-party {
+  float: none;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.4;
+  border-radius: 5px;
+  height: 30px;
+  width: auto;
+  background: #f3f6fa;
+  padding: 0 8px;
+  gap: 6px;
+}
+#parliament .seat-party:hover,
+#parliament .seat-party:focus {
+  background: #e2edfc;
+}
+.seat-party i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.seat-party strong {
+  margin-left: auto;
+}
+#parliament .majority {
+  font-weight: 620;
+  font-size: 13px;
+  margin: 11px auto 3px;
+}
+#parliament a,
+#parliament .seat-note {
+  font-size: 12px;
+}
+#parliament .seat-note {
+  color: var(--grey);
+  margin: 0;
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  :root {
+    --panel: 315px;
+  }
+  #settings,
+  #legend {
+    padding-inline: 13px;
+  }
+  #toolbar {
+    left: 10px;
+    gap: 4px;
+  }
+  .finder {
+    width: 180px;
+  }
+  #toolbar > button {
+    padding-inline: 8px;
+  }
+  #ticks button {
+    font-size: 11px;
+  }
+  .heading h1 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .heading,
+  #levels,
+  #compare {
+    grid-column: 1/-1;
+  }
+  .heading,
+  #compare,
+  #levels,
+  #ballots,
+  #modes,
+  #pairRow {
+    margin: 0;
+  }
+  #pairRow {
+    width: 100%;
+  }
+  .heading h1 {
+    font-size: 19px;
+  }
+  #settings {
+    gap: 6px;
+  }
+  #settings > h2 {
+    display: none;
+  }
+  #subtitle {
+    font-size: 11px;
+    margin: 0;
+  }
+  #modes button {
+    font-size: 11px;
+    padding: 6px 1px;
+  }
+  #compare {
+    padding-block: 6px;
+  }
+  main {
+    min-height: 455px;
+    height: 74dvh;
+  }
+  #chart {
+    bottom: 103px;
+    max-height: 62%;
+  }
+  #timeline {
+    width: calc(100% - 14px);
+    padding: 7px 5px 5px;
+    bottom: 26px;
+  }
+  #caption {
+    font-size: 11px;
+  }
+  .timeline-controls {
+    gap: 1px;
+  }
+  .timeline-controls > button {
+    flex-basis: 24px;
+    height: 26px;
+    line-height: 22px;
+  }
+  #ticks button {
+    font-size: clamp(10px, 2.85vw, 13px);
+    letter-spacing: -0.3px;
+  }
+  #map .leaflet-control-zoom {
+    margin: 0 7px 103px 0;
+  }
+  #parliament {
+    padding: 15px;
+  }
+  .chamber {
+    padding: 10px;
+  }
+  #parliament .seat-party {
+    gap: 4px;
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  #chambers {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 365px) {
+  #ticks button {
+    font-size: 10px;
+    letter-spacing: -0.6px;
+  }
+  #modes button {
+    font-size: 10.4px;
+  }
+  #caption {
+    font-size: 10px;
+  }
+  .heading h1 {
+    font-size: 18px;
+  }
+  .seat-list {
+    gap: 3px;
+  }
+  #parliament .seat-party {
+    font-size: 11px;
+  }
+}

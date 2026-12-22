@@ -11,6 +11,7 @@ Atlas.legend = function ({
   year,
   vintage,
   top,
+  slider,
   voteTitle,
   chooseParty,
   diff,
@@ -34,18 +35,34 @@ Atlas.legend = function ({
   root.replaceChildren();
   const desc = (heading, note) => root.append(asText('h2', heading), asText('p', note));
   if (mode === 'winner') {
-    const counts = new Map();
-    for (const nr of ids) {
-      const win = top(get(year, nr));
-      winners[nr] = win;
-      counts.set(win, (counts.get(win) || 0) + 1);
-    }
+    const level = vintage === 'states' ? 'Bundesländer' : 'Wahlkreise';
+    const count = (k) => {
+      const m = new Map();
+      for (const nr of ids) {
+        const winner = top(get(k, nr));
+        if (k === vintage) winners[nr] = winner;
+        m.set(winner, (m.get(winner) || 0) + 1);
+      }
+      return m;
+    };
+    const recent = count(vintage),
+      earlier = slider ? count('prior') : null;
     desc(
-      'Stärkste Partei · ' + ids.length + ' Wahlkreise',
-      'Anzahl der Wahlkreise mit den meisten ' + voteTitle() + '. Partei anklicken für ihre Anteile.',
+      'Stärkste Partei · ' + ids.length + ' ' + level,
+      slider
+        ? 'Anzahl der Gebiete mit den meisten ' + voteTitle() + ' · ' + names.old + ' → ' + names.new
+        : 'Anzahl der Gebiete mit den meisten ' + voteTitle() + '. Partei anklicken für ihre Anteile.',
     );
-    for (const [name, n] of [...counts].sort((a, b) => b[1] - a[1]))
-      entry(main(name), name, n, name === 'Gleichstand' ? null : () => chooseParty(name), linke(name));
+    const parties = Array.from(new Set([...recent.keys(), ...(earlier?.keys() || [])]));
+    for (const name of parties.sort((a, b) => (recent.get(b) || 0) - (recent.get(a) || 0))) {
+      const n = recent.get(name) || 0;
+      entry(
+        main(name),
+        name,
+        slider ? (earlier.get(name) || 0) + ' → ' + n : n,
+        name === 'Gleichstand' ? null : () => chooseParty(name),
+      );
+    }
     if (ballot === 'first')
       root.append(
         asText(
@@ -83,7 +100,7 @@ Atlas.legend = function ({
             ],
     };
     desc(
-      party + ' · ' + names.new + ' minus ' + names.old,
+      (slider ? 'Rechts · ' : '') + party + ' · ' + names.new + ' minus ' + names.old,
       'Veränderung in Prozentpunkten. Die Skala passt sich der Partei an.',
     );
     [
@@ -97,14 +114,14 @@ Atlas.legend = function ({
     ].forEach((txt, i) => entry(palette[i], txt, null));
   } else {
     const values = ids.map((n) => share(get(vintage, n))),
-      old = mode === 'swipe' ? ids.map((n) => share(get('prior', n))) : [];
-    const all = mode === 'swipe' ? [...old, ...values] : values;
-    missingN = ids.filter((_, i) => values[i] == null || (mode === 'swipe' && old[i] == null)).length;
+      old = slider ? ids.map((n) => share(get('prior', n))) : [];
+    const all = slider ? [...old, ...values] : values;
+    missingN = ids.filter((_, i) => values[i] == null || (slider && old[i] == null)).length;
     scale = makeScale(party, all, $('scale').value);
     desc(
       party + ' · ' + voteTitle(),
       (scale.adaptive ? 'Quantile' : 'Feste Klassen') +
-        (mode === 'swipe' ? ' für beide Jahre.' : ' in Prozent.') +
+        (slider ? ' für beide Jahre.' : ' in Prozent.') +
         (!scale.known ? ' Ersatzfarbe ohne Farbcode.' : ''),
     );
     const cuts = scale.cuts.map((v) => labelNumber.format(v));
@@ -121,12 +138,27 @@ Atlas.legend = function ({
     if (all.includes(0)) entry(zero, '0 %', null);
   }
   if (missingN) entry(missing, isCompare() ? 'Kein Vergleichswert' : 'Kein Ergebnis', missingN);
-  if (mode === 'swipe' && missingN)
-    root.append(
-      asText(
-        'p',
-        'Grau markiert die jeweils fehlende Seite. Die Anzahl zählt Gebiete mit mindestens einer Lücke.',
+  if (mode === 'delta' && slider) {
+    const values = ids.map((n) => share(get('prior', n)));
+    scale.left = makeScale(party, values, $('scale').value);
+    desc('Links · ' + names.old, 'Stimmenanteil in Prozent');
+    const cuts = scale.left.cuts.map((v) => labelNumber.format(v));
+    scale.left.colors.forEach((c, i) =>
+      entry(
+        c,
+        !cuts.length
+          ? '> 0 %'
+          : (i === 0 ? '> 0' : cuts[i - 1]) +
+              (i < cuts.length ? ' bis < ' + cuts[i] : ' und mehr') +
+              ' %',
+        null,
       ),
+    );
+    if (values.includes(0)) entry(zero, '0 %', null);
+  }
+  if (slider && missingN)
+    root.append(
+      asText('p', 'Grau kennzeichnet fehlende Werte. Eine Differenz setzt zwei gültige Anteile voraus.'),
     );
 
   return { winners, scale };
