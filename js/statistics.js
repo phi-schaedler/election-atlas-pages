@@ -179,13 +179,14 @@ Atlas.stats = (() => {
     }
     return [...neg, cuts[0] === 0 ? '0' : '−' + t[0] + ' < Δ < +' + t[0], ...pos];
   }
-  // Ein neutraler Mittelwert und dieselben Schwellen beiderseits der Null.
+  // Rot für negative, Grün für positive Werte. Der neutrale Bereich bleibt hell.
+  // Die Farbstufen sind vollständig deckend, auch beim Vergleich zweier Jahre.
   function diverging(n) {
-    const neg = ['#FFEEE1', '#FBC490', '#DE752A', '#913509'],
-      pos = ['#D9F3F0', '#8BD7CD', '#23988E', '#005650'];
-    const sample = (palette) =>
-      seq(n, (i) => palette[n === 1 ? 2 : Math.round(((i - 1) * 3) / (n - 1))]);
-    return [...sample(neg).reverse(), '#F5F5F2', ...sample(pos)];
+    const red = ['#FAD0CE', '#F58B86', '#D43C40', '#900D24'];
+    const green = ['#C6ECCB', '#80CF8B', '#2C994C', '#086331'];
+    const levels = { 1: [2], 2: [1, 3], 3: [0, 2, 3], 4: [0, 1, 2, 3] }[n];
+    const sample = (palette) => levels.map((i) => palette[i]);
+    return [...sample(red).reverse(), '#F7F7F5', ...sample(green)];
   }
   const signedMode = (mode) => ['delta', 'national'].includes(mode);
   const defaults = (mode) => ({

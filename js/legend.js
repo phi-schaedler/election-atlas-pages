@@ -99,7 +99,7 @@ Atlas.legend = function ({
     scale = Atlas.stats.calculate(mode, party, values);
     controls(mode, scale);
     heading((slider ? 'Rechts · ' : '') + party + ' · ' + names.new + ' − ' + names.old);
-    note('Veränderung in Prozentpunkten. Orange zeigt Verluste, Türkis Gewinne.');
+    note('Veränderung in Prozentpunkten. Rot zeigt Verluste, Grün Gewinne.');
     Atlas.histogram(root, scale, [{ name: 'Differenz', values }], 'Pp.');
     if (slider) {
       const left = ids.map((nr) => share(get('prior', nr)));
@@ -122,7 +122,7 @@ Atlas.legend = function ({
       note(
         'Bundesergebnis · ' + groups.map((k) => names[k] + ' ' + statistics.reference(k)).join('  /  '),
       );
-      note('Orange liegt unter dem Bundesergebnis, Türkis darüber. Δ in Prozentpunkten.');
+      note('Rot zeigt Werte unter dem Bundesergebnis, Grün darüber. Δ in Prozentpunkten.');
     } else if (slider) note('Gemeinsame Grenzen für beide Wahljahre.');
     Atlas.histogram(root, scale, sets, national ? 'Pp.' : '%');
   }

@@ -107,7 +107,7 @@ Die Balken in der Legende zählen Gebiete je Klasse. Die Zahlen beziehen sich au
 
 **Prozentpunkte und divergierende Farben**
 
-Unter **Gewinn / Verlust** und **Abstand zum Bund** zeigen Orangetöne negative, Türkistöne positive Abweichungen. Die Skala ist um null gespiegelt. Die dynamische Einteilung gruppiert positive Beträge nach Quantilen und spiegelt deren Grenzen. Nur null ist neutral. Für dynamische und eigene Skalen stehen 3, 5, 7 oder 9 Klassen einschließlich Mitte zur Wahl. Die festen Skalen verwenden jeweils neun Klassen.
+Unter **Gewinn / Verlust** und **Abstand zum Bund** zeigen Rottöne negative und Grüntöne positive Abweichungen. Die Mitte ist fast weiß. Grau kennzeichnet fehlende Ergebnisse. Die Skala ist um null gespiegelt. Die dynamische Einteilung gruppiert positive Beträge nach Quantilen und spiegelt deren Grenzen. Nur null ist neutral. Für dynamische und eigene Skalen stehen 3, 5, 7 oder 9 Klassen einschließlich Mitte zur Wahl. Die festen Skalen verwenden jeweils neun Klassen.
 
 | Voreinstellung | Schwellen in Prozentpunkten |
 | --- | --- |
