@@ -27,6 +27,9 @@
   // Die Schalter werden aus denselben Wahljahren wie die Datenzuordnung erzeugt.
   const { applyBackground, changeBackground } = Atlas.background(map);
   let listRequest;
+  const switchGeometry = Atlas.wk.control(map, (message) => {
+    document.getElementById('boundaryQuality').textContent = message;
+  });
   let geojsonLayer = null;
   let dataBounds = null;
   let activeRequest = null;
@@ -114,10 +117,7 @@
     dl.className = 'popup-details';
     const rows = [
       ['Partei', displayParty(properties.partei)],
-      [
-        'Stimmen',
-        properties.stimmen === null ? 'Keine Angabe' : numberFormat.format(properties.stimmen),
-      ],
+      ['Stimmen', properties.stimmen === null ? 'Keine Angabe' : numberFormat.format(properties.stimmen)],
       [
         'Gültige Stimmen',
         properties.gueltige_stimmen === null
@@ -258,9 +258,7 @@
       bytes += value.byteLength;
       parts.push(decoder.decode(value, { stream: true }));
       if (bytes - shown >= 250000) {
-        statusForSelection(
-          message + ' ' + (bytes / 1e6).toFixed(1).replace('.', ',') + ' MB empfangen.',
-        );
+        statusForSelection(message + ' ' + (bytes / 1e6).toFixed(1).replace('.', ',') + ' MB empfangen.');
         shown = bytes;
       }
     }
@@ -331,6 +329,7 @@
       fillOpacity: 1,
     });
     const next = L.geoJSON(collection, {
+      smoothFactor: 0,
       style,
       onEachFeature(feature, polygon) {
         polygon.bindPopup(() => buildPopup(feature.properties));
@@ -345,11 +344,7 @@
       next.eachLayer((polygon) => {
         const path = polygon.getElement?.();
         if (path && path.style.setProperty) {
-          path.style.setProperty(
-            'fill',
-            data.scale.paint(polygon.feature.properties.prozent),
-            'important',
-          );
+          path.style.setProperty('fill', data.scale.paint(polygon.feature.properties.prozent), 'important');
           path.style.setProperty('fill-opacity', '1', 'important');
         }
       });
@@ -369,6 +364,11 @@
     }
     if (geojsonLayer) map.removeLayer(geojsonLayer);
     geojsonLayer = next;
+    const match = /^DE-BTW-([0-9]{4})$/.exec(selection.boundary);
+    switchGeometry(
+      selection.level_code === 'bundestagswahlkreis' && selection.kind === 'BT' ? match?.[1] : null,
+      next,
+    );
     lastLayer = selection.id;
     dataBounds = bounds;
     data.update = () => {
@@ -527,6 +527,7 @@
     activeRequest?.abort();
     activeRequest = null;
     if (geojsonLayer) geojsonLayer.remove();
+    switchGeometry(null);
     geojsonLayer = null;
     dataBounds = null;
     current = null;

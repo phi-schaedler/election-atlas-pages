@@ -17,6 +17,7 @@
     <script defer src="js/cookies.js?v=34719b879eef"></script>
     <script defer src="assets/libraries/leaflet.js?v=dc71f8a6880b"></script>
     <script defer src="js/config.js?v=855a067d9f64"></script>
+    <script defer src="js/wahlkreise.js?v=9b06d93a97ee"></script>
     <link rel="stylesheet" href="css/atlas.css?v=397ab8919632" />
     <link rel="stylesheet" href="css/statistics.css?v=cf28300ed933" />
     <script defer src="data/sitze.js?v=4910e6c84ec3"></script>
@@ -41,23 +42,23 @@
     <script defer src="data/boundaries/2005.js?v=cd3731fcd8bc"></script>
     <script defer src="data/results/2005-2009.js?v=f6e6c2cb70e5"></script>
     <script defer src="data/results/2009.js?v=99f4086edfbf"></script>
-    <script defer src="data/boundaries/2009.js?v=be144f81ea0c"></script>
+    <script defer src="data/boundaries/2009.js?v=be4eadb3e1cb"></script>
     <script defer src="data/results/2009-2013.js?v=41c506b5cc66"></script>
     <script defer src="data/results/2013.js?v=652e6e6ff1b7"></script>
-    <script defer src="data/boundaries/2013.js?v=1d6a841d5bca"></script>
+    <script defer src="data/boundaries/2013.js?v=b2b60a0cc42d"></script>
     <script defer src="data/results/2013-2017.js?v=77f4844acc8f"></script>
     <script defer src="data/results/2017.js?v=9282b0e8e08d"></script>
-    <script defer src="data/boundaries/2017.js?v=f3f62728d619"></script>
+    <script defer src="data/boundaries/2017.js?v=4bc3927fa454"></script>
     <script defer src="data/results/2017-2021.js?v=0e564c23da5d"></script>
     <script defer src="data/results/2021.js?v=bdcc36a95eaa"></script>
-    <script defer src="data/boundaries/2021.js?v=15e0d4910550"></script>
+    <script defer src="data/boundaries/2021.js?v=02d4205fca2f"></script>
     <script defer src="data/results/2021-2025.js?v=96fdf5cb1388"></script>
     <script defer src="data/results/2025.js?v=91b2d1b4993e"></script>
-    <script defer src="data/boundaries/2025.js?v=4f159e682d89"></script>
+    <script defer src="data/boundaries/2025.js?v=e29261fcd698"></script>
     <script defer src="js/elections.js?v=e7e08e705e47"></script>
     <script defer src="js/legend.js?v=03602dfd5ba2"></script>
     <script defer src="js/charts.js?v=87bf10cb0251"></script>
-    <script defer src="js/map.js?v=2261dc374a9e"></script>
+    <script defer src="js/map.js?v=31b78094aa91"></script>
     <link rel="stylesheet" href="css/explore.css?v=bc90e8996d3d" />
   </head>
   <body>
@@ -174,6 +175,7 @@
       </div>
       <section id="legend" aria-label="Legende"></section>
       <footer>
+        <div id="boundaryQuality" role="status"></div>
         <span id="status" role="status" aria-live="polite"></span
         ><button hidden id="retry">Neu laden</button>
         <div>© Die Bundeswahlleiterin · <button id="sources">Quellen &amp; Hinweise</button></div>
@@ -376,7 +378,7 @@
         ><br />© Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2008, Wahlkreiskarte für die
         Wahl zum 17. Deutschen Bundestag<br />Grundlage der Geoinformationen © Bundesamt für
         Kartographie und Geodäsie (<a href="https://www.bkg.bund.de/">www.bkg.bund.de</a
-        >)<br />Generalisierte Teilflächen je Wahlkreis zusammengeführt. Lambert/Bessel näherungsweise
+        >)<br />Teilflächen je Wahlkreis zusammengeführt. Lambert/Bessel mit BeTA2007
         in WGS84 überführt. Parteikürzel folgen der jeweiligen Ergebnisdatei.
       </p>
       <p>
@@ -391,7 +393,7 @@
           >Grenzen 2013</a
         ><br />© Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2012,<br />Wahlkreiskarte für die
         Wahl zum 18. Deutschen Bundestag<br />Grundlage der Geoinformationen © Geobasis-DE / BKG
-        (2011)<br />Umprojektion nach WGS84, auf sechs Nachkommastellen gerundet.
+        (2011)<br />Umprojektion nach WGS84. Übersicht mit sechs, Detailgrenzen mit sieben Nachkommastellen.
       </p>
 
       <p>
@@ -437,7 +439,7 @@
         Wahl zum 21. Deutschen Bundestag<br />Grundlage der Geoinformationen © Geobasis-DE / BKG 2024
       </p>
       <p>
-        Generalisierte Grenzen, GeoJSON in WGS84. Geometrie in Augsburg-Land 2021 repariert.
+        2009 bis 2025 nutzen die detailreicheren amtlichen Wahlkreiskarten. Die Übersicht wurde je Jahr gemeinsam vereinfacht. Ab Zoomstufe 8 werden Detailgrenzen nachgeladen. Selbstüberschneidungen in Augsburg-Land wurden 2013, 2017 und 2021 korrigiert. Unterschiede zwischen Kartengrundlagen können sichtbar bleiben.
         Parteifarben laut Projektvorlage. Karte mit Leaflet 1.9.4. Lokale Länderübersicht aus Natural
         Earth 1:50 Mio., vereinfacht und auf Europa zugeschnitten. Die dunkle Onlinekarte nutzt den
         beschriftungsfreien WMS von terrestris mit Graufilter.

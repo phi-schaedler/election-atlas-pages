@@ -1,9 +1,38 @@
 # Election Atlas – Europa, Bundestag und Landtagswahlen
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
-**Bundestagskarte vom 22.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
+**Bundestagskarte vom 28.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
 
 [Hauptkarte](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/index.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
+
+## Wahlkreisgrenzen ab 2009
+
+**In Berlin testen** — Wähle auf der Hauptkarte 2017 und klicke auf „Berlin“. Im Südosten ist der Ausläufer von Treptow-Köpenick sichtbar. Wechsle auf 2013 oder aktiviere den Schieberegler für 2013–2017. Beide Seiten des direkten Vergleichs nutzen die Wahlkreisgrenzen von 2017 und die dafür vorliegenden Vorwahlwerte. Die Einzelansicht 2013 verwendet ihren eigenen Gebietsstand.
+
+Die Hauptkarte und das Wahlregister zeigen zunächst eine vereinfachte Übersicht. Ab Leaflet-Zoomstufe 8 laden sie die Detaildatei des gewählten Gebietsstands nach. Die Beschriftung „Detailgrenzen“ zeigt, wann sie bereit ist. Bei einem Ladefehler bleibt die Übersicht sichtbar und wird als solche gekennzeichnet. Bei älteren Wahlen bleibt die bisherige Geometrie in allen Zoomstufen erhalten.
+
+| Bundestagswahl | Wahlkreise | Koordinatenpaare in der Übersicht | Koordinatenpaare im Detail |
+|---|---:|---:|---:|
+| 2009 | 299 | 77.003 | 138.179 |
+| 2013 | 299 | 77.039 | 138.507 |
+| 2017 | 299 | 87.191 | 482.236 |
+| 2021 | 299 | 87.254 | 480.893 |
+| 2025 | 299 | 86.981 | 476.446 |
+
+Gezählt werden alle Ringe einschließlich ihrer Schlusspunkte. Gemeinsame Grenzen zählen für jeden angrenzenden Wahlkreis. Die Zahlen beschreiben den Detailgrad und erlauben keine Aussage über die Lagegenauigkeit einzelner Punkte.
+
+### Wie die Grenzen entstanden sind
+
+1. Ausgangsdaten sind die von der Bundeswahlleiterin als „nicht generalisiert“ angebotenen Shapefiles. Für 2009 wurden alle 384 Teilflächen nach Wahlkreisnummer gruppiert. Zur Transformation von Lambert/Bessel diente das [BeTA2007-Gitter des BKG](https://crs.bkg.bund.de/crs/descrtrans/BeTA/de_dhdn2etrs_beta.php). Bei 2013 trägt das benutzte Archiv VG1000 im Dateinamen, während die Downloadseite VG250 nennt. Ab 2017 stammen die Daten aus den jeweiligen VG250-Dateien. Die Karten sind für die Wahlanalyse gedacht und eignen sich nicht für Grenzvermessungen.
+2. Für den Gebrauch in der Karte wurden Selbstüberschneidungen in Augsburg-Land 2013, 2017 und 2021 repariert. Je Jahr wurden die gemeinsamen Kanten der Nachbargebiete aufeinander abgestimmt und die Flächen geprüft. Die Detaildaten verwenden WGS84 mit sieben Nachkommastellen. Die Übersicht wurde für alle Wahlkreise eines Jahres gemeinsam in ETRS89 / LAEA Europe (EPSG:3035) mit einer Toleranz von 250 Metern vereinfacht und in WGS84 mit sechs Nachkommastellen gespeichert. Diese Toleranz ist kein garantierter Höchstabstand.
+3. Das Ortsprofil prüft den gewählten Punkt unabhängig vom Zoom gegen die Detailflächen. Bei fehlenden Dateien oder uneindeutiger Zuordnung bleibt der betreffende Bundestagswahlkreis offen. Für die neueren Wahlen wird kein Ersatz aus der Übersicht geraten. Der Browser lädt jedes Jahr als Ganzes. Für die Wahlkreiszuordnung werden keine Ortsnamen oder Koordinaten an Supabase übermittelt.
+4. Unterschiedliche Ausgangsmaßstäbe und historische Gebietsstände bleiben sichtbar. Den Landesumriss eines einzigen Jahrgangs auf alle Jahre zu übertragen könnte Wahlkreisgrenzen verschieben. Für die Landesansicht wird weiterhin das gemeinsame Länderpolygon verwendet.
+
+### Speicherung und Kontrolle
+
+In PostGIS enthält `registry.wm_regions.geom` die Übersicht für das Register. `registry.wm_wk_detail` enthält die transformierten Quelldaten, die aufbereiteten Detailgrenzen mit räumlichem Index, die vorherigen Geometrien und die Herkunft pro Gebiet. Die Nutzdaten der Wahlen und die Zuordnung der Vergleichspaare bleiben davon getrennt. Der Browser entpackt die gleichen Detailgrenzen aus TWKB-Dateien im Website-Paket. Die zusätzlichen Datenbanktabellen sind nicht für den direkten anonymen Zugriff freigegeben.
+
+Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick. Auf den historischen Grenzen gehört er 2009 zum Wahlkreis 085, von 2013 bis 2021 zum Wahlkreis 084 und 2025 zum Wahlkreis 083.
 
 ## Erweiterung vom 28.12.2026
 
@@ -65,7 +94,7 @@ Die lokale Suche umfasst 10.753 Gemeinden und zwölf Berliner Bezirke. Pro Gemei
 
 `atlas.html` enthält den gemeinsamen Rahmen, `css/explore.css` die Navigation und `js/explore.js` die Auswahl, die räumliche Suche und die Kartendarstellung. Die Daten in `data/atlas/` werden nach Bedarf als lokale Skripte eingelesen. Im Ortsprofil wird beim ersten Treffer der gesamte Satz historischer Grenzen benötigt. `data/atlas-kontrolle.js` enthält die gültigen Stimmen für die Eingangsprüfung.
 
-Die Website läuft standardmäßig mit `europaLive: false`. Eine getrennte, optionale Edge Function namens `atlas-ergebnisse` kann die zusätzlichen Ergebnisse aus den Tabellen `registry.ea_*` lesen. Die neue Karte ruft nach Freigabe ganze Ergebnispakete ab und prüft Gebietskennungen und Stimmensummen. Bei Fehlern wechselt sie auf den mitgelieferten Stand. Im Menü „Wahlvergleich“ und „Ortsprofil“ kommen die Bundestagswahlkreise und alle Geometrien aus dem Paket. Der Import erweitert die bestehenden BT-Tabellen und den Katalog der alten Funktion nicht automatisch. Die Anleitung liegt beim privaten Importpaket.
+Die Website verwendet `europaLive: true`. Erst nach Freigabe der Live-Wahldaten lädt sie zusätzliche Ergebnisse über `atlas-ergebnisse` aus den Tabellen `registry.ea_*`. Die neue Karte ruft nach Freigabe ganze Ergebnispakete ab und prüft Gebietskennungen und Stimmensummen. Bei Fehlern wechselt sie auf den mitgelieferten Stand. Im Menü „Wahlvergleich“ und „Ortsprofil“ kommen die Bundestagswahlkreise und alle Geometrien aus dem Paket. Der Import erweitert die bestehenden BT-Tabellen und den Katalog der alten Funktion nicht automatisch. Die Anleitung liegt beim privaten Importpaket.
 
 Für eine weitere Landes- oder Kommunalwahl zuerst den genauen Wahltermin, die Stimmenart, das abgegrenzte Gebiet, Briefwahlgruppen und die Kontrollsummen prüfen. Verhältnis- und Personenwahlen mit unterschiedlichen Stimmenzahlen pro Wähler brauchen eine eigene Definition des Nenners. Das Ortsprofil kann verschiedene Flächen am selben Punkt nebeneinander anzeigen. Eine Differenzkarte braucht eine gemeinsame räumliche Grundlage.
 
@@ -157,7 +186,7 @@ Die Einzelansichten tragen bis einschließlich 2002 die Kurzbezeichnung **PDS**.
 - **Vorsprung** zeigt den Abstand der beiden stimmenstärksten einzeln ausgewiesenen Parteien in Prozentpunkten. Die Rechnung lautet 100 × (Stimmen für Platz 1 − Stimmen für Platz 2) ÷ gültige Stimmen. Auf Landesebene wird zuerst summiert, anschließend die Rangfolge gebildet. Einzelbewerbungen und Sammelkategorien sind bei der Rangfolge ausgenommen. Ein Gleichstand ist weiß, eine fehlende zweite Partei grau. Die sechs Standardstufen beginnen bei einem positiven Abstand sowie ab 1, 3, 5, 10 und 20 Prozentpunkten. Die Mischung der Parteifarbe mit Weiß steigt von 20 auf 100 Prozent Parteifarbe. Die Wahlflächen bleiben vollständig deckend, auch beim Schieben über OSM und terrestris.
 - **Abstand zum Bund** subtrahiert vom lokalen Stimmenanteil den Bundesanteil der Partei im selben Jahr und derselben Stimmenart. Der Bundeswert ergibt sich aus der Summe der Parteistimmen geteilt durch alle bundesweit gültigen Stimmen, multipliziert mit 100. Dafür verwendet der Atlas die Originalergebnisse des jeweiligen Jahres, auch wenn die Karte die Grenzen des späteren Jahres zeigt. Der Nenner umfasst auch Gebiete außerhalb des Wahlgebiets regionaler Parteien. Fehlende einzelne Gebietsergebnisse bleiben grau. Ändert sich beim Vergleich 1990 die Gruppierung der grünen Listen, folgt auch der Referenzwert dieser Gruppierung.
 - **Gewinn / Verlust** berechnet den späteren Anteil minus den früheren Anteil auf der jeweiligen Vergleichsebene. Ein Anstieg von 12 auf 15 Prozent bedeutet **+3 Prozentpunkte**. Die Differenz ist keine relative Wachstumsrate.
-- Fehlende oder zusammengefasste Ergebnisse müssen bei der Interpretation von gemessenen null Stimmen unterschieden werden. Generalisierte Grenzen sind für die Bildschirmdarstellung bestimmt. Die Geometrie Augsburg-Land 2021 wurde im Projekt repariert.
+- Fehlende oder zusammengefasste Ergebnisse müssen bei der Interpretation von gemessenen null Stimmen unterschieden werden. Generalisierte Grenzen sind für die Bildschirmdarstellung bestimmt. Die Detailstufe richtet sich nach Wahljahr und Zoom.
 
 ## Klasseneinteilung und Histogramm
 
@@ -225,6 +254,7 @@ Der Browser lädt die Sitzdaten direkt mit der Website. Beim Öffnen des Diagram
 | --- | --- |
 | `js/config.js` | Öffentliche API-Adresse, Wahltermine und zeitliche Reihenfolge |
 | `js/elections.js` | Jahres- und Paarwahl, Zuordnung der historischen und umgerechneten Daten |
+| `js/wahlkreise.js` | TWKB-Dekodierung, räumliche Vorauswahl und synchroner Wechsel der Grenzgeometrien |
 | `js/map.js` | Hauptkarte, Suchfunktion, Kartenebenen, Zeitvergleich und Status |
 | `js/parliament.js`, `data/sitze.js` | Sitzdiagramm und geprüfte Sitzverteilungen aus amtlichen Quellen |
 | `css/atlas.css` | Ebenenauswahl, Vergleichsschalter, Zeitleiste und Sitzdiagramme |
@@ -238,10 +268,10 @@ Der Browser lädt die Sitzdaten direkt mit der Website. Beim Öffnen des Diagram
 | `js/cookies.js` | Freigaben, Widerruf und Synchronisation |
 | `css/` | Gemeinsame Regeln und getrennte Styles für Hauptkarte, Register, Rechtstexte und kleine Bildschirme |
 | `assets/libraries/` | Leaflet inklusive Lizenz und Bilddateien |
-| `data/boundaries/` | Geometrien als GeoJSON-Objekte je Wahljahr und lokale Europaübersicht |
+| `data/boundaries/` | Jahresgrenzen und lokale Europaübersicht. Ab 2009 kompakte TWKB-Daten für Übersicht und Detailstufe |
 | `data/results/` | Originalergebnisse je Jahr und umgerechnete Vorwahlergebnisse ab 2002 |
 
-Die HTML-Seiten laden klassische Skripte mit `defer` in festgelegter Reihenfolge. Die Daten sind JavaScript-Dateien mit einer einzigen Zuweisung pro Datei. Dadurch funktioniert die vollständig entpackte Hauptkarte auch über `file:`. Beim Start lädt sie alle lokalen Jahrgänge. Die Aufteilung verkleinert die HTML-Datei und erlaubt dem Browser, unveränderte Jahresdateien separat zwischenzuspeichern. Das übertragene Datenvolumen beim ersten Besuch umfasst weiterhin alle lokalen Daten.
+Die HTML-Seiten laden klassische Skripte mit `defer` in festgelegter Reihenfolge. Die Daten sind JavaScript-Dateien mit einer Zuweisung oder einem Aufruf der lokalen Ladefunktion pro Datei. Dadurch funktioniert die vollständig entpackte Hauptkarte auch über `file:`. Beim Start lädt sie alle lokalen Jahrgänge. Die Aufteilung verkleinert die HTML-Datei und erlaubt dem Browser, unveränderte Jahresdateien separat zwischenzuspeichern. Die umfangreicheren Detaildateien werden erst beim Hineinzoomen oder beim ersten Ortsprofil geladen.
 
 **Beispiel Dresden.** Wähle 2005, Zweitstimmen und Wahlkreis 160. Das Endergebnis enthält die Nachwahl am 2. Oktober bereits. Für Dresden I erscheinen 156.581 gültige Zweitstimmen. Im Vergleich 2005 → 2009 sind die Grenzen von 2009 maßgeblich. Eine identische Nummer garantiert keine identische Fläche.
 
@@ -334,7 +364,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - [Ergebnisse 2005](https://www.bundeswahlleiterin.de/bundestagswahlen/2005.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2005](https://www.bundeswahlleiterin.de/bundestagswahlen/2005/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2005, Wahlkreiskarte für die Wahl zum 16. Deutschen Bundestag. Grundlage der Geoinformationen © Geobasis-DE / BKG (2016). Generalisierte WGS84-Geometrien auf sechs Dezimalstellen gerundet. Anteile aus gültigen Stimmen berechnet.
 
-- [Ergebnisse 2009](https://www.bundeswahlleiterin.de/bundestagswahlen/2009.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2009](https://www.bundeswahlleiterin.de/bundestagswahlen/2009/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2008, Wahlkreiskarte für die Wahl zum 17. Deutschen Bundestag. Grundlage der Geoinformationen © Bundesamt für Kartographie und Geodäsie (www.bkg.bund.de). Generalisierte Teilflächen je Wahlkreis zusammengeführt. Die Lambert/Bessel-Projektion enthält keine eindeutige Datumstransformation nach WGS84. Die Lage eignet sich zur Übersicht, nicht zur Grenzvermessung.
+- [Ergebnisse 2009](https://www.bundeswahlleiterin.de/bundestagswahlen/2009.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2009](https://www.bundeswahlleiterin.de/bundestagswahlen/2009/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2008, Wahlkreiskarte für die Wahl zum 17. Deutschen Bundestag. Grundlage der Geoinformationen © Bundesamt für Kartographie und Geodäsie (www.bkg.bund.de). Detaillierte Teilflächen je Wahlkreis zusammengeführt. Die Lambert/Bessel-Koordinaten wurden mit BeTA2007 transformiert.
 
 - [Ergebnisse 2013](https://www.bundeswahlleiterin.de/bundestagswahlen/2013/ergebnisse.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2013](https://www.bundeswahlleiterin.de/bundestagswahlen/2013/wahlkreiseinteilung/downloads.html), © Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2012, Wahlkreiskarte für die Wahl zum 18. Deutschen Bundestag. Grundlage der Geoinformationen © Geobasis-DE / BKG (2011). Bearbeitung für Election Atlas, Transformation nach WGS84.
 

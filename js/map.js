@@ -212,9 +212,7 @@
         party +
         ' · ' +
         entries
-          .map(
-            (k) => names[k] + ' · Bund ' + statistics.reference(k) + ' · ' + signed(deviation(k, nr)),
-          )
+          .map((k) => names[k] + ' · Bund ' + statistics.reference(k) + ' · ' + signed(deviation(k, nr)))
           .join(' / ')
       );
     return '';
@@ -248,6 +246,9 @@
     return line + '\n' + party + '  ' + percent(share(get(year, nr)));
   }
   const paths = new Map();
+  const switchGeometry = Atlas.wk.control(map, (message) => {
+    $('boundaryQuality').textContent = message;
+  });
   function makeLayers() {
     if (areas) areas.remove();
     if (side) side.remove();
@@ -268,7 +269,7 @@
     }));
     areas = L.geoJSON(list, {
       renderer: baseRenderer,
-      smoothFactor: 0.25,
+      smoothFactor: 0,
       onEachFeature(f, l) {
         paths.set(f.id, l);
         l.bindTooltip(() => asText('div', tooltip(f.id)), { sticky: true, opacity: 1 });
@@ -277,7 +278,8 @@
         l.on('mouseout', () => l.setStyle(outline(f.id)));
       },
     }).addTo(map);
-    side = L.geoJSON(list, { renderer: priorRenderer, interactive: false, smoothFactor: 0.25 });
+    side = L.geoJSON(list, { renderer: priorRenderer, interactive: false, smoothFactor: 0 });
+    switchGeometry(isLand ? null : names[vintage], areas, side);
     $('districts').replaceChildren(...ids.map((n) => new Option(n + ' · ' + keyFor(n).name)));
     $('search').value = '';
   }
@@ -323,8 +325,7 @@
       (a, b) => available.get(b) - available.get(a) || a.localeCompare(b, 'de'),
     );
     if (!roster.length) throw Error('Keine Parteien verfügbar');
-    party =
-      selectedParty(party) || (party === 'B90/Gr' && roster.includes('GRÜNE') ? 'GRÜNE' : roster[0]);
+    party = selectedParty(party) || (party === 'B90/Gr' && roster.includes('GRÜNE') ? 'GRÜNE' : roster[0]);
     $('party').replaceChildren(...roster.map((p) => new Option(p, p)));
     $('party').value = party;
   }
@@ -473,17 +474,14 @@
         b.setAttribute(
           'aria-pressed',
           String(
-            id === 'years' && isCompare()
-              ? pair.split('-').includes(b.dataset.val)
-              : b.dataset.val === value,
+            id === 'years' && isCompare() ? pair.split('-').includes(b.dataset.val) : b.dataset.val === value,
           ),
         );
     }
     $('pairRow').hidden = !isCompare();
     $('years').hidden = isCompare();
     for (const link of document.querySelectorAll('.sections a')) {
-      if (link.dataset.view === (isCompare() ? 'pair' : 'bt'))
-        link.setAttribute('aria-current', 'page');
+      if (link.dataset.view === (isCompare() ? 'pair' : 'bt')) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     $('compare').setAttribute('aria-checked', String(slider));
