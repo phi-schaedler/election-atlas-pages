@@ -1,9 +1,17 @@
-# Election Atlas – Europa, Bundestag und Landtagswahlen
+# Wal-Atlas – Europa, Bundestag und Landtagswahlen
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
 **Bundestagskarte vom 28.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
 
-[Hauptkarte](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/index.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
+[Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
+
+## Der Einstieg in den Wal-Atlas
+
+Auf der Startseite springt ein animierter Orca aus dem Wasser. Die Illustration, die Schrift und die Navigation benötigen keine Drittanbieter. Die Taste unten rechts hält die Animation an. Bei reduzierter Bewegung im Betriebssystem startet sie pausiert.
+
+Über **Atlas öffnen** oder die drei Bereiche der Menüleiste gelangst du zur Karte. Ohne gespeicherte Entscheidung fragt die Website jetzt nach den optionalen Diensten. **Alle ablehnen** öffnet die gewünschte Ansicht mit lokalen Daten. Über **Menü** erreichst du die Cookie-Einstellungen, das Impressum, den Datenschutz, die Quellen und das Live-Register. Das Register benötigt die Freigabe für Supabase.
+
+Die bisherige Projektadresse bleibt erhalten. Alte Links mit `jahr`, `stimme`, `wk`, `vergleich` oder `#quellen` führen direkt zur Bundestagskarte. Beim direkten Aufruf einer Karte ohne gespeicherte Auswahl bleiben optionale Dienste bis zur Freigabe deaktiviert.
 
 ## Erststimmensieger und Wahlkreismandate 1990–2025
 
@@ -11,12 +19,12 @@ Wähle auf der Hauptkarte **Erststimmen** und **Wahlkreise**. Die Suche versteht
 
 | Beispiel | Besonderheit |
 |---|---|
-| [Berlin-Treptow-Köpenick 2025](https://phi-schaedler.github.io/election-atlas-pages/?jahr=2025&stimme=erste&wk=083) | Gregor Gysi, Die Linke, 70.572 von 168.680 gültigen Erststimmen |
-| [Flensburg – Schleswig 2025](https://phi-schaedler.github.io/election-atlas-pages/?jahr=2025&stimme=erste&wk=001) | Petra Nicolaisen, CDU, Erststimmenmehrheit ohne Zweitstimmendeckung |
-| [Tübingen 2025](https://phi-schaedler.github.io/election-atlas-pages/?jahr=2025&stimme=erste&wk=290) | Christoph Naser, CDU, später am 27.05.2026 nachgerückt |
-| [Saarbrücken I 1990](https://phi-schaedler.github.io/election-atlas-pages/?jahr=1990&stimme=erste&wk=244) | Oskar Lafontaine, SPD, Mandat nicht angenommen |
+| [Berlin-Treptow-Köpenick 2025](https://phi-schaedler.github.io/election-atlas-pages/karte.html?jahr=2025&stimme=erste&wk=083) | Gregor Gysi, Die Linke, 70.572 von 168.680 gültigen Erststimmen |
+| [Flensburg – Schleswig 2025](https://phi-schaedler.github.io/election-atlas-pages/karte.html?jahr=2025&stimme=erste&wk=001) | Petra Nicolaisen, CDU, Erststimmenmehrheit ohne Zweitstimmendeckung |
+| [Tübingen 2025](https://phi-schaedler.github.io/election-atlas-pages/karte.html?jahr=2025&stimme=erste&wk=290) | Christoph Naser, CDU, später am 27.05.2026 nachgerückt |
+| [Saarbrücken I 1990](https://phi-schaedler.github.io/election-atlas-pages/karte.html?jahr=1990&stimme=erste&wk=244) | Oskar Lafontaine, SPD, Mandat nicht angenommen |
 
-**Zeitvergleich.** Für denselben Ort in mehreren Jahren dient das [Ortsprofil](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place). Es ermittelt die Wahlkreisnummer pro Jahr durch Punkt-in-Polygon. Rechts stehen die Zweitstimmenanteile. Die zusätzliche Zeile nennt die Erstplatzierung der Erststimmen. Im Kartenvergleich ist die Vorwahl auf die späteren Grenzen umgerechnet. Daher erscheint dort nur der Name der neueren Wahl. Auf Landesebene gibt es keine einzelne siegreiche Person.
+**Zeitvergleich.** Für denselben Ort in mehreren Jahren dient der Bereich [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place). Es ermittelt die Wahlkreisnummer pro Jahr durch Punkt-in-Polygon. Rechts stehen die Zweitstimmenanteile. Die zusätzliche Zeile nennt die Erstplatzierung der Erststimmen. Im Kartenvergleich ist die Vorwahl auf die späteren Grenzen umgerechnet. Daher erscheint dort nur der Name der neueren Wahl. Auf Landesebene gibt es keine einzelne siegreiche Person.
 
 **Stand und Datenumfang.** 3.077 Wahlkreisergebnisse von 1.256 Personen für alle zehn Bundestagswahlen seit 1990. In 3.053 Fällen traten die Gewählten das Wahlkreismandat zu Beginn der jeweiligen Wahlperiode an. Ein Mandat wurde nicht angenommen. 2025 blieben 23 Erstplatzierte bei der Wahl ohne Mandat. Zwei davon rückten im Mai 2026 nach. Der Atlas zeigt das Wahlergebnis mit ergänzendem Nachrückhinweis. Unterlegene Kandidaturen sind noch nicht erfasst.
 
@@ -25,7 +33,7 @@ Wähle auf der Hauptkarte **Erststimmen** und **Wahlkreise**. Die Suche versteht
 - [Statistisches Landesamt Saarland, 1990, S. 11](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/SLMonografie_derivate_00000783/SL_Vierteljahresheft_1990-03-vj_10-12.pdf) und [Verzeichnis zur 12. Wahlperiode](https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Deutschen_Bundestages_%2812._Wahlperiode%29) für den Sonderfall 244.
 - [Die Bundeswahlleiterin, Endergebnis 2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html), Datei `gesamtergebnis_02.xml`. Die 23 fehlenden Namen stammen aus der [Aufstellung des Bundestags](https://www.bundestag.de/dokumente/textarchiv/2025/kw09-wahlkreis-unbesetzt-1055568). Die Zweitstimmendeckung wurde mit dem Endergebnis abgeglichen. Die [Nachrückerliste](https://www.bundestag.de/abgeordnete/biografien/ausgeschiedene) belegt die beiden späteren Einzüge.
 
-**Technik.** Die privaten Tabellen `registry.persons`, `registry.candidacies` und `registry.mandates` verweisen auf die Ergebnisse von `registry.wm_votes`. Ein Jahrgang ist über [action=winners&year=2025](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas?action=winners&year=2025) erreichbar. Die Edge Function ergänzt bei Erststimmen das Objekt `winner` in den Originalen der Aktionen `atlas`, `originals` und `results`. Der Browser verarbeitet nur Name, Partei, Stimmen, gültige Stimmen, Mandatsstatus und gegebenenfalls das Datum des Nachrückens. `js/erststimmen.js` prüft die Angaben der Hauptkarte gegen die geladenen Stimmen. Die Hauptkarte kann auf die lokale Datei `data/erststimmen.js` zurückgreifen. Das Ortsprofil arbeitet für diese Zuordnung vollständig lokal. Die Suche verschickt weder Namen noch Koordinaten.
+**Technik.** Die privaten Tabellen `registry.persons`, `registry.candidacies` und `registry.mandates` verweisen auf die Ergebnisse von `registry.wm_votes`. Ein Jahrgang ist über [action=winners&year=2025](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas?action=winners&year=2025) erreichbar. Die Edge Function ergänzt bei Erststimmen das Objekt `winner` in den Originalen der Aktionen `atlas`, `originals` und `results`. Der Browser verarbeitet nur Name, Partei, Stimmen, gültige Stimmen, Mandatsstatus und gegebenenfalls das Datum des Nachrückens. `js/erststimmen.js` prüft die Angaben der Hauptkarte gegen die geladenen Stimmen. Die Hauptkarte kann auf die lokale Datei `data/erststimmen.js` zurückgreifen. „Vor Ort“ arbeitet für diese Zuordnung vollständig lokal. Die Suche verschickt weder Namen noch Koordinaten.
 
 ## Wahlkreisgrenzen ab 2009
 
@@ -47,7 +55,7 @@ Gezählt werden alle Ringe einschließlich ihrer Schlusspunkte. Gemeinsame Grenz
 
 1. Ausgangsdaten sind die von der Bundeswahlleiterin als „nicht generalisiert“ angebotenen Shapefiles. Für 2009 wurden alle 384 Teilflächen nach Wahlkreisnummer gruppiert. Zur Transformation von Lambert/Bessel diente das [BeTA2007-Gitter des BKG](https://crs.bkg.bund.de/crs/descrtrans/BeTA/de_dhdn2etrs_beta.php). Bei 2013 trägt das benutzte Archiv VG1000 im Dateinamen, während die Downloadseite VG250 nennt. Ab 2017 stammen die Daten aus den jeweiligen VG250-Dateien. Die Karten sind für die Wahlanalyse gedacht und eignen sich nicht für Grenzvermessungen.
 2. Für den Gebrauch in der Karte wurden Selbstüberschneidungen in Augsburg-Land 2013, 2017 und 2021 repariert. Je Jahr wurden die gemeinsamen Kanten der Nachbargebiete aufeinander abgestimmt und die Flächen geprüft. Die Detaildaten verwenden WGS84 mit sieben Nachkommastellen. Die Übersicht wurde für alle Wahlkreise eines Jahres gemeinsam in ETRS89 / LAEA Europe (EPSG:3035) mit einer Toleranz von 250 Metern vereinfacht und in WGS84 mit sechs Nachkommastellen gespeichert. Diese Toleranz ist kein garantierter Höchstabstand.
-3. Das Ortsprofil prüft den gewählten Punkt unabhängig vom Zoom gegen die Detailflächen. Bei fehlenden Dateien oder uneindeutiger Zuordnung bleibt der betreffende Bundestagswahlkreis offen. Für die neueren Wahlen wird kein Ersatz aus der Übersicht geraten. Der Browser lädt jedes Jahr als Ganzes. Für die Wahlkreiszuordnung werden keine Ortsnamen oder Koordinaten an Supabase übermittelt.
+3. „Vor Ort“ prüft den gewählten Punkt unabhängig vom Zoom gegen die Detailflächen. Bei fehlenden Dateien oder uneindeutiger Zuordnung bleibt der betreffende Bundestagswahlkreis offen. Für die neueren Wahlen wird kein Ersatz aus der Übersicht geraten. Der Browser lädt jedes Jahr als Ganzes. Für die Wahlkreiszuordnung werden keine Ortsnamen oder Koordinaten an Supabase übermittelt.
 4. Unterschiedliche Ausgangsmaßstäbe und historische Gebietsstände bleiben sichtbar. Den Landesumriss eines einzigen Jahrgangs auf alle Jahre zu übertragen könnte Wahlkreisgrenzen verschieben. Für die Landesansicht wird weiterhin das gemeinsame Länderpolygon verwendet.
 
 ### Speicherung und Kontrolle
@@ -56,24 +64,21 @@ In PostGIS enthält `registry.wm_regions.geom` die Übersicht für das Register.
 
 Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick. Auf den historischen Grenzen gehört er 2009 zum Wahlkreis 085, von 2013 bis 2021 zum Wahlkreis 084 und 2025 zum Wahlkreis 083.
 
-## Erweiterung vom 28.12.2026
+## Bedienung der Karten
 
 **Schnellstart.** Das Website-Paket vollständig entpacken und `index.html` öffnen. Die Ordnerstruktur beibehalten. Die zusätzlichen Karten laufen direkt aus den mitgelieferten Daten. Das bestehende Live-Register der Bundestagswahlen behält seine bisherige Schnittstelle.
 
-| Menüpunkt | Bedienung |
+| Hauptbereich | Bedienung |
 | --- | --- |
-| Bundestag | Die bisherige Karte mit Erst- und Zweitstimmen, Zeitachse und Sitzverteilung |
-| BT-Vergleich | Öffnet den bisherigen Vergleich 2021 mit 2025 direkt mit Schieberegler. Andere Jahre lassen sich anschließend wählen. |
-| Europawahl | Jahr anklicken. Landes- oder Kreisansicht wählen. Gebiet oder Bundesergebnis öffnen. |
-| Landtag | Brandenburg 2024, Sachsen 2024 oder Berlin 2023 wählen. Berlin bezeichnet die Wiederholungswahl zum Abgeordnetenhaus. |
-| Wahlvergleich | Räumliche Ebene und Wahlen A und B festlegen. Schieberegler, gemeinsame Anteilsskala oder Differenz B − A wählen. |
-| Ortsprofil | Gemeindenamen, Berliner Bezirk oder achtstelligen Schlüssel eingeben. Einen Treffer öffnen oder auf die Karte klicken. Zwischen Wahlgebieten und Bundesland wechseln. |
+| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landtagswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Bei den Landesparlamenten stehen Berlin 2023, Sachsen 2024 und Brandenburg 2024 zur Auswahl. |
+| Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht zwei Wahlen auf einer gemeinsamen Gebietsebene, etwa Europa und Bundestag. Beide Ansichten lassen die Zeitleiste weg. |
+| Vor Ort | Suche einen Ort, eine PLZ, eine Berliner Adresse oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
 
 ### Drei Beispiele
 
 1. **Bundesweit** die Europawahl 2024 links und die Bundestagswahl 2025 rechts einstellen. „Anteil“ und eine Partei wählen. Links und rechts gelten dieselben Klassengrenzen. Ein Klick auf ein Land zeigt beide Werte und die Differenz aus ungerundeten Anteilen. Rot bedeutet einen niedrigeren, Grün einen höheren Anteil bei B.
-2. **Lokal vergleichen** unter „Wahlvergleich“ die Ebene „Brandenburg“ wählen. Für B die Landtagswahl 2024 auswählen. Potsdam anklicken. In 51 Ämtern wurden Gemeinden zusammengefasst, damit gemeinsam ausgezählte Briefwahlstimmen enthalten sind. 143 weitere Gebiete bleiben einzeln.
-3. **Einen Ort verfolgen** im Ortsprofil „Berlin · Mitte“ auswählen. Die orange Markierung steht für die Regionalauswertung, Blau für Bundestagswahlkreise und Türkis für Europawahlgebiete. Eine Zeile fokussiert deren Polygon. Unter „Weitere Grenzen einblenden“ lassen sich die anderen Umrisse ausblenden. Bei einer Gemeinde, die zu mehreren Wahlkreisen gehört, durch Klick den Punkt versetzen.
+2. **Lokal vergleichen** unter „Vergleichsrechner → Wahlarten und Regionen“ die Ebene „Brandenburg“ wählen. Für B die Landtagswahl 2024 auswählen. Potsdam anklicken. In 51 Ämtern wurden Gemeinden zusammengefasst, damit gemeinsam ausgezählte Briefwahlstimmen enthalten sind. 143 weitere Gebiete bleiben einzeln.
+3. **Einen Ort verfolgen** unter „Vor Ort“ „Berlin · Mitte“ auswählen. Die orange Markierung steht für die Regionalauswertung, Blau für Bundestagswahlkreise und Türkis für Europawahlgebiete. Eine Zeile fokussiert deren Polygon. Unter „Weitere Grenzen einblenden“ lassen sich die anderen Umrisse ausblenden. Bei einer Gemeinde, die zu mehreren Wahlkreisen gehört, durch Klick den Punkt versetzen.
 
 ### Datenbestand der Europawahlen
 
@@ -94,7 +99,7 @@ Die 3.973 amtlichen Kreiszeilen sind in allen Jahrgängen über „Kreisergebnis
 
 ### Was ist räumlich vergleichbar?
 
-Die Europawahl verwendet Kreise und kreisfreie Städte, die Bundestagswahl Bundestagswahlkreise. Eine Zuordnung über identische Nummern, Flächenanteile oder den Mittelpunkt eines Gebiets würde keine belastbaren gemeinsamen Stimmenzahlen ergeben. Die neue Differenzkarte verwendet die amtlichen Landesergebnisse der Europawahl und aus vollständigen Wahlkreissummen berechnete Landesergebnisse der Bundestagswahl. Für beide Seiten wird dieselbe vereinfachte Landesgeometrie des bisherigen Atlas gezeigt. Gebietsänderungen zwischen Ländern sind nicht historisch zurückgerechnet. Im BT-Vergleich gelten weiterhin die unten beschriebenen Umrechnungen.
+Die Europawahl verwendet Kreise und kreisfreie Städte, die Bundestagswahl Bundestagswahlkreise. Eine Zuordnung über identische Nummern, Flächenanteile oder den Mittelpunkt eines Gebiets würde keine belastbaren gemeinsamen Stimmenzahlen ergeben. Die neue Differenzkarte verwendet die amtlichen Landesergebnisse der Europawahl und aus vollständigen Wahlkreissummen berechnete Landesergebnisse der Bundestagswahl. Für beide Seiten wird dieselbe vereinfachte Landesgeometrie des bisherigen Atlas gezeigt. Gebietsänderungen zwischen Ländern sind nicht historisch zurückgerechnet. Im Vergleich der Bundestagswahlen gelten weiterhin die unten beschriebenen Umrechnungen.
 
 Für die Regionalauswertung liegen zusätzliche Tabellen der statistischen Ämter vor. Die Vergleichsgebiete basieren auf dem gemeinsamen Verwaltungsschlüssel und der Briefwahlzuordnung.
 
@@ -108,17 +113,23 @@ Die Tabelle zählt gültige Stimmen. Bei Bundestag, Brandenburg und Berlin zähl
 
 Parteianteil = Parteistimmen geteilt durch alle gültigen Stimmen des jeweiligen Gebiets mal 100. Die Differenz ist der Anteil bei B abzüglich des Anteils bei A. Rundung erfolgt erst bei der Anzeige. Wahlberechtigung, Stimmenart, Parteiangebot und Beteiligung unterscheiden sich. Der Vergleich beschreibt Ergebnisse, individuelle Wählerwanderungen lassen sich daraus nicht ableiten. PDS und Die Linke sind für den Vergleich verbunden. CDU und CSU sowie die beiden grünen Listen von 1990 bleiben getrennt. Bei älteren Quellen kann eine gemeldete Null auch eine fehlende Kandidatur bezeichnen. Wo ein Wert fehlt, gibt es keine Differenz.
 
-### Ortsprofil und Grenzen
+### Vor Ort und räumliche Zuordnung
 
-Die lokale Suche umfasst 10.753 Gemeinden und zwölf Berliner Bezirke. Pro Gemeinde liegt ein Referenzpunkt im größten Polygon (Stand 01.01.2024). Die Suchposition ist keine geocodierte Adresse. Dörfer ohne eigenen Gemeindeschlüssel lassen sich über die Gemeinde und einen Klick auswählen. Der Browser prüft den Punkt gegen die verfügbaren historischen Polygone einschließlich Inseln und Innenringen. Das angezeigte Ergebnis gilt für das genannte Gesamtgebiet. Gleichnamige Städte und Wahlkreise können unterschiedliche Umrisse haben. Die Einträge sind zum Teil mehrere Auswertungen derselben Wahl. Bei Inseln, Grenzlagen und stark generalisierten Umrissen können Zuordnungen fehlen oder abweichen. Unklare Wahlkreise bleiben offen. Bei fehlender Kreiszuordnung wird, soweit vorhanden, ausdrücklich der Landeswert angezeigt. Die Gemeindesuche verwendet für die regionalen Tabellen den Verwaltungsschlüssel. Kommunalwahlen und weitere Landeswahlen sind noch offen.
+Die lokale Suche umfasst 10.753 Gemeinden und zwölf Berliner Bezirke. Pro Gemeinde liegt ein Referenzpunkt im größten Polygon (Stand 01.01.2024). Dieser Referenzpunkt dient als Ausgangspunkt für die Gemeindesuche. Dörfer ohne eigenen Gemeindeschlüssel lassen sich über die Gemeinde und einen Klick auswählen. Der Browser prüft den Punkt gegen die verfügbaren historischen Polygone einschließlich Inseln und Innenringen. Das angezeigte Ergebnis gilt für das genannte Gesamtgebiet. Gleichnamige Städte und Wahlkreise können unterschiedliche Umrisse haben. Die Einträge sind zum Teil mehrere Auswertungen derselben Wahl. Bei Inseln, Grenzlagen und stark generalisierten Umrissen können Zuordnungen fehlen oder abweichen. Unklare Wahlkreise bleiben offen. Bei fehlender Kreiszuordnung wird, soweit vorhanden, ausdrücklich der Landeswert angezeigt. Die Gemeindesuche verwendet für die regionalen Tabellen den Verwaltungsschlüssel. Kommunalwahlen und weitere Landeswahlen sind noch offen.
+
+**PLZ und Adressen.** Die Suche in `js/ort.js` arbeitet im Browser. Sie lädt die Teile des jeweiligen Suchverzeichnisses gemeinsam. Der Suchtext wird weder in URLs geschrieben noch an einen Geocoding-Dienst geschickt. Ein freigeschalteter Hintergrunddienst kann aus den Kachelanfragen den Kartenausschnitt ableiten.
+
+- **Deutschland** · 23.296 Kombinationen aus Postleitzahl und Ort für 10.815 PLZ aus [GeoNames](https://download.geonames.org/export/zip/DE.zip), © [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Aus dem Deutschland-Export wurden Ort, PLZ und Koordinaten übernommen, gleiche PLZ-Ort-Paare zusammengeführt und die Daten sortiert. Ein Treffer ist ein Näherungspunkt. Bei mehreren Treffern, etwa für `01067`, hilft die Ortsangabe.
+- **Berlin** · 395.153 [amtliche Hauskoordinaten](https://daten.berlin.de/datensaetze/hauskoordinaten-als-teildatenbestand-adressen-berlin-796582aa) aus dem [Berliner Geoportal](https://gdi.berlin.de/data/adressen_berlin/atom/HKO_EPSG25833.zip), Auslesedatum 01.10.2026, Datenlizenz Deutschland – Zero 2.0. Aus EPSG:25833 nach WGS84 umgerechnet, auf fünf Nachkommastellen gerundet und nach Straße, Ortsteil und PLZ gruppiert. Mit Hausnummer nutzt der Atlas den Adresspunkt, ohne Nummer ein gekennzeichnetes Beispielhaus im jeweiligen Abschnitt. Probiere `Luxemburger Str. 10, 13353 Berlin`.
+- Die Wahlwerte beziehen sich immer auf das ausgewiesene Gebiet. Selbst eine genaue Hauskoordinate erlaubt keine Aussage zum Wahlverhalten einzelner Personen oder Häuser. Für Straßen außerhalb Berlins lässt sich der Punkt in der Karte versetzen.
 
 ### Dateiformate und nächste Erweiterung
 
-`atlas.html` enthält den gemeinsamen Rahmen, `css/explore.css` die Navigation und `js/explore.js` die Auswahl, die räumliche Suche und die Kartendarstellung. Die Daten in `data/atlas/` werden nach Bedarf als lokale Skripte eingelesen. Im Ortsprofil wird beim ersten Treffer der gesamte Satz historischer Grenzen benötigt. `data/atlas-kontrolle.js` enthält die gültigen Stimmen für die Eingangsprüfung.
+`atlas.html` enthält den gemeinsamen Rahmen, `css/explore.css` die Navigation und `js/explore.js` die Auswahl, die räumliche Suche und die Kartendarstellung. Die Daten in `data/atlas/` werden nach Bedarf als lokale Skripte eingelesen. Unter „Vor Ort“ wird beim ersten Treffer der gesamte Satz historischer Grenzen benötigt. `data/atlas-kontrolle.js` enthält die gültigen Stimmen für die Eingangsprüfung.
 
-Die Website verwendet `europaLive: true`. Erst nach Freigabe der Live-Wahldaten lädt sie zusätzliche Ergebnisse über `atlas-ergebnisse` aus den Tabellen `registry.ea_*`. Die neue Karte ruft nach Freigabe ganze Ergebnispakete ab und prüft Gebietskennungen und Stimmensummen. Bei Fehlern wechselt sie auf den mitgelieferten Stand. Im Menü „Wahlvergleich“ und „Ortsprofil“ kommen die Bundestagswahlkreise und alle Geometrien aus dem Paket. Der Import erweitert die bestehenden BT-Tabellen und den Katalog der alten Funktion nicht automatisch. Die Anleitung liegt beim privaten Importpaket.
+Die Website verwendet `europaLive: true`. Erst nach Freigabe der Live-Wahldaten lädt sie zusätzliche Ergebnisse über `atlas-ergebnisse` aus den Tabellen `registry.ea_*`. Die neue Karte ruft nach Freigabe ganze Ergebnispakete ab und prüft Gebietskennungen und Stimmensummen. Bei Fehlern wechselt sie auf den mitgelieferten Stand. Im Vergleichsrechner für mehrere Wahlarten und unter „Vor Ort“ kommen die Bundestagswahlkreise und alle Geometrien aus dem Paket. Der Import erweitert die bestehenden BT-Tabellen und den Katalog der alten Funktion nicht automatisch. Die Anleitung liegt beim privaten Importpaket.
 
-Für eine weitere Landes- oder Kommunalwahl zuerst den genauen Wahltermin, die Stimmenart, das abgegrenzte Gebiet, Briefwahlgruppen und die Kontrollsummen prüfen. Verhältnis- und Personenwahlen mit unterschiedlichen Stimmenzahlen pro Wähler brauchen eine eigene Definition des Nenners. Das Ortsprofil kann verschiedene Flächen am selben Punkt nebeneinander anzeigen. Eine Differenzkarte braucht eine gemeinsame räumliche Grundlage.
+Für eine weitere Landes- oder Kommunalwahl zuerst den genauen Wahltermin, die Stimmenart, das abgegrenzte Gebiet, Briefwahlgruppen und die Kontrollsummen prüfen. Verhältnis- und Personenwahlen mit unterschiedlichen Stimmenzahlen pro Wähler brauchen eine eigene Definition des Nenners. „Vor Ort“ kann verschiedene Flächen am selben Punkt nebeneinander anzeigen. Eine Differenzkarte braucht eine gemeinsame räumliche Grundlage.
 
 ### Quellen der Erweiterung
 
@@ -148,22 +159,20 @@ Die Karte verwendet aggregierte Wahlergebnisse. Die Sitzgrafik zeigt die bundesw
 | Hintergrund | Dunkler WMS ohne Beschriftung, OSM Standard und lokale Länderkarte | Freie Dienste ohne zugesicherte Verfügbarkeit |
 | Datenschutz | Drei getrennte Freigaben, Widerruf, Impressum und Datenschutzhinweise | Betreiber- und Vertragsprüfung vor Freigabe abschließen |
 
-Die Links oben führen zum veröffentlichten Projekt. Dieses Paket dokumentiert die überarbeitete Fassung. Sie erscheint dort erst nach dem Deployment.
-
 ## Eine erste Bundestagsanalyse in zwei Minuten
 
 1. Öffne die Hauptkarte. Mit **Alle ablehnen** bleiben die Wahlergebnisse und die dunkle Länderübersicht verfügbar. Mit **Alle erlauben** startet die beschriftungsfreie Karte von terrestris und die Hauptkarte fragt Supabase ab.
 2. Wähle **2021**, **Zweitstimmen** und **Stärkste Partei**. Die Legende zählt die Wahlkreise pro stärkster Partei. Diese Zahl ist kein bundesweiter Stimmenanteil.
 3. Suche einen Wahlkreis über seinen Namen oder seine Nummer. Ein Klick öffnet das Ergebnisdiagramm. Wähle dort eine Partei, um ihre räumliche Verteilung zu sehen.
 4. Öffne **Stimmenanteil** und vergleiche automatische und feste Klassen. Bei kleinen Parteien zeigen Quantile häufig mehr regionale Unterschiede.
-5. Aktiviere **Vergleich mit Schieberegler**. Klicke unten auf **2025**. Links siehst du die Werte von 2021 auf den Wahlkreisgrenzen von 2025, rechts die Ergebnisse 2025. Bewege den Griff mit der Maus, per Touch oder mit den Pfeiltasten. Für den Stimmenanteil nutzen beide Seiten eine gemeinsame Skala.
+5. Aktiviere **Vergleich mit Schieberegler**. Wähle zuerst bei **Bis** 2025 und dann bei **Von** 2021. Links siehst du die Werte von 2021 auf den Wahlkreisgrenzen von 2025, rechts die Ergebnisse 2025. Bewege den Griff mit der Maus, per Touch oder mit den Pfeiltasten. Für den Stimmenanteil nutzen beide Seiten eine gemeinsame Skala.
 6. Schalte auf **Bundesländer**. Die Auswahl der Partei bleibt erhalten, wenn sie im neuen Datenstand vorkommt. Die Legende für **Stärkste Partei** zählt jetzt Länder. Die beiden Zahlen pro Partei gelten für die frühere und die spätere Wahl.
 7. Öffne **Gewinn / Verlust**. Links siehst du den früheren Anteil in Prozent, rechts die Veränderung in Prozentpunkten. Die Legende erklärt beide Skalen. Schalte den Regler aus, um die Veränderung auf der ganzen Karte zu sehen.
 8. Wähle **Von** 2002 und **Bis** 2025, danach **PDS → Die Linke** und suche nach Berlin. **Sitze** öffnet die beiden bundesweiten Sitzverteilungen. Bewege die Maus über eine Partei oder wähle sie per Tastatur oder Touch aus, um ihre Mandate hervorzuheben.
 
 ### Jahre und Gebietsebene wählen
 
-Die Hauptkarte startet bei den Zweitstimmen 2025 auf Wahlkreisebene. In der Einzelansicht öffnet ein Klick auf die Zeitleiste das gewählte Jahr. Im Vergleich kombiniert der Klick die Wahl mit ihrer direkten Vorwahl. Beim ersten Jahr 1990 öffnet sich 1990–1994. Die Pfeile verschieben beide Enden um jeweils eine Wahl. Die Felder **Von** und **Bis** erlauben längere Zeiträume. Zum Zurückkehren zur Einzelwahl den Regler ausschalten und **Stärkste Partei** oder **Stimmenanteil** wählen.
+Die Hauptkarte startet bei den Zweitstimmen 2025 auf Wahlkreisebene. In der Einzelansicht öffnet ein Klick auf die Zeitleiste das gewählte Jahr. Die Pfeile verschieben das Jahr um eine Wahl. Im Vergleichsrechner wählst du den Zeitraum über **Von** und **Bis**. Zum Zurückkehren zur Einzelwahl den Regler ausschalten und **Stärkste Partei** oder **Stimmenanteil** wählen.
 
 Für die sechs aufeinanderfolgenden Paare ab 2002 stehen umgerechnete Wahlkreisdaten zur Verfügung. Hier haben Wahlkreise Vorrang. Bei den übrigen 39 Paaren wechselt die Karte automatisch zu Bundesländern. Die zuletzt selbst gewählte Ebene bleibt beim Wechsel zu einem geeigneten Paar erhalten. Die Länderwerte verwenden die Originalergebnisse des jeweiligen Jahres. Pro Land werden die Parteistimmen addiert und durch die Summe der gültigen Stimmen geteilt. So erhalten unterschiedlich große Wahlkreise das richtige Gewicht.
 
@@ -287,24 +296,27 @@ Der Browser lädt die Sitzdaten direkt mit der Website. Beim Öffnen des Diagram
 | `js/statistics.js` | Klassengrenzen, Fisher-Jenks, Standardabweichung und symmetrische Skalen |
 | `js/class-controls.js`, `css/statistics.css` | Eingabeprüfung, Fixierung, Erklärungen und Histogramme in Hauptkarte und Register |
 | `js/legend.js`, `js/charts.js` | Legende, Differenzklassen und Diagramm der Hauptkarte |
+| `js/navigation.js`, `css/wal.css` | Menüleiste und Wechsel der Bereiche |
+| `js/start.js`, `css/start.css` | Startseite und Bewegungssteuerung |
+| `js/ort.js` | Lokale Adress- und Postleitzahlsuche |
 | `js/cookies.js` | Freigaben, Widerruf und Synchronisation |
 | `css/` | Gemeinsame Regeln und getrennte Styles für Hauptkarte, Register, Rechtstexte und kleine Bildschirme |
 | `assets/libraries/` | Leaflet inklusive Lizenz und Bilddateien |
 | `data/boundaries/` | Jahresgrenzen und lokale Europaübersicht. Ab 2009 kompakte TWKB-Daten für Übersicht und Detailstufe |
 | `data/results/` | Originalergebnisse je Jahr und umgerechnete Vorwahlergebnisse ab 2002 |
 
-Die HTML-Seiten laden klassische Skripte mit `defer` in festgelegter Reihenfolge. Die Daten sind JavaScript-Dateien mit einer Zuweisung oder einem Aufruf der lokalen Ladefunktion pro Datei. Dadurch funktioniert die vollständig entpackte Hauptkarte auch über `file:`. Beim Start lädt sie alle lokalen Jahrgänge. Die Aufteilung verkleinert die HTML-Datei und erlaubt dem Browser, unveränderte Jahresdateien separat zwischenzuspeichern. Die umfangreicheren Detaildateien werden erst beim Hineinzoomen oder beim ersten Ortsprofil geladen.
+Die HTML-Seiten laden klassische Skripte mit `defer` in festgelegter Reihenfolge. Die Daten sind JavaScript-Dateien mit einer Zuweisung oder einem Aufruf der lokalen Ladefunktion pro Datei. Dadurch funktioniert die vollständig entpackte Hauptkarte auch über `file:`. Beim Start lädt sie alle lokalen Jahrgänge. Die Aufteilung verkleinert die HTML-Datei und erlaubt dem Browser, unveränderte Jahresdateien separat zwischenzuspeichern. Die umfangreicheren Detaildateien werden erst beim Hineinzoomen oder bei der ersten Abfrage unter „Vor Ort“ geladen.
 
 **Beispiel Dresden.** Wähle 2005, Zweitstimmen und Wahlkreis 160. Das Endergebnis enthält die Nachwahl am 2. Oktober bereits. Für Dresden I erscheinen 156.581 gültige Zweitstimmen. Im Vergleich 2005 → 2009 sind die Grenzen von 2009 maßgeblich. Eine identische Nummer garantiert keine identische Fläche.
 
-**Neues Wahljahr.** Nach Prüfung der Quelle zuerst die Datenbank inklusive Vergleichspaar ergänzen. Für die lokale Vorschau anschließend Original, umgerechnete Vorwahl und Grenzen als separate Dateien liefern. Diese in index.html vor map.js einbinden, Wahltag und erwartete Gebietsanzahl in config.js hinzufügen, die Datenquellen in beiden Seiten ergänzen und die Vergleichspaare testen. Die API liefert jeweils aufeinanderfolgende Paare. Wenn eine Umrechnung fehlt, das Paar in `Atlas.statePairs` ergänzen. Auch die Sitzdaten aktualisieren.
+**Neues Wahljahr.** Nach Prüfung der Quelle zuerst die Datenbank inklusive Vergleichspaar ergänzen. Für die lokale Vorschau anschließend Original, umgerechnete Vorwahl und Grenzen als separate Dateien liefern. Diese in karte.html vor map.js einbinden, Wahltag und erwartete Gebietsanzahl in config.js hinzufügen, die Datenquellen in beiden Seiten ergänzen und die Vergleichspaare testen. Die API liefert jeweils aufeinanderfolgende Paare. Wenn eine Umrechnung fehlt, das Paar in `Atlas.statePairs` ergänzen. Auch die Sitzdaten aktualisieren.
 
 
 Die Website besteht aus statischen HTML-Dateien mit mitgeliefertem CSS, JavaScript und Leaflet 1.9.4. GitHub Pages liefert die Dateien aus. Die Datenbank läuft bei Supabase. `registry` ist ein Schema innerhalb dieser PostgreSQL-Datenbank. PostGIS verwaltet die räumlichen Geometrien. Die Edge Function vermittelt zwischen dem Browser und dem Datenbestand. Ein eigener PHP-Server und eine lokale MySQL-Installation sind für diese Fassung nicht erforderlich.
 
 ### Hauptkarte und Register haben unterschiedliche Aufgaben
 
-**index.html** zeichnet zuerst die enthaltenen Geometrien und Ergebnisse. Mit Freigabe lädt JavaScript über Fetch aktuelle Zahlen für ein Wahlpaar und eine Stimmenart nach. Für weiter auseinanderliegende Wahlen ruft die Karte zwei verfügbare Nachbarpaare ab und verwendet jeweils nur die Originalzahlen der beiden gewählten Jahre. Die Hauptkarte kontrolliert API-Version 4, Vergleichspaar, Stimmenart, die vollständigen Gebietsnummern je Gebietsstand, ganzzahlige nichtnegative Stimmen und Summen. Unter anderem müssen gültige und ungültige Stimmen zusammen die Zahl der Wählenden ergeben. Eine abgebrochene, fehlerhafte oder unvollständige Anfrage lässt die lokale Fassung als Grundlage stehen. Der Status zeigt den aktiven Datenstand.
+**karte.html** zeichnet zuerst die enthaltenen Geometrien und Ergebnisse. Mit Freigabe lädt JavaScript über Fetch aktuelle Zahlen für ein Wahlpaar und eine Stimmenart nach. Für weiter auseinanderliegende Wahlen ruft die Karte zwei verfügbare Nachbarpaare ab und verwendet jeweils nur die Originalzahlen der beiden gewählten Jahre. Die Hauptkarte kontrolliert API-Version 4, Vergleichspaar, Stimmenart, die vollständigen Gebietsnummern je Gebietsstand, ganzzahlige nichtnegative Stimmen und Summen. Unter anderem müssen gültige und ungültige Stimmen zusammen die Zahl der Wählenden ergeben. Eine abgebrochene, fehlerhafte oder unvollständige Anfrage lässt die lokale Fassung als Grundlage stehen. Der Status zeigt den aktiven Datenstand.
 
 **register.html** lädt zuerst den Katalog. Die Auswahl von Wahltyp, Jahr, Gebiet, Ebene und Partei hängt vom Ergebnis der vorherigen Abfrage ab. Das Register verarbeitet die zurückgelieferten GeoJSON-Features und zeigt Gebietsabdeckung und Legende. Beim Widerruf von Supabase werden laufende Anfragen abgebrochen, Geometrien und Registerergebnisse entfernt. Die lokale Hauptkarte bleibt zugänglich.
 
@@ -362,8 +374,9 @@ python -m http.server 8000 --bind 127.0.0.1
 
 | Datei | Inhalt |
 | --- | --- |
-| [index.html](./index.html) | Hauptkarte, Diagramme, Vergleiche, lokale Wahldaten |
-| [atlas.html](./atlas.html) | Europa, Landtag, Wahlvergleich und Ortsprofil |
+| [index.html](./index.html) | Startseite mit Orca und Zugang zu den drei Ansichten |
+| [karte.html](./karte.html) | Hauptkarte, Diagramme, Vergleiche, lokale Wahldaten |
+| [atlas.html](./atlas.html) | Europa, Landtag, Vergleichsrechner und „Vor Ort“ |
 | [register.html](./register.html) | Dynamischer Datenkatalog und Wahlkarte |
 | [impressum.html](./impressum.html) | Betreiberkontakt und Kennzeichnung als Studienprojekt |
 | [datenschutz.html](./datenschutz.html) | Datenschutzhinweise und Widerruf, vor Veröffentlichung Betreiberangaben prüfen |
@@ -378,7 +391,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ## Quellen und Abgabeumfang
 
 - [Ergebnisse 1990](https://www.bundeswahlleiterin.de/bundestagswahlen/1990.html) und [Ergebnisse 1994](https://www.bundeswahlleiterin.de/bundestagswahlen/1994.html), © Der Bundeswahlleiter, Wiesbaden 2016.
-- [ZEIT ONLINE, rekonstruierte Wahlkreise 1990 und 1994](https://github.com/ZeitOnline/bundestagswahl-historische-wahlkreis-daten/tree/a786c09c90e6ac5a10c47ac3cfaa711e836234d7/shapes_historical), auf Grundlage der Wahlkreiskarte 1998 mit dem unten genannten Geobasisnachweis. Die bearbeiteten Geometrien in `data/boundaries/1990.js` und `1994.js` sowie im Register stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bearbeitung durch Election Atlas mit dreistelligen Schlüsseln, WGS84-Koordinaten auf acht Nachkommastellen und Zuordnung der amtlichen Namen. Die Rekonstruktion hat räumliche Unsicherheiten und eignet sich für die Übersicht, nicht für parzellenscharfe Aussagen.
+- [ZEIT ONLINE, rekonstruierte Wahlkreise 1990 und 1994](https://github.com/ZeitOnline/bundestagswahl-historische-wahlkreis-daten/tree/a786c09c90e6ac5a10c47ac3cfaa711e836234d7/shapes_historical), auf Grundlage der Wahlkreiskarte 1998 mit dem unten genannten Geobasisnachweis. Die bearbeiteten Geometrien in `data/boundaries/1990.js` und `1994.js` sowie im Register stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bearbeitung durch Wal-Atlas mit dreistelligen Schlüsseln, WGS84-Koordinaten auf acht Nachkommastellen und Zuordnung der amtlichen Namen. Die Rekonstruktion hat räumliche Unsicherheiten und eignet sich für die Übersicht, nicht für parzellenscharfe Aussagen.
 
 - [Ergebnisse 1998](https://www.bundeswahlleiterin.de/bundestagswahlen/1998.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 1998](https://www.bundeswahlleiterin.de/bundestagswahlen/1998/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 1998, Wahlkreiskarte für die Wahl zum 14. Deutschen Bundestag Grundlage der Geoinformationen © Geobasis-DE / BKG (2016).
 
@@ -388,7 +401,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - [Ergebnisse 2009](https://www.bundeswahlleiterin.de/bundestagswahlen/2009.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2009](https://www.bundeswahlleiterin.de/bundestagswahlen/2009/wahlkreiseinteilung.html), © Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2008, Wahlkreiskarte für die Wahl zum 17. Deutschen Bundestag. Grundlage der Geoinformationen © Bundesamt für Kartographie und Geodäsie (www.bkg.bund.de). Detaillierte Teilflächen je Wahlkreis zusammengeführt. Die Lambert/Bessel-Koordinaten wurden mit BeTA2007 transformiert.
 
-- [Ergebnisse 2013](https://www.bundeswahlleiterin.de/bundestagswahlen/2013/ergebnisse.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2013](https://www.bundeswahlleiterin.de/bundestagswahlen/2013/wahlkreiseinteilung/downloads.html), © Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2012, Wahlkreiskarte für die Wahl zum 18. Deutschen Bundestag. Grundlage der Geoinformationen © Geobasis-DE / BKG (2011). Bearbeitung für Election Atlas, Transformation nach WGS84.
+- [Ergebnisse 2013](https://www.bundeswahlleiterin.de/bundestagswahlen/2013/ergebnisse.html), © Der Bundeswahlleiter, Wiesbaden 2016. [Grenzen 2013](https://www.bundeswahlleiterin.de/bundestagswahlen/2013/wahlkreiseinteilung/downloads.html), © Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2012, Wahlkreiskarte für die Wahl zum 18. Deutschen Bundestag. Grundlage der Geoinformationen © Geobasis-DE / BKG (2011). Bearbeitung für Wal-Atlas, Transformation nach WGS84.
 
 - Die Bundeswahlleiterin bzw. der Bundeswahlleiter, Wiesbaden. [Ergebnisse 2017](https://www.bundeswahlleiterin.de/bundestagswahlen/2017/ergebnisse.html), [2021](https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse.html), [2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html). Aufbereitung, Prozentwerte und kartographische Darstellung im Projekt. [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0).
 - Wahlkreiskarten und jeweilige Geobasisnachweise für [2017](https://www.bundeswahlleiterin.de/bundestagswahlen/2017/wahlkreiseinteilung/downloads.html), [2021](https://www.bundeswahlleiterin.de/bundestagswahlen/2021/wahlkreiseinteilung/downloads.html) und [2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung/downloads.html). Vollständige Quellen im Dialog „Quellen & Hinweise“.

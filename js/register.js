@@ -234,7 +234,7 @@
     document.querySelector('.lead').textContent = [
       ...new Set([x.title, x.day.split('-').reverse().join('.'), x.boundary]),
     ].join(' · ');
-    document.title = 'Election Atlas · ' + byId('atlas-title').textContent;
+    document.title = 'Wal-Atlas · ' + byId('atlas-title').textContent;
     load(true);
   }
 

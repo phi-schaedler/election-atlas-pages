@@ -4,25 +4,44 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-dns-prefetch-control" content="off" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Datenschutz · Election Atlas</title>
+    <title>Datenschutz · Wal-Atlas</title>
 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="stylesheet" href="css/legal.css?v=d669e5f7222f" />
     <link rel="stylesheet" href="css/style.css?v=2d32aa42e80e" />
-    <script defer src="js/cookies.js?v=34719b879eef"></script>
+    <script defer src="js/navigation.js?v=e4fb11ca3e87"></script>
+    <script defer src="js/cookies.js?v=c77d1526ca6b"></script>
+    <link rel="icon" href="assets/orca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/wal.css?v=c52fdbf6527b" />
   </head>
-  <body id="ea-imprint">
+  <body class="wal-legal" data-wal="legal" id="ea-imprint">
+    <div class="wal-head">
+      <a class="wal-brand" href="./index.html" aria-label="Wal-Atlas · Startseite"><img src="assets/orca.svg" alt="" width="47" height="40"/>Wal-Atlas</a>
+      <nav class="wal-nav" aria-label="Hauptmenü">
+        <a data-section="data" href="./karte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m1 1q4-3 7 0t8 0v10q-4 3-8 0t-7 0"/></svg>Wahldaten</a>
+        <a data-section="compare" href="./karte.html?vergleich=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M12 2v20 M6 12h3m6 0h3"/></svg>Vergleichsrechner</a>
+        <a data-section="place" href="./atlas.html?view=place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0 M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Vor Ort</a>
+      </nav>
+      <div class="wal-actions">
+        <span class="wal-study">Studienprojekt</span>
+        <details id="wal-menu">
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menü</summary>
+          <nav aria-label="Informationen und Einstellungen">
+            <button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button>
+            <a href="./impressum.html">Impressum</a>
+            <a href="./datenschutz.html">Datenschutz</a>
+            <a href="./karte.html#quellen">Quellen und Hilfe</a>
+            <a href="./register.html" data-enter>Wahlregister</a>
+            <small>Studienprojekt · BHT Berlin</small>
+          </nav>
+        </details>
+      </div>
+    </div>
     <main>
-      <a class="brand" href="./index.html"
-        ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1153bb" />
-          <path d="M6 22V10l7-3v12zm9-3V7l5 4v13zm7 5V11l4-2v13z" fill="#fff" />
-        </svg>
-        Election Atlas</a
-      >
+      
       <article>
         <h1>Datenschutz</h1>
-        <p>Election Atlas · Studienprojekt · 28. Dezember 2026</p>
+        <p>Wal-Atlas · Studienprojekt · 28. Dezember 2026</p>
         <p>
           Du kannst alle zehn Bundestagswahlen auf der Hauptkarte ohne externe Karten- und Datenabfragen
           erkunden. Wähle dafür „Alle ablehnen“. Die Website selbst wird von GitHub Pages ausgeliefert.
@@ -56,6 +75,7 @@
           >
         </p>
         <h2>Deine Einstellungen</h2>
+        <p>Die Startseite mit dem Orca lädt keine optionalen Dienste. Wenn noch keine Entscheidung vorliegt, siehst du die Abfrage beim Öffnen des Atlas. Bei einem direkten Link zu einer Karte erscheint sie dort. Über „Menü“ erreichst du jederzeit die Cookie-Einstellungen.</p>
         <p>
           Erst wenn du eine Auswahl bestätigst, merkt sich die Seite auch eine Ablehnung für 30 Tage im
           Cookie <code>ea_services_v2</code>. Es enthält drei Ja/Nein-Werte für Supabase, OpenStreetMap
@@ -75,9 +95,9 @@
           Dienste sehen IP-Adresse, Anfragezeit, technische Browserdaten und gegebenenfalls die
           Herkunftswebsite. Sie erhalten je nach Zweck weitere Angaben.
         </p>
-        <h3>Ortsprofil und weitere Wahlen</h3>
+        <h3>Vor Ort und weitere Wahlen</h3>
         <p>
-          Die Ortssuche und die Zuordnung zu Wahlgebieten laufen im Browser. Suchtext und gesetzter
+          Die Ortssuche und die Zuordnung zu Wahlgebieten laufen im Browser. Auch Berliner Straßen, Hausnummern und PLZ werden lokal durchsucht. Die Suchdateien lädt der Browser für das gesamte jeweilige Verzeichnis. Suchtext und gesetzter
           Punkt werden weder an einen Suchdienst gesendet noch dauerhaft gespeichert. Die Seite fragt
           keinen Gerätestandort ab. Wahltabellen und Grenzen kommen als Dateien vom Webhost. Bei
           freigeschalteten Hintergrundkarten kann der angeforderte Kartenausschnitt den betrachteten Ort
@@ -129,7 +149,7 @@
         <p>Bei Bundestagswahlen nennt der Atlas die Wahlkreisbewerberinnen und -bewerber mit den meisten
           Erststimmen, ihren Wahlvorschlag, das Ergebnis und den Mandatsstatus zur Wahl. In zwei Fällen
           ist das spätere Nachrücken vermerkt. Die Daten stammen aus den
-          <a href="./index.html#quellen">verlinkten öffentlichen Wahl- und Parlamentsquellen</a>.
+          <a href="./karte.html#quellen">verlinkten öffentlichen Wahl- und Parlamentsquellen</a>.
           Sie sind im Website-Paket für die lokale Auswertung enthalten. Nach Freigabe der
           Datenbankverbindung liefern die Hauptkarte und das Register die Angaben mit den
           Wahlkreisergebnissen. Eingaben in die Personensuche bleiben im Browser.
@@ -166,9 +186,9 @@
         </p>
       </article>
 
-      <nav aria-label="Wahlatlas">
-        <a href="./index.html">Zur Karte</a><a href="./register.html">Wahlregister</a
-        ><a href="./index.html#quellen">Quellen</a
+      <nav aria-label="Wal-Atlas">
+        <a href="./karte.html">Zur Karte</a><a href="./register.html">Wahlregister</a
+        ><a href="./karte.html#quellen">Quellen</a
         ><button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button
         ><a href="./impressum.html">Impressum</a>
       </nav>
@@ -186,7 +206,7 @@
         >
           <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z" />
           <path d="m8 12 3 3 5-6" /></svg
-        >Election Atlas · Datenschutz
+        >Wal-Atlas · Datenschutz
       </div>
       <h2 id="ea-heading">Cookies und externe Dienste</h2>
       <p id="ea-lead">
@@ -219,7 +239,7 @@
         ändern oder widerrufen.
       </p>
       <p class="ea-fine" id="ea-memory">
-        Ein Cookie speichert deine Auswahl für 30 Tage. Der Wahlatlas setzt keine Werbe- oder
+        Ein Cookie speichert deine Auswahl für 30 Tage. Der Wal-Atlas setzt keine Werbe- oder
         Analyse-Cookies.
       </p>
       <details>
@@ -265,7 +285,7 @@
       </div>
       <div class="ea-links">
         <a href="./datenschutz.html">Datenschutz</a> · <a href="./impressum.html">Impressum</a> ·
-        <a href="./index.html#quellen">Quellen</a>
+        <a href="./karte.html#quellen">Quellen</a>
       </div>
     </dialog>
   </body>

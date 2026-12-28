@@ -25,8 +25,22 @@ const eaChoice = (() => {
   let choice = read(),
     temporary = false;
   const allowed = () => choice || '000';
-  let requested = '';
+  let requested = '',
+    destination = null;
+  const start = document.body.dataset.wal === 'start';
+  // Beim Einstieg wird die Karte erst nach der Entscheidung geöffnet.
+  if (start) {
+    for (const link of document.querySelectorAll('a[data-section],a[data-enter]')) {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || choice) return;
+        event.preventDefault();
+        destination = link.href;
+        show();
+      });
+    }
+  }
   modal.addEventListener('cancel', () => {
+    destination = null;
     requested = '';
   });
   function show(pick = '') {
@@ -79,6 +93,13 @@ const eaChoice = (() => {
     notify(value);
     requested = '';
     if (!temporary) channel?.postMessage('changed');
+    if (destination) {
+      const url = new URL(destination);
+      destination = null;
+      // Eine blockierte Speicherung gibt keine Berechtigung an eine Folgeseite weiter.
+      if (temporary) url.hash = 'lokal';
+      location.assign(url.href);
+    }
   }
   get('ea-no').onclick = () => save('000');
   get('ea-yes').onclick = () => save('111');
@@ -87,19 +108,27 @@ const eaChoice = (() => {
   document.querySelectorAll('[data-ea-open]').forEach(
     (btn) =>
       (btn.onclick = () => {
+        destination = null;
         btn.closest('dialog')?.close();
         show();
       }),
   );
   if (!web)
     get('ea-memory').textContent =
-      'Lokale Vorschau ohne Cookie. Die Auswahl gilt für diese Seite. Die Hauptkarte verwendet in der lokalen Datei immer die mitgelieferten Wahldaten.';
+      'Lokale Vorschau ohne Cookie. Beim Wechsel auf eine neue Seite sind externe Dienste zunächst deaktiviert. Die Hauptkarte verwendet in der lokalen Datei immer die mitgelieferten Wahldaten.';
   addEventListener('pageshow', refresh);
   addEventListener('focus', refresh);
   document.addEventListener('visibilitychange', refresh);
   if (web) setInterval(refresh, 30000);
   // Escape verwirft Änderungen. Beim ersten Besuch bleiben dadurch alle Dienste aus.
-  if (!choice && !document.getElementById('ea-imprint') && location.hash !== '#quellen') show();
+  if (
+    !start &&
+    !choice &&
+    location.hash !== '#lokal' &&
+    !document.getElementById('ea-imprint') &&
+    location.hash !== '#quellen'
+  )
+    show();
   return {
     show,
     target: () => requested,

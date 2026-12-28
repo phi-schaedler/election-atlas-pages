@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-dns-prefetch-control" content="off" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Election Atlas – interaktive Karte deutscher Wahlergebnisse" />
-    <title>Election Atlas · Wahlregister</title>
+    <meta name="description" content="Wal-Atlas – interaktive Karte deutscher Wahlergebnisse" />
+    <title>Wal-Atlas · Wahlregister</title>
 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="stylesheet" href="assets/libraries/leaflet.css?v=337bfca5cabd" />
@@ -13,39 +13,51 @@
     <link rel="stylesheet" href="css/register-responsive.css?v=92483152af5c" />
     <link rel="stylesheet" href="css/style.css?v=2d32aa42e80e" />
     <link rel="stylesheet" href="css/statistics.css?v=cf28300ed933" />
-    <script defer src="js/cookies.js?v=34719b879eef"></script>
+    <script defer src="js/navigation.js?v=e4fb11ca3e87"></script>
+    <script defer src="js/cookies.js?v=c77d1526ca6b"></script>
     <script defer src="assets/libraries/leaflet.js?v=dc71f8a6880b"></script>
     <script defer src="js/config.js?v=855a067d9f64"></script>
     <script defer src="js/wahlkreise.js?v=9b06d93a97ee"></script>
     <script defer src="js/colors.js?v=7e4b722c315b"></script>
-    <script defer src="js/erststimmen.js?v=23299c9e1e64"></script>
+    <script defer src="js/erststimmen.js?v=b3f05bea8077"></script>
     <link rel="stylesheet" href="css/erststimmen.css?v=4fd706d94eb8" />
     <script defer src="js/statistics.js?v=2dfb5d51cb5a"></script>
     <script defer src="js/class-controls.js?v=ba3b1554652d"></script>
     <script defer src="js/database.js?v=fb6f0a4d5035"></script>
     <script defer src="data/boundaries/europe.js?v=1f7940da6e21"></script>
     <script defer src="js/background.js?v=6bbc927f54e8"></script>
-    <script defer src="js/register.js?v=1089c5561fe3"></script>
+    <script defer src="js/register.js?v=1a8ee1afcc34"></script>
     <link rel="stylesheet" href="css/explore.css?v=bc90e8996d3d" />
+    <link rel="icon" href="assets/orca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/wal.css?v=c52fdbf6527b" />
   </head>
-  <body>
+  <body class="wal-reg" data-wal="register">
+    <div class="wal-head">
+      <a class="wal-brand" href="./index.html" aria-label="Wal-Atlas · Startseite"><img src="assets/orca.svg" alt="" width="47" height="40"/>Wal-Atlas</a>
+      <nav class="wal-nav" aria-label="Hauptmenü">
+        <a data-section="data" href="./karte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m1 1q4-3 7 0t8 0v10q-4 3-8 0t-7 0"/></svg>Wahldaten</a>
+        <a data-section="compare" href="./karte.html?vergleich=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M12 2v20 M6 12h3m6 0h3"/></svg>Vergleichsrechner</a>
+        <a data-section="place" href="./atlas.html?view=place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0 M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Vor Ort</a>
+      </nav>
+      <div class="wal-actions">
+        <span class="wal-study">Studienprojekt</span>
+        <details id="wal-menu">
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menü</summary>
+          <nav aria-label="Informationen und Einstellungen">
+            <button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button>
+            <a href="./impressum.html">Impressum</a>
+            <a href="./datenschutz.html">Datenschutz</a>
+            <a href="./karte.html#quellen">Quellen und Hilfe</a>
+            <a href="./register.html" data-enter>Wahlregister</a>
+            <small>Studienprojekt · BHT Berlin</small>
+          </nav>
+        </details>
+      </div>
+    </div>
     <div class="app-shell">
       <aside class="sidebar" aria-labelledby="atlas-title">
-        <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span> ELECTION ATLAS</div>
-        <div class="ea-project">
-          <span>Dies ist ein Studienprojekt</span
-          ><button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button
-          ><a href="./impressum.html">Impressum</a><a href="./datenschutz.html">Datenschutz</a>
-        </div>
-        <nav class="sections" aria-label="Karten und Vergleiche">
-          <a href="./index.html" data-view="bt">Bundestag</a
-          ><a href="./atlas.html?view=eu" data-view="eu">Europawahl</a
-          ><a href="./atlas.html?view=region" data-view="region">Landtag</a
-          ><a href="./index.html?vergleich=1" data-view="pair">BT-Vergleich</a
-          ><a href="./atlas.html?view=compare" data-view="compare">Wahlvergleich</a
-          ><a href="./atlas.html?view=place" data-view="place">Ortsprofil</a>
-        </nav>
-        <h1 id="atlas-title">Wahlatlas</h1>
+        
+        <h1 id="atlas-title">Wal-Atlas</h1>
         <div class="ea-layer">
           <label for="ea-layer">Hintergrund</label
           ><select id="ea-layer">
@@ -55,7 +67,7 @@
           ><small id="ea-note" role="status"></small>
         </div>
         <p class="lead">Verfügbare Wahlen werden geladen …</p>
-        <a id="ea-return" href="./index.html">Zur Hauptkarte ohne Live-Daten</a>
+        <a id="ea-return" href="./karte.html">Zur Hauptkarte ohne Live-Daten</a>
 
         <div class="field">
           <label class="form-label" for="kind">Wahltyp</label
@@ -99,7 +111,7 @@
         </section>
 
         <div class="sidebar-bottom">
-          <a href="./index.html">← Zum Wahlvergleich</a>
+          <a href="./karte.html?vergleich=1">← Zum Vergleichsrechner</a>
           <details>
             <summary>Quellen der Bundestagswahlen</summary>
             <p>
@@ -120,7 +132,7 @@
                 >Wahlkreisgrenzen 1990 und 1994</a
               >
               hat ZEIT ONLINE auf Basis von 1998 rekonstruiert. Die Linien können von den damaligen
-              Grenzen abweichen. Election Atlas hat die Wahlkreisnummern vereinheitlicht und die
+              Grenzen abweichen. Wal-Atlas hat die Wahlkreisnummern vereinheitlicht und die
               Koordinaten auf acht Nachkommastellen gerundet. Die bearbeiteten Geometrien stehen wie die
               Vorlage unter
               <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
@@ -153,7 +165,7 @@
               <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2005.html"
                 >Bundestagswahl 2005</a
               >, endgültiges Ergebnis vom 18.09.2005 einschließlich Nachwahl im Wahlkreis 160 Dresden I
-              am 02.10.2005. Stimmenanteile für Election Atlas berechnet.
+              am 02.10.2005. Stimmenanteile für Wal-Atlas berechnet.
             </p>
             <p>
               <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2005/wahlkreiseinteilung.html"
@@ -180,7 +192,7 @@
                 >Wahlkreisgrenzen 1990 und 1994</a
               >
               hat ZEIT ONLINE auf Basis von 1998 rekonstruiert. Die Linien können von den damaligen
-              Grenzen abweichen. Election Atlas hat die Wahlkreisnummern vereinheitlicht und die
+              Grenzen abweichen. Wal-Atlas hat die Wahlkreisnummern vereinheitlicht und die
               Koordinaten auf acht Nachkommastellen gerundet. Die bearbeiteten Geometrien stehen wie die
               Vorlage unter
               <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
@@ -212,7 +224,7 @@
               © Der Bundeswahlleiter, Wiesbaden 2016.
               <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2009.html"
                 >Bundestagswahl 2009</a
-              >, endgültiges Ergebnis vom 27.09.2009. Bearbeitung für Election Atlas, Anteile berechnet.
+              >, endgültiges Ergebnis vom 27.09.2009. Bearbeitung für Wal-Atlas, Anteile berechnet.
             </p>
             <p>
               <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2009/wahlkreiseinteilung.html"
@@ -227,7 +239,7 @@
               © Der Bundeswahlleiter, Wiesbaden 2016.
               <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2013/ergebnisse.html"
                 >Bundestagswahl 2013</a
-              >, endgültiges Ergebnis vom 22.09.2013. Bearbeitung für Election Atlas, Anteile berechnet.
+              >, endgültiges Ergebnis vom 22.09.2013. Bearbeitung für Wal-Atlas, Anteile berechnet.
             </p>
             <p>
               <a
@@ -334,7 +346,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         >
           <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z" />
           <path d="m8 12 3 3 5-6" /></svg
-        >Election Atlas · Datenschutz
+        >Wal-Atlas · Datenschutz
       </div>
       <h2 id="ea-heading">Cookies und externe Dienste</h2>
       <p id="ea-lead">
@@ -367,7 +379,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         ändern oder widerrufen.
       </p>
       <p class="ea-fine" id="ea-memory">
-        Ein Cookie speichert deine Auswahl für 30 Tage. Der Wahlatlas setzt keine Werbe- oder
+        Ein Cookie speichert deine Auswahl für 30 Tage. Der Wal-Atlas setzt keine Werbe- oder
         Analyse-Cookies.
       </p>
       <details>
@@ -413,7 +425,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
       </div>
       <div class="ea-links">
         <a href="./datenschutz.html">Datenschutz</a> · <a href="./impressum.html">Impressum</a> ·
-        <a href="./index.html#quellen">Quellen</a>
+        <a href="./karte.html#quellen">Quellen</a>
       </div>
     </dialog>
   </body>

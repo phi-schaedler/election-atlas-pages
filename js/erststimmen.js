@@ -75,7 +75,7 @@ Atlas.direct = (() => {
           priorYear +
             ' wurde auf die Grenzen von ' +
             year +
-            ' umgerechnet. Die damalige Person findest du in der Einzelkarte oder im Ortsprofil.',
+            ' umgerechnet. Die damalige Person findest du in der Einzelkarte oder unter „Vor Ort“.',
         ),
       );
     return box;

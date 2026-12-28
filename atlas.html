@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-dns-prefetch-control" content="off" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Election Atlas · Wahlen im Vergleich</title>
+    <title>Wal-Atlas · Wahlen im Vergleich</title>
 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="stylesheet" href="assets/libraries/leaflet.css?v=337bfca5cabd" />
@@ -12,7 +12,8 @@
     <link rel="stylesheet" href="css/index-responsive.css?v=fded6cde1831" />
     <link rel="stylesheet" href="css/style.css?v=2d32aa42e80e" />
 
-    <script defer src="js/cookies.js?v=34719b879eef"></script>
+    <script defer src="js/navigation.js?v=e4fb11ca3e87"></script>
+    <script defer src="js/cookies.js?v=c77d1526ca6b"></script>
     <script defer src="assets/libraries/leaflet.js?v=dc71f8a6880b"></script>
     <script defer src="js/config.js?v=855a067d9f64"></script>
     <script defer src="js/wahlkreise.js?v=9b06d93a97ee"></script>
@@ -20,7 +21,7 @@
     <link rel="stylesheet" href="css/statistics.css?v=cf28300ed933" />
     <script defer src="js/colors.js?v=7e4b722c315b"></script>
     <script defer src="data/erststimmen.js?v=538d6dbcc863"></script>
-    <script defer src="js/erststimmen.js?v=23299c9e1e64"></script>
+    <script defer src="js/erststimmen.js?v=b3f05bea8077"></script>
     <link rel="stylesheet" href="css/erststimmen.css?v=4fd706d94eb8" />
     <script defer src="js/statistics.js?v=2dfb5d51cb5a"></script>
     <script defer src="js/class-controls.js?v=ba3b1554652d"></script>
@@ -28,40 +29,49 @@
     <script defer src="data/boundaries/states-2002.js?v=8d635cc0de53"></script>
     <script defer src="js/background.js?v=6bbc927f54e8"></script>
     <script defer src="data/atlas-kontrolle.js?v=205d70fd293d"></script>
-    <script defer src="js/explore.js?v=a1d4d492f681"></script>
+    <script defer src="js/ort.js?v=599ff802c6fd"></script>
+    <script defer src="js/explore.js?v=8260b91e98b8"></script>
     <link rel="stylesheet" href="css/explore.css?v=bc90e8996d3d" />
+    <link rel="icon" href="assets/orca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/wal.css?v=c52fdbf6527b" />
   </head>
-  <body class="explore">
-    <aside aria-label="Kartensteuerung">
-      <header>
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1153bb" />
-          <path d="M6 22V10l7-3v12zm9-3V7l5 4v13zm7 5V11l4-2v13z" fill="#fff" />
-        </svg>
-        Election Atlas<button
-          id="info"
-          aria-label="Bedienhilfe und Quellen"
-          title="Bedienhilfe und Quellen"
-        >
-          i
-        </button>
-      </header>
-      <div class="ea-project">
-        <span>Dies ist ein Studienprojekt</span
-        ><button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button
-        ><a href="./impressum.html">Impressum</a><a href="./datenschutz.html">Datenschutz</a>
-      </div>
-      <nav class="sections" aria-label="Karten und Vergleiche">
-        <a href="./index.html" data-view="bt">Bundestag</a
-        ><a href="./atlas.html?view=eu" data-view="eu">Europawahl</a
-        ><a href="./atlas.html?view=region" data-view="region">Landtag</a
-        ><a href="./index.html?vergleich=1" data-view="pair">BT-Vergleich</a
-        ><a href="./atlas.html?view=compare" data-view="compare">Wahlvergleich</a
-        ><a href="./atlas.html?view=place" data-view="place">Ortsprofil</a>
+  <body class="explore wal-map" data-wal="more">
+    <div class="wal-head">
+      <a class="wal-brand" href="./index.html" aria-label="Wal-Atlas · Startseite"><img src="assets/orca.svg" alt="" width="47" height="40"/>Wal-Atlas</a>
+      <nav class="wal-nav" aria-label="Hauptmenü">
+        <a data-section="data" href="./karte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m1 1q4-3 7 0t8 0v10q-4 3-8 0t-7 0"/></svg>Wahldaten</a>
+        <a data-section="compare" href="./karte.html?vergleich=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M12 2v20 M6 12h3m6 0h3"/></svg>Vergleichsrechner</a>
+        <a data-section="place" href="./atlas.html?view=place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0 M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Vor Ort</a>
       </nav>
-
+      <div class="wal-actions">
+        <span class="wal-study">Studienprojekt</span>
+        <details id="wal-menu">
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menü</summary>
+          <nav aria-label="Informationen und Einstellungen">
+            <button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button>
+            <a href="./impressum.html">Impressum</a>
+            <a href="./datenschutz.html">Datenschutz</a>
+            <a href="./karte.html#quellen">Quellen und Hilfe</a>
+            <a href="./register.html" data-enter>Wahlregister</a>
+            <small>Studienprojekt · BHT Berlin</small>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <aside aria-label="Kartensteuerung">
+      <div class="wal-panel">
+        <div class="wal-tools"><div class="heading"><h1 id="title">Wahldaten</h1></div><button id="info" aria-label="Bedienhilfe und Quellen" title="Bedienhilfe und Quellen">i</button></div>
+        <label class="wal-select" hidden>Wahltyp<select id="wahltyp">
+          <option value="bt">Bundestagswahl</option>
+          <option value="eu">Europawahl</option>
+          <option value="region">Landtagswahl</option>
+        </select></label>
+        <label class="wal-select" hidden>Vergleich<select id="vergleichstyp">
+          <option value="pair">Bundestagswahlen</option>
+          <option value="compare">Wahlarten und Regionen</option>
+        </select></label>
+      </div>
       <div id="settings">
-        <h1 id="title">Wahlatlas</h1>
         <div id="fields"></div>
         <div id="note" role="status">Daten werden geladen …</div>
         <div id="display" class="switch" hidden aria-label="Darstellung" role="group"></div>
@@ -111,6 +121,14 @@
           aria-label="Trennlinie zwischen den Wahlen verschieben"
         />
       </div>
+      <nav id="timeline" hidden aria-label="Wahltermine">
+        <div id="caption" role="status"></div>
+        <div class="timeline-controls">
+          <button id="earlier" aria-label="Eine Wahl zurück">‹</button>
+          <div id="ticks"></div>
+          <button id="later" aria-label="Eine Wahl vor">›</button>
+        </div>
+      </nav>
       <section id="chart" aria-label="Ergebnisse des Gebiets" hidden>
         <div id="chartHead">
           <button id="close" aria-label="Diagramm schließen">×</button>
@@ -147,9 +165,9 @@
         getrennt. PDS und Die Linke sind verknüpft. Die beiden grünen Listen von 1990 bleiben getrennt.
         Die Detailansicht zeigt die für das Gebiet gemeldeten Stimmen.
       </p>
-      <h2>Wie funktioniert das Ortsprofil?</h2>
+      <h2>Wie funktioniert „Vor Ort“?</h2>
       <p>
-        Suche nach einer Gemeinde oder einem Berliner Bezirk. Die Karte setzt einen Punkt im größten
+        Suche nach einer Gemeinde, einer Postleitzahl oder einer Berliner Straße mit Hausnummer. Bei einer PLZ zeigt die Karte einen ungefähren Ort. Für die Berliner Adressen nutzt sie einen amtlichen Hauspunkt. Alle Ergebnisse gelten für das jeweilige Wahlgebiet. Bei einem Gemeindenamen setzt die Karte den Punkt im größten
         Teilgebiet der Gemeinde (Stand 01.01.2024). Bei geteilten Städten, kleinen Orten und Grenzlagen
         den Punkt durch Klick genauer setzen. Die Zuordnung zu vereinfachten historischen Flächen ist
         eine Orientierung. Bei uneindeutigen Treffern wird kein Ergebnis geschätzt.
@@ -161,9 +179,13 @@
         Kommunalwahlen sind noch nicht enthalten.
       </p>
       <h2>Quellen und Bearbeitung</h2>
-      <p>Das Ortsprofil zeigt bei Bundestagswahlkreisen zusätzlich die Person mit den meisten Erststimmen.
+      <p>Postleitzahlen und Näherungspunkte © <a href="https://download.geonames.org/export/zip/">GeoNames</a>,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Für den Atlas nach PLZ und Ort sortiert.
+      <a href="https://daten.berlin.de/datensaetze/hauskoordinaten-als-teildatenbestand-adressen-berlin-796582aa">Hauskoordinaten Berlin</a>, Amt für Statistik Berlin-Brandenburg,
+      Stand 01.10.2026, Datenlizenz Deutschland – Zero 2.0. Koordinaten in WGS84 umgerechnet und gerundet.</p>
+      <p>„Vor Ort“ zeigt bei Bundestagswahlkreisen zusätzlich die Person mit den meisten Erststimmen.
       Die Parteianteile rechts beziehen sich auf die Zweitstimmen. Klicke auf eine Zeile für den
-      Mandatsstatus. <a href="./index.html#quellen">Namen und Zuordnung der Mandate</a></p>
+      Mandatsstatus. <a href="./karte.html#quellen">Namen und Zuordnung der Mandate</a></p>
       <ul>
         <li>
           © Der Bundeswahlleiter / Die Bundeswahlleiterin, Wiesbaden 2016, 2019 und 2024.
@@ -212,7 +234,7 @@
         <li>
           Wahlkreise 1990 und 1994 nach ZEIT ONLINE, bearbeitet,
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-          <a href="./index.html#quellen">Weitere Quellen und Lizenzen der Bundestagskarte</a>.
+          <a href="./karte.html#quellen">Weitere Quellen und Lizenzen der Bundestagskarte</a>.
         </li>
       </ul>
     </dialog>
@@ -229,7 +251,7 @@
         >
           <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z" />
           <path d="m8 12 3 3 5-6" /></svg
-        >Election Atlas · Datenschutz
+        >Wal-Atlas · Datenschutz
       </div>
       <h2 id="ea-heading">Cookies und externe Dienste</h2>
       <p id="ea-lead">
@@ -262,7 +284,7 @@
         ändern oder widerrufen.
       </p>
       <p class="ea-fine" id="ea-memory">
-        Ein Cookie speichert deine Auswahl für 30 Tage. Der Wahlatlas setzt keine Werbe- oder
+        Ein Cookie speichert deine Auswahl für 30 Tage. Der Wal-Atlas setzt keine Werbe- oder
         Analyse-Cookies.
       </p>
       <details>
@@ -308,7 +330,7 @@
       </div>
       <div class="ea-links">
         <a href="./datenschutz.html">Datenschutz</a> · <a href="./impressum.html">Impressum</a> ·
-        <a href="./index.html#quellen">Quellen</a>
+        <a href="./karte.html#quellen">Quellen</a>
       </div>
     </dialog>
   </body>

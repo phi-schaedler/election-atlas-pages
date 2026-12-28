@@ -5,7 +5,6 @@
   // Die Dateivorschau arbeitet mit den mitgelieferten Ergebnissen.
   const file = location.protocol === 'file:';
 
-  Atlas.addOptions('years', Atlas.years);
   Atlas.addOptions('ticks', Atlas.years);
   const years = Atlas.years;
   const ticks = Array.from($('ticks').children);
@@ -17,7 +16,7 @@
   for (const id of ['from', 'to']) $(id).replaceChildren(...years.map((y) => new Option(y, y)));
   const params = new URLSearchParams(location.search);
   const initialYear = years.includes(params.get('jahr')) ? params.get('jahr') : years.at(-1);
-  let pair = Atlas.pairs[Math.max(1, years.indexOf(initialYear))-1],
+  let pair = Atlas.pairs[Math.max(1, years.indexOf(initialYear)) - 1],
     stored;
   try {
     for (const item of Atlas.pairs) Atlas.series(item);
@@ -221,19 +220,28 @@
   }
   // Der linke Vergleichswert liegt auf neueren Grenzen und hat keine eigene Person.
   const showNames = () => ballot === 'first' && !states();
-  const person = (nr) => showNames() ? Atlas.direct.lookup(names[active()], nr, rawResults[active()]?.[nr]) : null;
+  const person = (nr) =>
+    showNames() ? Atlas.direct.lookup(names[active()], nr, rawResults[active()]?.[nr]) : null;
   function tooltip(nr) {
     const w = person(nr);
-    const line = nr + ' · ' + keyFor(nr).name + (w
-      ? '\n' + names[active()] + ' · ' + Atlas.direct.label(w) + '\n' + Atlas.direct.status(w)
-      : '');
+    const line =
+      nr +
+      ' · ' +
+      keyFor(nr).name +
+      (w ? '\n' + names[active()] + ' · ' + Atlas.direct.label(w) + '\n' + Atlas.direct.status(w) : '');
     if (partyMode() || mode === 'national')
       return [
         line,
         ...(slider ? ['prior', active()] : [active()]).map((k) => {
           const r = get(k, nr),
             p = partyMode() ? top(r) : party;
-          let value = names[k] + (k === 'prior' && w ? ' (umgerechnet)' : '') + ' · ' + p + ' ' + percent(share(r, p));
+          let value =
+            names[k] +
+            (k === 'prior' && w ? ' (umgerechnet)' : '') +
+            ' · ' +
+            p +
+            ' ' +
+            percent(share(r, p));
           if (mode === 'lead') value += ' · Vorsprung ' + signed(lead(r));
           if (mode === 'national') value += ' · zum Bund ' + signed(deviation(k, nr));
           return value;
@@ -412,24 +420,39 @@
     paths.get(nr).closeTooltip();
     $('search').value = nr + ' · ' + keyFor(nr).name;
   }
-  const searchKey = s => s.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+  const searchKey = (s) =>
+    s
+      .toLocaleLowerCase('de-DE')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ß/g, 'ss');
   function refreshSearch() {
     const type = states() ? 'Bundesland' : 'Wahlkreis';
     $('search').placeholder = showNames() ? 'Name, Wahlkreis, Nr.' : type + ' oder Nr.';
-    $('search').setAttribute('aria-label', showNames() ? 'Erstplatzierte, Wahlkreis oder Nummer suchen' : type + ' oder Nummer suchen');
-    $('districts').replaceChildren(...ids.map(n => {
-      const w = person(n);
-      return new Option(n + ' · ' + keyFor(n).name + (w ? ' · ' + w.name : ''));
-    }));
+    $('search').setAttribute(
+      'aria-label',
+      showNames() ? 'Erstplatzierte, Wahlkreis oder Nummer suchen' : type + ' oder Nummer suchen',
+    );
+    $('districts').replaceChildren(
+      ...ids.map((n) => {
+        const w = person(n);
+        return new Option(n + ' · ' + keyFor(n).name + (w ? ' · ' + w.name : ''));
+      }),
+    );
   }
   function search() {
     const q = $('search').value.trim().toLowerCase();
     const code = q.match(/^(\d{1,3})(?:\s*·.*)?$/);
     let rows = code
       ? [code[1].padStart(vintage === 'states' ? 2 : 3, '0')].filter((n) => paths.has(n))
-      : ids.filter(n => q && (searchKey(keyFor(n).name).includes(searchKey(q)) || searchKey(person(n)?.name || '').includes(searchKey(q))));
+      : ids.filter(
+          (n) =>
+            q &&
+            (searchKey(keyFor(n).name).includes(searchKey(q)) ||
+              searchKey(person(n)?.name || '').includes(searchKey(q))),
+        );
     if (!code && rows.length > 1 && showNames()) {
-      const exact = rows.filter(n => searchKey(person(n)?.name || '') === searchKey(q));
+      const exact = rows.filter((n) => searchKey(person(n)?.name || '') === searchKey(q));
       if (exact.length === 1) rows = exact;
     }
     if (rows.length !== 1) {
@@ -489,25 +512,15 @@
       makeLayers();
     }
     for (const [id, value] of [
-      ['years', names[year]],
       ['modes', mode],
       ['ballots', ballot],
       ['levels', states() ? 'states' : 'districts'],
     ]) {
-      for (const b of $(id).children)
-        b.setAttribute(
-          'aria-pressed',
-          String(
-            id === 'years' && isCompare() ? pair.split('-').includes(b.dataset.val) : b.dataset.val === value,
-          ),
-        );
+      for (const b of $(id).children) b.setAttribute('aria-pressed', String(b.dataset.val === value));
     }
     $('pairRow').hidden = !isCompare();
-    $('years').hidden = isCompare();
-    for (const link of document.querySelectorAll('.sections a')) {
-      if (link.dataset.view === (isCompare() ? 'pair' : 'bt')) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
+    $('timeline').hidden = isCompare();
+    window.walView(isCompare() ? 'pair' : 'bt');
     $('compare').setAttribute('aria-checked', String(slider));
     $('levels').firstElementChild.disabled = forcedStates();
     $('levels').firstElementChild.title = forcedStates()
@@ -544,8 +557,7 @@
         ? 'Trennlinie zwischen früherem Anteil und Veränderung'
         : 'Trennlinie zwischen den Wahlen',
     );
-    const start = years.indexOf(names[isCompare() ? 'old' : year]),
-      end = years.indexOf(names[active()]);
+    const position = years.indexOf(names[year]);
     const caption = {
       winner: 'Stärkste Partei',
       share: 'Stimmenanteil',
@@ -553,24 +565,14 @@
       national: 'Abstand zum Bund',
       delta: 'Gewinn / Verlust',
     }[mode];
-    $('caption').textContent =
-      (isCompare() ? names.old + ' – ' + names.new : names[year]) +
-      ' · ' +
-      caption +
-      ' · ' +
-      (states() ? 'Bundesländer' : 'Wahlkreise');
-    $('earlier').disabled = start === 0;
-    $('later').disabled = end === years.length - 1;
+    $('caption').textContent = caption + ' · ' + (states() ? 'Bundesländer' : 'Wahlkreise');
+    $('earlier').disabled = position === 0;
+    $('later').disabled = position === years.length - 1;
     ticks.forEach((el, i) => {
-      const marked = i === start || i === end;
-      el.setAttribute('aria-pressed', String(marked));
-      el.classList.toggle('between', i > start && i < end);
-      el.classList.toggle('span', i >= start && i < end);
-      el.title = isCompare() ? years[Math.max(0, i - 1)] + ' – ' + years[Math.max(i, 1)] : years[i];
-      el.setAttribute('aria-label', el.title);
+      el.setAttribute('aria-pressed', String(i === position));
+      el.setAttribute('aria-label', 'Bundestagswahl ' + years[i]);
     });
-    if (isCompare()) $('ticks').ariaLabel = 'Vergleich bis zum gewählten Jahr mit der vorherigen Wahl';
-    else $('ticks').ariaLabel = 'Wahljahr auswählen';
+    $('ticks').setAttribute('aria-label', 'Wahljahr auswählen');
     refreshSearch();
     if (source) status(source, sourceState);
     options();
@@ -598,24 +600,19 @@
       redraw();
     }
   }
+  // Die Zeitleiste gehört nur zur Einzelkarte. Im Rechner gilt Von/Bis.
   function jump(x) {
+    if (!years.includes(x) || isCompare()) return;
     const index = Math.max(1, years.indexOf(x));
-    changePair(Atlas.pairs[index - 1], isCompare() ? years[index] : x);
+    changePair(Atlas.pairs[index - 1], x);
   }
-  function shift(step) {
-    if (!isCompare()) return jump(years[years.indexOf(names[year]) + step]);
-    const a = years[years.indexOf(names.old) + step],
-      b = years[years.indexOf(names.new) + step];
-    if (a && b) changePair(a + '-' + b, b);
-  }
-  $('earlier').onclick = () => shift(-1);
-  $('later').onclick = () => shift(1);
+  $('earlier').onclick = () => jump(years[years.indexOf(names[year]) - 1]);
+  $('later').onclick = () => jump(years[years.indexOf(names[year]) + 1]);
   $('from').onchange = $('to').onchange = () => {
     const a = $('from').value,
       b = $('to').value;
     if (a < b) changePair(a + '-' + b, b);
   };
-  bindGroup('years', jump);
   bindGroup('levels', (level) => {
     preferredLevel = level;
     redraw();
@@ -678,7 +675,7 @@
       $('registry').hidden = false;
     } catch (e) {
       if (seq !== version) return;
-      console.warn('Election Atlas', e.message);
+      console.warn('Wal-Atlas', e.message);
       status('API nicht verfügbar · lokale Daten', 'fallback');
       $('status').title = e.message;
     } finally {
