@@ -415,3 +415,28 @@
 .wal-map .wal-panel .wal-select[hidden] {
   display: none !important;
 }
+.explore .de-source {
+  display: block;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #425871;
+  margin: 2px 0 7px;
+}
+.explore .de-source a {
+  color: #006966;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.explore #hits {
+  overflow-wrap: anywhere;
+}
+.explore #hits p {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.explore #hits button small {
+  display: block;
+}
+.explore .examples {
+  margin-bottom: 5px;
+}

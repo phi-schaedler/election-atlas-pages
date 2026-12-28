@@ -919,7 +919,7 @@
     loaded;
   function searchPlace() {
     fields.innerHTML =
-      '<form class="placeBox" role="search"><input id="query" spellcheck="false" type="search" aria-label="Ort, Postleitzahl, Gemeindeschlüssel oder Berliner Adresse" autocomplete="off" placeholder="Ort, PLZ, Straße in Berlin" maxlength="120"><button type="submit" class="submit">Suchen</button></form><div id="hits"></div><div class="examples"></div><div class="switch" id="placeLevel" role="group" aria-label="Ergebnisebene"></div><label class="overlayToggle"><input type="checkbox" id="overlays" checked> Weitere Grenzen einblenden</label>';
+      '<form class="placeBox" role="search"><input id="query" spellcheck="false" type="search" aria-label="Ort, Postleitzahl, Gemeindeschlüssel oder Adresse in Deutschland" autocomplete="off" placeholder="Ort, PLZ oder Adresse" maxlength="120"><button type="submit" class="submit">Suchen</button></form><div id="hits"></div><div class="examples"></div><div class="switch" id="placeLevel" role="group" aria-label="Ergebnisebene"></div><label class="overlayToggle"><input type="checkbox" id="overlays" checked> Weitere Grenzen einblenden</label>';
     const q = $('query'),
       hits = $('hits');
     const cancelSearch = Atlas.placeSearch({
@@ -966,7 +966,7 @@
       locate(e.latlng.lng, e.latlng.lat, 'Kartenpunkt');
     });
     $('note').textContent =
-      'Suche einen Ort oder klicke direkt in die Karte. Eine PLZ liefert einen Näherungspunkt. Die angezeigten Ergebnisse gelten für das jeweilige Wahlgebiet.';
+      'Eine PLZ liefert einen Näherungspunkt. Klicke in die Karte, um den Punkt zu versetzen. Die Ergebnisse gelten für das gesamte Wahlgebiet.';
     legend.append(
       el('h2', 'Welche Gebiete gehören zum Ort?'),
       el(

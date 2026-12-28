@@ -1,6 +1,5 @@
 'use strict';
-// Die Eingabe wird nur mit lokalen Verzeichnissen verglichen. Alle Teile eines
-// Verzeichnisses gemeinsam laden, unabhängig von Straße, PLZ oder Bezirk.
+// Orte und Adressen werden im Browser abgeglichen. Der Suchtext bleibt lokal.
 Atlas.placeSearch = function ({ fields, q, hits, places, plain, el, button, locate, load }) {
   let seq = 0,
     timer,
@@ -19,10 +18,17 @@ Atlas.placeSearch = function ({ fields, q, hits, places, plain, el, button, loca
   const form = fields.querySelector('form');
   const helper = el(
     'small',
-    'Deutschlandweit nach Ort, PLZ oder Koordinaten suchen. In Berlin auch nach Straße und Hausnummer.',
+    'Ort oder PLZ eingeben. Für eine Adresse Straße, Hausnummer und Ort angeben und „Suchen“ drücken.',
     'wal-hint',
   );
   form.before(helper);
+  const source = el('small', 'Adressen · ', 'de-source');
+  const osmLink = el('a', '© OpenStreetMap-Mitwirkende');
+  osmLink.href = 'https://www.openstreetmap.org/copyright';
+  const license = el('a', 'ODbL 1.0');
+  license.href = 'https://opendatacommons.org/licenses/odbl/1-0/';
+  source.append(osmLink, ' · ', license, ' · Berlin amtlich');
+  fields.querySelector('.examples').after(source);
   q.setAttribute('aria-controls', 'hits');
   hits.setAttribute('aria-live', 'polite');
   const pack = (path, n) =>
@@ -99,13 +105,44 @@ Atlas.placeSearch = function ({ fields, q, hits, places, plain, el, button, loca
         rank: key === term || term === ags ? 0 : key.startsWith(term) ? 2 : 5,
       }));
   }
+  function showRows(
+    rows,
+    submit,
+    failed = false,
+    empty = 'Kein Treffer. Prüfe PLZ und Schreibweise oder wähle den Punkt auf der Karte.',
+  ) {
+    hits.replaceChildren();
+    rows.sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title, 'de'));
+    if (
+      submit &&
+      ((rows.length === 1 && rows[0].rank <= 2) || (rows[0]?.rank === 0 && rows[1]?.rank !== 0))
+    ) {
+      choose(rows[0]);
+      return;
+    }
+    if (submit && rows.length > 1 && rows[0].rank === 1) {
+      hits.append(el('p', 'Mehrere Treffer. Wähle einen Punkt, um die Karte zu aktualisieren.'));
+    }
+    for (const item of rows.slice(0, 45)) {
+      const b = button(item.title, () => choose(item));
+      b.append(el('small', item.sub));
+      hits.append(b);
+    }
+    if (failed)
+      hits.append(
+        el('p', 'Adressdatei nicht verfügbar. Bitte erneut suchen oder den Punkt auf der Karte setzen.'),
+      );
+    else if (!rows.length) hits.append(el('p', empty));
+    else if (rows.length > 45)
+      hits.append(el('p', 'Weitere Treffer vorhanden. Bitte die Suche eingrenzen.'));
+  }
   async function find(submit = false) {
     cancel();
     const id = seq,
       raw = q.value.trim(),
       term = plain(raw);
     if (!term) {
-      if (submit) hits.append(el('p', 'Gib einen Ort, eine PLZ oder eine Berliner Adresse ein.'));
+      if (submit) hits.append(el('p', 'Gib einen Ort, eine PLZ oder eine Adresse ein.'));
       return;
     }
     const coords = raw.match(/^\s*(\d{2}\.\d+)\s*[,; ]\s*(\d{1,2}\.\d+)\s*$/);
@@ -119,10 +156,46 @@ Atlas.placeSearch = function ({ fields, q, hits, places, plain, el, button, loca
     let words = term.replace(/\b\d{5}\b/g, '').trim();
     const onlyZip = /^\d{3,5}$/.test(term);
     const rows = onlyZip ? [] : towns(term);
+    const request = Atlas.addresses.parse(raw, places);
+    // Erst die bewusste Suche auslösen. Bei fehlender Hausnummer niemals
+    // unbemerkt auf einen Postleitzahl- oder Gemeindemittelpunkt ausweichen.
+    const berlin =
+      request &&
+      (plain(request.town) === 'berlin' ||
+        (!request.town && (!request.zip || (+request.zip >= 10115 && +request.zip <= 14199))));
+    if (request && !berlin && !rows.some((row) => row.rank === 0)) {
+      if (!submit) {
+        hits.append(button('Adresse suchen · ' + raw, () => find(true)));
+        return;
+      }
+      hits.append(el('p', 'Adressdatei wird geladen …'));
+      try {
+        const matches = await Atlas.addresses.lookup(request, load);
+        if (id === seq)
+          showRows(
+            matches,
+            true,
+            false,
+            'Kein passender Adresseintrag. Prüfe die Schreibweise, versuche es mit der PLZ statt dem Ort oder wähle den Punkt in der Karte. Die Karte bleibt bis dahin unverändert.',
+          );
+      } catch (e) {
+        if (id === seq) {
+          if (e.message === 'browser')
+            showRows(
+              [],
+              false,
+              false,
+              'Bitte verwende einen aktuellen Browser oder wähle den Punkt in der Karte.',
+            );
+          else showRows([], false, true);
+        }
+      }
+      return;
+    }
     const streetText = words.replace(/\bberlin\b/g, '').trim();
     const house = streetText.match(/^(.*?[^0-9])\s*(\d{1,4}\s*[a-z]?)$/);
-    const street = house ? house[1].trim() : streetText;
-    const num = house ? house[2].replace(/\s/g, '') : '';
+    const street = berlin ? request.street : house ? house[1].trim() : streetText;
+    const num = berlin ? request.num : house ? house[2].replace(/\s/g, '') : '';
     const streetQuery = word(street);
     const tryStreet =
       !rows.some((row) => row.rank === 0) &&
@@ -133,7 +206,7 @@ Atlas.placeSearch = function ({ fields, q, hits, places, plain, el, button, loca
     if (onlyZip || zip || tryStreet) hits.append(el('p', 'Suche läuft …'));
     let failed = false;
     try {
-      if (onlyZip || zip) {
+      if (onlyZip || (zip && !request)) {
         const places = await postal();
         if (id !== seq) return;
         for (const [code, place, x, y] of places) {
@@ -186,31 +259,17 @@ Atlas.placeSearch = function ({ fields, q, hits, places, plain, el, button, loca
       failed = true;
     }
     if (id !== seq) return;
-    hits.replaceChildren();
-    rows.sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title, 'de'));
-    if (
-      submit &&
-      ((rows.length === 1 && rows[0].rank <= 2) || (rows[0]?.rank === 0 && rows[1]?.rank !== 0))
-    ) {
-      choose(rows[0]);
-      return;
-    }
-    for (const item of rows.slice(0, 45)) {
-      const b = button(item.title, () => choose(item));
-      b.append(el('small', item.sub));
-      hits.append(b);
-    }
-    if (failed)
-      hits.append(
-        el(
-          'p',
-          'Das lokale Verzeichnis konnte nicht geladen werden. Bitte erneut suchen oder einen Kartenpunkt wählen.',
-        ),
+    const missingTown = !!(request && request.num && !request.town && !request.zip);
+    if (missingTown) {
+      showRows(
+        rows,
+        false,
+        failed,
+        'Für eine deutschlandweite Suche bitte Ort oder PLZ ergänzen, etwa „Markt 1, Leipzig“.',
       );
-    else if (!rows.length)
-      hits.append(el('p', 'Kein Treffer. Prüfe PLZ und Schreibweise oder wähle den Punkt auf der Karte.'));
-    else if (rows.length > 45)
-      hits.append(el('p', 'Weitere Treffer vorhanden. Bitte die Suche eingrenzen.'));
+      if (rows.length)
+        hits.prepend(el('p', 'Treffer in Berlin. Für andere Orte bitte PLZ oder Ort ergänzen.'));
+    } else showRows(rows, submit, failed);
   }
   q.oninput = () => {
     cancel();
@@ -239,7 +298,7 @@ Atlas.placeSearch = function ({ fields, q, hits, places, plain, el, button, loca
     e.preventDefault();
     find(true);
   };
-  for (const sample of ['Potsdam', '10115', 'Luxemburger Str. 10']) {
+  for (const sample of ['Potsdam', '10115', 'Domkloster 4, Köln']) {
     fields.querySelector('.examples').append(
       button(
         sample,

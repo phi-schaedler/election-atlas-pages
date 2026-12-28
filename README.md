@@ -72,7 +72,7 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 | --- | --- |
 | Wahldaten | Wähle Bundestagswahl, Europawahl oder Landtagswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Bei den Landesparlamenten stehen Berlin 2023, Sachsen 2024 und Brandenburg 2024 zur Auswahl. |
 | Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht zwei Wahlen auf einer gemeinsamen Gebietsebene, etwa Europa und Bundestag. Beide Ansichten lassen die Zeitleiste weg. |
-| Vor Ort | Suche einen Ort, eine PLZ, eine Berliner Adresse oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
+| Vor Ort | Suche einen Ort, eine PLZ, eine Adresse mit Hausnummer und Ort oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
 
 ### Drei Beispiele
 
@@ -117,11 +117,24 @@ Parteianteil = Parteistimmen geteilt durch alle gültigen Stimmen des jeweiligen
 
 Die lokale Suche umfasst 10.753 Gemeinden und zwölf Berliner Bezirke. Pro Gemeinde liegt ein Referenzpunkt im größten Polygon (Stand 01.01.2024). Dieser Referenzpunkt dient als Ausgangspunkt für die Gemeindesuche. Dörfer ohne eigenen Gemeindeschlüssel lassen sich über die Gemeinde und einen Klick auswählen. Der Browser prüft den Punkt gegen die verfügbaren historischen Polygone einschließlich Inseln und Innenringen. Das angezeigte Ergebnis gilt für das genannte Gesamtgebiet. Gleichnamige Städte und Wahlkreise können unterschiedliche Umrisse haben. Die Einträge sind zum Teil mehrere Auswertungen derselben Wahl. Bei Inseln, Grenzlagen und stark generalisierten Umrissen können Zuordnungen fehlen oder abweichen. Unklare Wahlkreise bleiben offen. Bei fehlender Kreiszuordnung wird, soweit vorhanden, ausdrücklich der Landeswert angezeigt. Die Gemeindesuche verwendet für die regionalen Tabellen den Verwaltungsschlüssel. Kommunalwahlen und weitere Landeswahlen sind noch offen.
 
-**PLZ und Adressen.** Die Suche in `js/ort.js` arbeitet im Browser. Sie lädt die Teile des jeweiligen Suchverzeichnisses gemeinsam. Der Suchtext wird weder in URLs geschrieben noch an einen Geocoding-Dienst geschickt. Ein freigeschalteter Hintergrunddienst kann aus den Kachelanfragen den Kartenausschnitt ableiten.
+**PLZ und Adressen.** Die Suche in `js/ort.js` und `js/adressen.js` arbeitet im Browser. Für Orte, Postleitzahlen und Berliner Adressen lädt sie das betreffende Verzeichnis. Bei einer bundesweiten Adressabfrage lädt sie erst nach dem Absenden eine von 112 Dateien. Deren Nummer grenzt die möglichen Straßennamen ein. Die Auswahl der Datei hängt weder von Hausnummer noch Ort ab. Der Suchtext wird weder in URLs geschrieben noch an einen Geocoding-Dienst geschickt. Ein freigeschalteter Hintergrunddienst kann aus den Kachelanfragen den Kartenausschnitt ableiten.
 
+- **Bundesweite Hausnummernsuche** · 19.214.468 Adress- und Gebäudepunkte aus dem [Geofabrik-Auszug Deutschland](https://download.geofabrik.de/europe/germany.html) vom 27.12.2026. © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Daten, Aufbereitung und Grenzen der Suche](./data/adressen/README.md). Für Berlin gilt weiterhin der amtliche Datenbestand. Die Quellen sind voneinander getrennt.
 - **Deutschland** · 23.296 Kombinationen aus Postleitzahl und Ort für 10.815 PLZ aus [GeoNames](https://download.geonames.org/export/zip/DE.zip), © [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Aus dem Deutschland-Export wurden Ort, PLZ und Koordinaten übernommen, gleiche PLZ-Ort-Paare zusammengeführt und die Daten sortiert. Ein Treffer ist ein Näherungspunkt. Bei mehreren Treffern, etwa für `01067`, hilft die Ortsangabe.
 - **Berlin** · 395.153 [amtliche Hauskoordinaten](https://daten.berlin.de/datensaetze/hauskoordinaten-als-teildatenbestand-adressen-berlin-796582aa) aus dem [Berliner Geoportal](https://gdi.berlin.de/data/adressen_berlin/atom/HKO_EPSG25833.zip), Auslesedatum 01.10.2026, Datenlizenz Deutschland – Zero 2.0. Aus EPSG:25833 nach WGS84 umgerechnet, auf fünf Nachkommastellen gerundet und nach Straße, Ortsteil und PLZ gruppiert. Mit Hausnummer nutzt der Atlas den Adresspunkt, ohne Nummer ein gekennzeichnetes Beispielhaus im jeweiligen Abschnitt. Probiere `Luxemburger Str. 10, 13353 Berlin`.
-- Die Wahlwerte beziehen sich immer auf das ausgewiesene Gebiet. Selbst eine genaue Hauskoordinate erlaubt keine Aussage zum Wahlverhalten einzelner Personen oder Häuser. Für Straßen außerhalb Berlins lässt sich der Punkt in der Karte versetzen.
+- Die Wahlwerte beziehen sich immer auf das ausgewiesene Gebiet. Selbst eine genaue Hauskoordinate erlaubt keine Aussage zum Wahlverhalten einzelner Personen oder Häuser. Bei fehlenden Treffern lässt sich der Punkt durch einen Klick in der Karte versetzen.
+
+### Eine Adresse ausprobieren
+
+1. **Vor Ort** öffnen und `Domkloster 4, Köln` oder `Theaterplatz 2, 01067 Dresden` eingeben. Mit der Eingabetaste oder **Suchen** bestätigen. Für Berlin funktioniert etwa `Luxemburger Straße 10, 13353 Berlin`.
+2. Falls mehrere Treffer erscheinen, den gewünschten Punkt wählen. Eine Hausnummer ohne Ort oder PLZ reicht außerhalb Berlins nicht. Eine fehlende Adresse führt zu einem Hinweis. Die zuletzt gewählte Karte bleibt dann stehen.
+3. In der Ergebnisliste zur jeweiligen Wahl springen. „Adresspunkt“ kennzeichnet einen OSM-Punkt. „Gebäudemittelpunkt“ kennzeichnet den berechneten Flächenschwerpunkt eines geschlossenen Umrisses. Der Punkt kann bei komplexen Grundrissen außerhalb des Baukörpers liegen. Bei einer Straße ohne Hausnummer bezeichnet die angezeigte Nummer ein Beispiel im Straßenabschnitt.
+
+### Weshalb die Adresssuche im Browser läuft
+
+Im [lokalen Test mit PostgreSQL und PostGIS](./tools/adressen/speicher.mjs) beanspruchten 395.153 Berliner Hauskoordinaten als einzelne Zeilen mit Straße, Hausnummer, PLZ und Punkt samt Suchindex und GiST-Index 68.845.568 Byte. Das sind rund 174 Byte je Eintrag. Bei 22 Millionen Einträgen ergibt sich eine grobe Schätzung von 3,8 GB, abhängig von den tatsächlichen Textlängen, der Auslastung und dem Schema. Die 112 OSM-Suchpakete belegen rund 102 MB im Webprojekt. Je nach Straße benötigt die Suche eine Datei von 0,65 bis 2,04 MB. Sie werden bei Bedarf entpackt. Die produktive Datenbank bleibt für Wahlergebnisse und Wahlgeometrien verfügbar.
+
+Der Stichprobentest mit je einem Punkt pro Bundesland ergab dieselben Wahlkreisnummern im Browser und mit PostGIS für alle zehn Bundestagswahlen 1990–2025. Der [SQL-Test](./data/adressen/pruefung.sql) verwendet die veröffentlichten Originalgebietsstände und ab 2009 die Detailgrenzen. Er prüft die räumliche Zuordnung für diese 160 Fälle. Er belegt weder eine vollständige Erfassung sämtlicher Adressen noch die Richtigkeit sämtlicher historischer Grenzen.
 
 ### Dateiformate und nächste Erweiterung
 
@@ -298,7 +311,7 @@ Der Browser lädt die Sitzdaten direkt mit der Website. Beim Öffnen des Diagram
 | `js/legend.js`, `js/charts.js` | Legende, Differenzklassen und Diagramm der Hauptkarte |
 | `js/navigation.js`, `css/wal.css` | Menüleiste und Wechsel der Bereiche |
 | `js/start.js`, `css/start.css` | Startseite und Bewegungssteuerung |
-| `js/ort.js` | Lokale Adress- und Postleitzahlsuche |
+| `js/ort.js`, `js/adressen.js` | Suche im Browser, Dateiauswahl und Dekodierung |
 | `js/cookies.js` | Freigaben, Widerruf und Synchronisation |
 | `css/` | Gemeinsame Regeln und getrennte Styles für Hauptkarte, Register, Rechtstexte und kleine Bildschirme |
 | `assets/libraries/` | Leaflet inklusive Lizenz und Bilddateien |
@@ -364,7 +377,7 @@ GitHub Pages stellt die Seite in jedem Fall bereit. Die Wahlkreissuche bleibt lo
 
 ## Installation und Prüfung
 
-Alle fünf HTML-Dateien und die Ordner js, css, assets und data gehören zusammen ins gleiche Verzeichnis. Es gibt keinen Build-Schritt. Für einen lokalen Test im entpackten Ordner genügt Python 3.
+Alle sechs HTML-Dateien und die Ordner js, css, assets und data gehören zusammen ins gleiche Verzeichnis. Es gibt keinen Build-Schritt. Für einen lokalen Test im entpackten Ordner genügt Python 3.
 
 ```bash
 python -m http.server 8000 --bind 127.0.0.1
@@ -382,7 +395,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | [datenschutz.html](./datenschutz.html) | Datenschutzhinweise und Widerruf, vor Veröffentlichung Betreiberangaben prüfen |
 | README.md | Diese Projektdokumentation |
 
-**Veröffentlichung.** Zuerst die Verantwortlichkeit und Anbieterangaben bestätigen. Dann alle fünf HTML-Dateien und die vier Ordner im bestehenden Pages-Verzeichnis gemeinsam aktualisieren. Die früheren Dateien app.js, config.js und style.css im Stamm sind entfallen. Die neuen Dateien in js und css bleiben erforderlich. README.md im Repository-Stamm ablegen. Nach dem Deployment in einem neuen Browserprofil testen. Keine Datenbankpasswörter, Service-Role-Schlüssel, privaten Backups oder Rohdaten mit Zugangsdaten veröffentlichen.
+**Veröffentlichung.** Zuerst die Verantwortlichkeit und Anbieterangaben bestätigen. Dann alle sechs HTML-Dateien und die vier Ordner im bestehenden Pages-Verzeichnis gemeinsam aktualisieren. Die früheren Dateien app.js, config.js und style.css im Stamm sind entfallen. Die neuen Dateien in js und css bleiben erforderlich. README.md im Repository-Stamm ablegen. Nach dem Deployment in einem neuen Browserprofil testen. Keine Datenbankpasswörter, Service-Role-Schlüssel, privaten Backups oder Rohdaten mit Zugangsdaten veröffentlichen.
 
 **Browser-Cache** – Lokale Skripte und Stylesheets erhalten eine Versionskennung aus dem Dateiinhalt. Das separate Wartungsskript aktualisiert diese automatisch beim Erzeugen der Sitzdaten. Nach Änderungen nur an JavaScript oder CSS genügt `python3 ../sitze.py --nur-versionieren` aus dem Website-Hauptordner. Die geänderten HTML-Dateien mit hochladen. Bei einer alten HTML-Version im Browser nach dem Deployment einmal mit Strg + F5 neu laden.
 
