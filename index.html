@@ -16,7 +16,7 @@
 
     <script defer src="js/cookies.js?v=34719b879eef"></script>
     <script defer src="assets/libraries/leaflet.js?v=dc71f8a6880b"></script>
-    <script defer src="js/config.js?v=ec682258688a"></script>
+    <script defer src="js/config.js?v=ecdb6e0586e0"></script>
     <link rel="stylesheet" href="css/atlas.css?v=397ab8919632" />
     <link rel="stylesheet" href="css/statistics.css?v=cf28300ed933" />
     <script defer src="data/sitze.js?v=4910e6c84ec3"></script>
@@ -57,7 +57,8 @@
     <script defer src="js/elections.js?v=e7e08e705e47"></script>
     <script defer src="js/legend.js?v=03602dfd5ba2"></script>
     <script defer src="js/charts.js?v=87bf10cb0251"></script>
-    <script defer src="js/map.js?v=2a8130b160b1"></script>
+    <script defer src="js/map.js?v=2261dc374a9e"></script>
+    <link rel="stylesheet" href="css/explore.css?v=bc90e8996d3d" />
   </head>
   <body>
     <aside aria-label="Kartensteuerung">
@@ -79,6 +80,14 @@
         ><button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button
         ><a href="./impressum.html">Impressum</a><a href="./datenschutz.html">Datenschutz</a>
       </div>
+      <nav class="sections" aria-label="Karten und Vergleiche">
+        <a href="./index.html" data-view="bt" aria-current="page">Bundestag</a
+        ><a href="./atlas.html?view=eu" data-view="eu">Europawahl</a
+        ><a href="./atlas.html?view=region" data-view="region">Landtag</a
+        ><a href="./index.html?vergleich=1" data-view="pair">BT-Vergleich</a
+        ><a href="./atlas.html?view=compare" data-view="compare">Wahlvergleich</a
+        ><a href="./atlas.html?view=place" data-view="place">Ortsprofil</a>
+      </nav>
       <div id="settings">
         <div class="heading">
           <h1>Bundestagswahl</h1>
@@ -99,7 +108,8 @@
           <button data-val="first">Erststimmen</button><button data-val="second">Zweitstimmen</button>
         </div>
         <div id="levels" class="switch" role="group" aria-label="Gebietsebene">
-          <button data-val="districts">Wahlkreise</button><button data-val="states">Bundesländer</button>
+          <button data-val="districts">Wahlkreise</button
+          ><button data-val="states">Bundesländer</button>
         </div>
         <p id="subtitle" role="status"></p>
         <div class="ea-layer">
@@ -136,8 +146,14 @@
             Verlust
           </button>
         </div>
-        <button id="compare" role="switch" aria-checked="false" aria-label="Vergleich mit Schieberegler">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 8l-4 4 4 4m8-8 4 4-4 4" /></svg
+        <button
+          id="compare"
+          role="switch"
+          aria-checked="false"
+          aria-label="Vergleich mit Schieberegler"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M8 8l-4 4 4 4m8-8 4 4-4 4" /></svg
           >Vergleich mit Schieberegler<i></i>
         </button>
         <div id="partyRow">
@@ -243,15 +259,16 @@
         Mandatsprognose. Bei Gleichstand gibt es eine eigene Kategorie.
       </p>
       <p>
-        <b>Stimmenanteil</b> teilt die Parteistimmen durch die gültigen Stimmen im jeweiligen Gebiet. Die
-        Automatik verwendet unter 8 % Median Quantile, sonst feste Klassen. Weiß bedeutet null, Grau
+        <b>Stimmenanteil</b> teilt die Parteistimmen durch die gültigen Stimmen im jeweiligen Gebiet.
+        Die Automatik verwendet unter 8 % Median Quantile, sonst feste Klassen. Weiß bedeutet null, Grau
         einen fehlenden Wert. PDS und Die Linke teilen sich Lila. Bei Vergleichen über 2002 hinaus steht
         „PDS → Die Linke“ für die verbundene Zeitreihe. Ab 2005 lautet die Anzeige „Die Linke“.
       </p>
       <p>
         <b>Vorsprung</b> zeigt die Farbe der stärksten Partei. Ihre Intensität steht für den Abstand zum
-        zweiten Platz in Prozentpunkten (Pp.). Weiß zeigt einen Gleichstand. Die Rangfolge berücksichtigt
-        einzeln ausgewiesene Parteien. Sammelwerte und Einzelbewerbungen bleiben außen vor.
+        zweiten Platz in Prozentpunkten (Pp.). Weiß zeigt einen Gleichstand. Die Rangfolge
+        berücksichtigt einzeln ausgewiesene Parteien. Sammelwerte und Einzelbewerbungen bleiben außen
+        vor.
       </p>
       <p>
         <b>Abstand zum Bund</b> zeigt den lokalen Anteil abzüglich des bundesweiten Anteils derselben
@@ -266,11 +283,11 @@
         aufsteigende Grenzwerte ein. Die Karte reagiert sofort auf gültige Eingaben.
       </p>
       <p>
-        <b>Vergleich mit Schieberegler</b> funktioniert in jeder Darstellung. Ziehe den runden Griff oder
-        verwende die Pfeiltasten am Regler. Links steht die frühere Wahl. Rechts erscheint die spätere
-        Wahl oder bei <b>Gewinn / Verlust</b> die Differenz in Prozentpunkten. In dieser Ansicht zeigt
-        die linke Seite den früheren Anteil als Ausgangswert. Ohne Schieber sieht man die Differenz auf
-        der gesamten Karte.
+        <b>Vergleich mit Schieberegler</b> funktioniert in jeder Darstellung. Ziehe den runden Griff
+        oder verwende die Pfeiltasten am Regler. Links steht die frühere Wahl. Rechts erscheint die
+        spätere Wahl oder bei <b>Gewinn / Verlust</b> die Differenz in Prozentpunkten. In dieser Ansicht
+        zeigt die linke Seite den früheren Anteil als Ausgangswert. Ohne Schieber sieht man die
+        Differenz auf der gesamten Karte.
       </p>
       <p>
         <b>Zeitleiste</b> · Klicke auf ein Wahljahr. Im Vergleich wählst du damit die Wahl und ihre
@@ -289,8 +306,8 @@
         Vergleichsflächen wurden aus den Grenzen von 2002 zusammengeführt. F.D.P. und FDP erscheinen als
         FDP. Die Einzelkarten und die stärkste Partei unterscheiden 1990 GRÜNE und B90/Gr. Nur zum
         Vergleich der Anteile mit späteren Wahlen werden beide addiert. In älteren Tabellen kann eine
-        Null auch einen fehlenden Antritt bedeuten. Unter „Übrige“ zusammengefasste Wahlvorschläge werden
-        nicht als eigene Parteien verglichen.
+        Null auch einen fehlenden Antritt bedeuten. Unter „Übrige“ zusammengefasste Wahlvorschläge
+        werden nicht als eigene Parteien verglichen.
       </p>
       <h2 id="quellen">Quellen und Datenstand</h2>
       <p>
@@ -359,8 +376,8 @@
         ><br />© Der Bundeswahlleiter, Statistisches Bundesamt, Wiesbaden 2008, Wahlkreiskarte für die
         Wahl zum 17. Deutschen Bundestag<br />Grundlage der Geoinformationen © Bundesamt für
         Kartographie und Geodäsie (<a href="https://www.bkg.bund.de/">www.bkg.bund.de</a
-        >)<br />Generalisierte Teilflächen je Wahlkreis zusammengeführt. Lambert/Bessel näherungsweise in
-        WGS84 überführt. Parteikürzel folgen der jeweiligen Ergebnisdatei.
+        >)<br />Generalisierte Teilflächen je Wahlkreis zusammengeführt. Lambert/Bessel näherungsweise
+        in WGS84 überführt. Parteikürzel folgen der jeweiligen Ergebnisdatei.
       </p>
       <p>
         © Der Bundeswahlleiter, Wiesbaden 2016.
@@ -420,10 +437,10 @@
         Wahl zum 21. Deutschen Bundestag<br />Grundlage der Geoinformationen © Geobasis-DE / BKG 2024
       </p>
       <p>
-        Generalisierte Grenzen, GeoJSON in WGS84. Geometrie in Augsburg-Land 2021 repariert. Parteifarben
-        laut Projektvorlage. Karte mit Leaflet 1.9.4. Lokale Länderübersicht aus Natural Earth 1:50 Mio.,
-        vereinfacht und auf Europa zugeschnitten. Die dunkle Onlinekarte nutzt den beschriftungsfreien
-        WMS von terrestris mit Graufilter.
+        Generalisierte Grenzen, GeoJSON in WGS84. Geometrie in Augsburg-Land 2021 repariert.
+        Parteifarben laut Projektvorlage. Karte mit Leaflet 1.9.4. Lokale Länderübersicht aus Natural
+        Earth 1:50 Mio., vereinfacht und auf Europa zugeschnitten. Die dunkle Onlinekarte nutzt den
+        beschriftungsfreien WMS von terrestris mit Graufilter.
       </p>
       <p>
         Die Wahlkarte kann mit den mitgelieferten Ergebnissen verwendet werden. Mit deiner Erlaubnis
@@ -460,8 +477,7 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-</pre
-        >
+</pre>
       </details>
     </dialog>
     <dialog id="ea-consent" aria-labelledby="ea-heading" aria-describedby="ea-lead">
@@ -539,7 +555,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             >terrestris</a
           >
           ·
-          <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> ·
+          <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>
+          ·
           <a
             href="https://osmfoundation.org/wiki/Privacy_Policy"
             target="_blank"

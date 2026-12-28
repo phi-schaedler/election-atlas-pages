@@ -1,6 +1,8 @@
 'use strict';
 // Öffentliche Angaben. Der Browser erhält keine Datenbankzugangsdaten.
 const Atlas = {
+  // Erst nach Import und Deployment von atlas-ergebnisse aktivieren.
+  europaLive: false,
   api: 'https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas',
   dates: {
     1990: '02.12.1990 · Grenzen rekonstruiert von ZEIT ONLINE',

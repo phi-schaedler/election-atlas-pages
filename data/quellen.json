@@ -1,0 +1,70 @@
+{
+  "ew_kerg.zip": {
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/41fa4c86-f716-46b9-9e6e-8f9402110557/ew_kerg.zip",
+    "sha256": "ed2757757250c349a815ec0f573939a31748f95936879c67ab6aae98cd90a383"
+  },
+  "k1999.zip": {
+    "url": "https://daten.gdz.bkg.bund.de/produkte/vg/vg1000_ebenen_0101/1999/vg1000_01-01.geo84.shape.ebenen.zip",
+    "sha256": "240f72d0036c9a99c30f0845ad9a52f2b3c6a658af9b4f9f66c96fcfc13b027a"
+  },
+  "k2004.zip": {
+    "url": "https://daten.gdz.bkg.bund.de/produkte/vg/vg1000_ebenen_0101/2004/vg1000_01-01.geo84.shape.ebenen.zip",
+    "sha256": "218c2ad020268b2cc86fc958c56b62bc8bf5e7052b3da542925fce02b4253b03"
+  },
+  "k2009.zip": {
+    "url": "https://daten.gdz.bkg.bund.de/produkte/vg/vg1000_ebenen_0101/2009/vg1000_01-01.geo84.shape.ebenen.zip",
+    "sha256": "220b95c08499356962a31090227147793d486cc6d4085e7b03d6b9e842a57356"
+  },
+  "k2014.zip": {
+    "url": "https://daten.gdz.bkg.bund.de/produkte/vg/vg1000_ebenen_0101/2014/vg1000_01-01.geo84.shape.ebene.zip",
+    "sha256": "42d2fc965acc571d2105241d0f2c9cb9c44fe2f75dee2607f98d02c0c85015aa"
+  },
+  "k2019.zip": {
+    "url": "https://daten.gdz.bkg.bund.de/produkte/vg/vg1000_ebenen_0101/2019/vg1000_01-01.geo84.shape.ebenen.zip",
+    "sha256": "22f581690980ff46132bd4c27e43357bf93da393400ff7ce4713de7a9f5fa3c6"
+  },
+  "vg2024.zip": {
+    "url": "https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_0101/2024/vg250_01-01.utm32s.shape.ebenen.zip",
+    "sha256": "34824d4467ead04dde0fdf27ae5384514370168006dc34a3ee9dc57b43c11c85"
+  },
+  "be-new.json": {
+    "url": "https://gdi.berlin.de/services/wfs/alkis_bezirke?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis_bezirke:bezirksgrenzen&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "sha256": "292eddc25a2172ba5a3544d099d8297c3aed0a9baa816d95469905fc111f0772"
+  },
+  "DL_BB_2_EU2024.xlsx": {
+    "url": "https://download.statistik-berlin-brandenburg.de/616d5edee31a02d1/80221267d68d/DL_BB_2_EU2024.xlsx",
+    "sha256": "9fa7c72c078ffa7651bdfa732efcd4bb431afba99a2ccdf1297466af951c8e02"
+  },
+  "DL_BB_2_LT2024.xlsx": {
+    "url": "https://download.statistik-berlin-brandenburg.de/24337cfdd3a6b8a6/ae7033fb6270/DL_BB_2_LT2024.xlsx",
+    "sha256": "a522dd67f31645c4f8f0a5e413f2bcd3cf493e589ccb59734afcec11afc528e9"
+  },
+  "DL_BB_A_BU2025.xlsx": {
+    "url": "https://download.statistik-berlin-brandenburg.de/7e49be303e3bb91a/524096b0584a/DL_BB_A_BU2025.xlsx",
+    "sha256": "a4787191e578d43f144b9b63c412294868049bf20f70b7d603a358ecac07e867"
+  },
+  "DL_BE_2_EU2024.xlsx": {
+    "url": "https://download.statistik-berlin-brandenburg.de/1e6c52e90e75a93a/eb718bb186be/DL_BE_2_EU2024.xlsx",
+    "sha256": "d1afce118eb19fde96dff83bab36771ed38985fa0bbbdb70da4c96f28cf5ec1b"
+  },
+  "DL_BE_BU2025.xlsx": {
+    "url": "https://download.statistik-berlin-brandenburg.de/fe45ba4c4de2b05a/a767d9624fa7/DL_BE_BU2025.xlsx",
+    "sha256": "0c24eff5db935a747478f865d43e89deadf927d63b75571476773d04ec215f63"
+  },
+  "DL_BE_AGHBVV2023.xlsx": {
+    "url": "https://download.statistik-berlin-brandenburg.de/c6fffa8361dd1404/a8cc1bc593d9/DL_BE_AGHBVV2023.xlsx",
+    "sha256": "66cef4c0180b42a8de7ba683579545bd989b51b597c274a6d3a481002ddc2caa"
+  },
+  "statistik-sachsen_LW24_endgErgebniss.xlsx": {
+    "url": "https://www.wahlen.sachsen.de/download/Landtag/statistik-sachsen_LW24_endgErgebniss.xlsx",
+    "sha256": "3eee59f5c843cd21165894eee669090b672db87bdcc46bdb879b216134532ba6"
+  },
+  "statistik-sachsen-EW24_endgErgebnisse.xlsx": {
+    "url": "https://www.wahlen.sachsen.de/download/Europa/statistik-sachsen-EW24_endgErgebnisse.xlsx",
+    "sha256": "4c015f51217d5654cf98d101608556cd27897abf6aed28aa1e9dbe3fc6dedda6"
+  },
+  "statistik-sachsen_bundestagswahl2025_endgueltige-Ergebnisse.xlsx": {
+    "url": "https://www.wahlen.sachsen.de/Bundestag/statistik-sachsen_bundestagswahl2025_endgueltige-Ergebnisse.xlsx",
+    "sha256": "9f316549b3a9580b026df869da0c0d905f540b8fd1d50f6ff309163d1883d38e"
+  }
+}

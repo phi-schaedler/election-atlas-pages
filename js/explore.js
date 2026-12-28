@@ -1,0 +1,1284 @@
+'use strict';
+// Die drei neuen Karten und das Ortsprofil nutzen denselben geprüften Datenstand.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, text, cls) => {
+    const a = document.createElement(tag);
+    if (text != null) a.textContent = text;
+    if (cls) a.className = cls;
+    return a;
+  };
+  const button = (text, action, cls) => {
+    const a = el('button', text, cls);
+    a.type = 'button';
+    a.onclick = action;
+    return a;
+  };
+  const format = (x) => x.toLocaleString('de-DE');
+  const fixed = (x) =>
+    x.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const percent = (n) => (Number.isFinite(n) ? fixed(n) + ' %' : '–');
+  const difference = (n) => (Number.isFinite(n) ? (n > 0 ? '+' : '') + fixed(n) + ' Pp.' : '–');
+  const sortName = (a, b) => a.localeCompare(b, 'de');
+  const names = {
+    eu: 'Europawahl',
+    compare: 'Wahlvergleich',
+    region: 'Landtagswahlen',
+    place: 'Ortsprofil',
+  };
+  const choice = new URLSearchParams(location.search).get('view');
+  const view = Object.hasOwn(names, choice) ? choice : 'eu';
+  document.querySelector('.sections [data-view="' + view + '"]').setAttribute('aria-current', 'page');
+  document.title = names[view] + ' · Election Atlas';
+  $('title').textContent = names[view];
+  $('sources').onclick = $('info').onclick = () => $('about').showModal();
+  const close = () => {
+    $('chart').hidden = true;
+  };
+  $('close').onclick = close;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+  const data = (Atlas.extra = {});
+  const loading = new Map();
+  // Nur interne Dateipfade aus den nachfolgenden festen Wahllisten laden.
+  function load(file) {
+    if (!loading.has(file))
+      loading.set(
+        file,
+        new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'data/' + file + '.js?v=20261228a';
+          script.onload = resolve;
+          script.onerror = () => {
+            loading.delete(file);
+            reject(Error('Datei fehlt: ' + file + '.js'));
+          };
+          document.head.append(script);
+        }),
+      );
+    return loading.get(file);
+  }
+  // Der zusätzliche Dienst wird erst nach separater Einrichtung und Freigabe genutzt.
+  // Identische Gebietslisten und amtliche Kontrollsummen schützen vor Teillieferungen.
+  const remoteJobs = new Map(),
+    actual = new Set();
+  const survey = () => {
+    $('delivery').textContent = actual.has('fallback')
+      ? 'Ersatzdaten aus dem Website-Paket'
+      : actual.has('live')
+        ? 'Europa und Regionen · Supabase'
+        : 'Europa und Regionen · Website-Paket';
+  };
+  survey();
+  const packageTotals = Atlas.totals;
+  function checkDelivery(key, values) {
+    const groups = key.startsWith('ew') ? { [key]: values } : values;
+    const expected = packageTotals[key];
+    if (!groups || Object.keys(groups).length !== Object.keys(expected).length)
+      throw Error('Fehlende Wahl');
+    for (const [group, totals] of Object.entries(expected)) {
+      const incoming = groups[group];
+      if (!incoming || Object.keys(incoming).length !== Object.keys(totals).length)
+        throw Error('Fehlende Gebiete');
+      for (const [id, n] of Object.entries(totals)) {
+        const r = incoming[id];
+        if (
+          !r ||
+          typeof r.name !== 'string' ||
+          !r.name ||
+          r.valid !== n ||
+          !r.p ||
+          !Object.values(r.p).every((v) => Number.isSafeInteger(v) && v >= 0) ||
+          Object.values(r.p).reduce((a, b) => a + b, 0) !== n
+        )
+          throw Error('Fehler in den Stimmen');
+        if (
+          key !== 'regional' &&
+          (!Number.isSafeInteger(r.eligible) ||
+            !Number.isSafeInteger(r.voters) ||
+            !Number.isSafeInteger(r.invalid) ||
+            r.voters > r.eligible ||
+            r.valid + r.invalid !== r.voters)
+        )
+          throw Error('Beteiligung fehlerhaft');
+      }
+    }
+  }
+  const live = () => Atlas.europaLive === true && eaChoice.db() && /^https?:$/.test(location.protocol);
+  const connected = live();
+  window.addEventListener('ea-choice', () => {
+    if (live() !== connected) location.reload();
+  });
+  function extra(key) {
+    if (!Object.hasOwn(packageTotals, key) || !live()) return load('atlas/' + key);
+    if (!remoteJobs.has(key))
+      remoteJobs.set(
+        key,
+        (async () => {
+          const controller = new AbortController(),
+            timer = setTimeout(() => controller.abort(), 9000);
+          try {
+            const url = new URL('./atlas-ergebnisse', Atlas.api);
+            url.searchParams.set('paket', key);
+            const response = await fetch(url, { credentials: 'omit', signal: controller.signal });
+            if (!response.ok) throw Error('Dienst nicht erreichbar');
+            const payload = await response.json();
+            if (payload.paket !== key) throw Error('Falsches Paket');
+            checkDelivery(key, payload.daten);
+            data[key] = payload.daten;
+            actual.add('live');
+          } catch {
+            actual.add('fallback');
+            await load('atlas/' + key);
+          } finally {
+            clearTimeout(timer);
+            survey();
+          }
+        })(),
+      );
+    return remoteJobs.get(key);
+  }
+
+  const euYears = Array.from({ length: 10 }, (_, i) => String(1979 + 5 * i));
+  const local = {
+    be23: [
+      'Abgeordnetenhaus Berlin 2023',
+      'Berlin 2023',
+      'bezirke',
+      'Bezirk',
+      'Wiederholungswahl · Zweitstimmen',
+    ],
+    be24: ['Europawahl 2024', 'EU 2024', 'bezirke', 'Bezirk', 'Stimmen'],
+    be25: ['Bundestagswahl 2025', 'BT 2025', 'bezirke', 'Bezirk', 'Zweitstimmen'],
+    bblt: ['Landtag Brandenburg 2024', 'LT 2024', 'bb', 'Gemeinde / Amt', 'Zweitstimmen'],
+    bb24: ['Europawahl 2024', 'EU 2024', 'bb', 'Gemeinde / Amt', 'Stimmen'],
+    bb25: ['Bundestagswahl 2025', 'BT 2025', 'bb', 'Gemeinde / Amt', 'Zweitstimmen'],
+    sn24: ['Europawahl 2024', 'EU 2024', 'sn', 'Vergleichsgebiet', 'Stimmen'],
+    sn25: ['Bundestagswahl 2025', 'BT 2025', 'sn', 'Vergleichsgebiet', 'Zweitstimmen'],
+    snland: ['Landtag Sachsen 2024', 'LT 2024', 'sn', 'Vergleichsgebiet', 'Listenstimmen'],
+    snlt: ['Landtag Sachsen 2024', 'LT 2024', 'gemeinden14', 'Gemeinde', 'Listenstimmen'],
+  };
+  const labels = {
+    ...Object.fromEntries(euYears.map((y) => ['eu' + y, 'Europawahl ' + y])),
+    ...Object.fromEntries(Atlas.years.map((y) => ['bt' + y, 'Bundestagswahl ' + y])),
+    ...Object.fromEntries(Object.entries(local).map(([k, v]) => [k, v[0]])),
+  };
+  const short = (k) => local[k]?.[1] || k.slice(0, 2).toUpperCase() + ' ' + k.slice(2);
+  const states = Object.fromEntries(Object.entries(Atlas.states).map(([k, v]) => [k, v.geometry]));
+  const fields = $('fields'),
+    legend = $('legend');
+  const map = L.map('map', {
+    zoomControl: false,
+    zoomAnimation: false,
+    zoomSnap: 0.1,
+    zoomDelta: 0.5,
+    minZoom: 4,
+    maxZoom: 16,
+    attributionControl: false,
+  }).setView([51, 10], 5);
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+  const credits = L.control.attribution({ prefix: false }).addTo(map);
+  credits.addAttribution(
+    '© <a href="https://www.bundeswahlleiterin.de/">Bundeswahlleiterin</a> · © <a href="https://www.bkg.bund.de/">BKG</a> (2026) <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a> · <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf">Datenquellen</a> · bearbeitet',
+  );
+  if (view === 'place')
+    credits.addAttribution(
+      'ZEIT ONLINE 1990/94 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+    );
+  if (view !== 'eu') credits.addAttribution('AfS Berlin-Brandenburg · Geoportal Berlin · StLA Sachsen');
+  const bg = Atlas.background(map);
+  bg.applyBackground();
+  window.addEventListener('ea-choice', bg.changeBackground);
+  const pane = map.createPane('beforePane');
+  pane.style.pointerEvents = 'none';
+  pane.style.zIndex = '405';
+  const left = L.svg({ pane: 'beforePane', padding: 0.3 }).addTo(map);
+  const right = L.svg({ padding: 0.3 }).addTo(map);
+  const layers = L.featureGroup().addTo(map);
+  function clip() {
+    const s = +$('swipe').value;
+    $('divider').style.setProperty('--split', s + '%');
+    const a = map.containerPointToLayerPoint([0, 0]),
+      b = map.containerPointToLayerPoint([(map.getSize().x * s) / 100, map.getSize().y]);
+    pane.style.clipPath =
+      'polygon(' +
+      [
+        [a.x, a.y],
+        [b.x, a.y],
+        [b.x, b.y],
+        [a.x, b.y],
+      ]
+        .map((p) => p.join('px ') + 'px')
+        .join(',') +
+      ')';
+  }
+  $('swipe').oninput = clip;
+  map.on('move zoom resize', clip);
+  new ResizeObserver(() => map.invalidateSize()).observe($('map'));
+  function fit(bounds, maxZoom = 14) {
+    if (bounds?.isValid())
+      map.fitBounds(bounds, {
+        animate: false,
+        paddingTopLeft: [14, 72],
+        paddingBottomRight: [20, 55],
+        maxZoom,
+      });
+    clip();
+  }
+  $('extent').onclick = () => {
+    close();
+    fit(layers.getBounds());
+  };
+  function fail(e) {
+    console.error(e);
+    $('note').classList.add('error');
+    $('note').textContent =
+      'Laden fehlgeschlagen. ' + e.message + ' Bitte die Dateien im Ordner data prüfen und neu laden.';
+  }
+  function options(s, arr, selected) {
+    s.replaceChildren(...arr.map(([k, t]) => new Option(t, k)));
+    if (selected != null) s.value = selected;
+  }
+  function select(id, label, arr, val, fn) {
+    const host = el('label', label),
+      s = el('select');
+    s.id = id;
+    options(s, arr, val);
+    s.onchange = () => fn(s.value);
+    host.append(s);
+    fields.append(host);
+    return s;
+  }
+  function buttons(host, arr, selected, fn) {
+    host.replaceChildren(
+      ...arr.map(([k, t]) => {
+        const b = button(t, () => fn(k));
+        b.dataset.val = k;
+        b.setAttribute('aria-pressed', String(selected === k));
+        return b;
+      }),
+    );
+  }
+  function press(host, key) {
+    for (const b of host.children) b.setAttribute('aria-pressed', String(b.dataset.val === key));
+  }
+  function canonical(k) {
+    if (isLeft(k)) return 'Die Linke';
+    if (partyKey(k) === 'TIERSCHUTZPARTEI') return 'Tierschutzpartei';
+    return displayParty(k);
+  }
+  // Originalzählungen bleiben erhalten. Landeswerte sind Summen, keine Mittelwerte der Prozente.
+  const cache = new WeakMap();
+  function normalize(r, land) {
+    if (!r) return null;
+    if (cache.has(r)) return cache.get(r);
+    const p = {};
+    let historical = false;
+    for (const [raw, n] of Object.entries(r.p)) {
+      if (!Number.isFinite(n)) continue;
+      const k = canonical(raw);
+      if (((land === '09' && k === 'CDU') || (land && land !== '09' && k === 'CSU')) && n === 0)
+        continue;
+      if (raw === 'PDS') historical = true;
+      p[k] = (p[k] || 0) + n;
+    }
+    const list = Object.keys(p).sort((a, b) => p[b] - p[a] || sortName(a, b));
+    const winner = p[list[0]] === p[list[1]] ? 'Gleichstand' : list[0];
+    const row = { ...r, p, list, winner, historical };
+    cache.set(r, row);
+    return row;
+  }
+  const partyLabel = (p, row) => (p === 'Die Linke' && row?.historical ? 'PDS' : p);
+  const value = (row, k) =>
+    row?.valid > 0 && Number.isFinite(row.p[k]) ? (100 * row.p[k]) / row.valid : null;
+  const delta = (a, b, k) => {
+    const l = value(a, k),
+      r = value(b, k);
+    return l == null || r == null ? null : r - l;
+  };
+  const rows = (d, getLand) =>
+    Object.fromEntries(
+      Object.entries(d)
+        .filter(([id]) => id !== 'D')
+        .map(([id, r]) => [id, normalize(r, getLand?.(id))]),
+    );
+  const btStates = {};
+  function bundes(y) {
+    if (btStates[y]) return btStates[y];
+    const sums = {};
+    for (const r of Object.values(Atlas.results[y])) {
+      const t = (sums[r.land] ??= {
+        name: Atlas.states[r.land].name,
+        p: {},
+        valid: 0,
+        eligible: 0,
+        voters: 0,
+        invalid: 0,
+      });
+      t.valid += r.second.valid;
+      t.invalid += r.second.invalid;
+      t.eligible += r.eligible;
+      t.voters += r.voters;
+      for (const [raw, v] of Object.entries(r.second.p)) t.p[raw] = (t.p[raw] || 0) + v;
+    }
+    // Einige historische Tabellen enthalten Nullspalten für alle Länder.
+    for (const t of Object.values(sums)) for (const p in t.p) if (!t.p[p]) delete t.p[p];
+    return (btStates[y] = rows(sums, (k) => k));
+  }
+  async function series(k) {
+    const y = k.slice(2);
+    if (k.startsWith('eu')) {
+      await extra('europa');
+      return rows(data.europa[y], (id) => id);
+    }
+    if (k.startsWith('bt')) {
+      await load('results/' + y);
+      return bundes(y);
+    }
+    await Promise.all([extra('regional'), extra(local[k][2])]);
+    return rows(data.regional[k]);
+  }
+  function card(name, caption, r, other = null, headings = []) {
+    if (!r && !other) {
+      close();
+      return;
+    }
+    $('kicker').textContent = caption;
+    $('districtName').textContent = name;
+    const bins = $('bars');
+    bins.replaceChildren();
+    const stat = (t) =>
+      t
+        ? format(t.valid) +
+          ' gültige Stimmen' +
+          (t.eligible ? ' · ' + percent((t.voters / t.eligible) * 100) + ' Beteiligung' : '')
+        : 'Keine Angabe';
+    if (headings.length) {
+      $('stats').textContent = headings
+        .map((label, i) => label + ' · ' + stat([r, other][i]))
+        .join(' / ');
+      for (const note of new Set([r?.note, other?.note]))
+        if (note) bins.append(el('p', note, 'chartInfo'));
+      const head = el('div', null, 'comparisonRow');
+      for (const t of ['Partei', ...headings]) head.append(el('b', t));
+      bins.append(head);
+      const parties = new Set([...(r?.list || []), ...(other?.list || [])]);
+      const ordered = [...parties].sort(
+        (a, b) => Math.max(value(r, b), value(other, b)) - Math.max(value(r, a), value(other, a)),
+      );
+      for (const k of ordered) {
+        const item = el('div', null, 'comparisonRow');
+        const n = el('span', aliasName(k, [r, other]));
+        const dist = delta(r, other, k);
+        n.append(el('small', difference(dist)));
+        item.append(n);
+        for (const t of [r, other]) {
+          const count = el('span', percent(value(t, k)));
+          count.append(el('small', t?.p[k] == null ? '' : format(t.p[k])));
+          item.append(count);
+        }
+        bins.append(item);
+      }
+    } else {
+      $('stats').textContent = stat(r);
+      if (r.note) bins.append(el('p', r.note, 'chartInfo'));
+      for (const k of r.list) {
+        const tr = el('div', null, 'bar');
+        const width = value(r, k);
+        tr.append(el('b', partyLabel(k, r)), el('span', percent(width) + ' · ' + format(r.p[k])));
+        const track = el('span', null, 'track'),
+          i = el('i');
+        i.style.width = width + '%';
+        i.style.backgroundColor = main(k);
+        track.append(i);
+        tr.append(track);
+        bins.append(tr);
+      }
+    }
+    $('chart').hidden = false;
+    $('chart').scrollTop = 0;
+    if (matchMedia('(max-width:760px)').matches) $('map').scrollIntoView({ block: 'center' });
+  }
+  function aliasName(p, rs) {
+    if (p !== 'Die Linke') return p;
+    const t = rs.filter((r) => r?.p[p] != null);
+    return t.some((r) => r.historical)
+      ? t.some((r) => !r.historical)
+        ? 'PDS → Die Linke'
+        : 'PDS'
+      : 'Die Linke';
+  }
+  function partyOptions(rs, all = false) {
+    const totals = {};
+    for (const r of rs) for (const [k, v] of Object.entries(r.p)) totals[k] = (totals[k] || 0) + v;
+    const labels = Object.keys(totals)
+      .filter((k) => totals[k] > 0)
+      .sort((a, b) => totals[b] - totals[a])
+      .map((k) => [k, aliasName(k, rs)]);
+    if (all) labels.unshift(['', 'Stärkste Partei']);
+    const current = $('party').value;
+    options(
+      $('party'),
+      labels,
+      labels.some(([k]) => k === current) ? current : all ? '' : totals.SPD ? 'SPD' : labels[0][0],
+    );
+  }
+  function fillPick(areas, label, fn, additional = []) {
+    $('pickRow').hidden = false;
+    $('pickLabel').textContent = label;
+    const list = Object.entries(areas)
+      .map(([id, r]) => [id, r.name + ' · ' + id])
+      .sort((a, b) => sortName(a[1], b[1]));
+    options($('pickArea'), [['', 'Gebiet auswählen …'], ...additional, ...list], '');
+    $('pickArea').onchange = () => {
+      const id = $('pickArea').value;
+      if (id) fn(id);
+      $('pickArea').value = '';
+    };
+  }
+  let level = 'de',
+    year = '2024',
+    ewLevel = 'kreis',
+    region = 'bblt',
+    a = 'eu2024',
+    b = 'bt2025',
+    mode = 'winner',
+    version = 0,
+    model;
+  const compare = view === 'compare';
+  const scope = {
+    de: [...euYears.map((y) => 'eu' + y).reverse(), ...Atlas.years.map((y) => 'bt' + y).reverse()],
+    be: ['be24', 'be25', 'be23'],
+    bb: ['bb24', 'bb25', 'bblt'],
+    sn: ['sn24', 'sn25', 'snland'],
+  };
+  const controls = Atlas.classControls($('scaleRow'), () => paint());
+  const preview = () => {
+    if (model) paint();
+  };
+  function pairSelectors() {
+    fields.replaceChildren();
+    select(
+      'space',
+      'Gemeinsame Ebene',
+      [
+        ['de', 'Deutschland · Bundesländer'],
+        ['be', 'Berlin · 12 Bezirke'],
+        ['bb', 'Brandenburg · 194 Gemeinden und Ämter'],
+        ['sn', 'Sachsen · 365 Vergleichsgebiete'],
+      ],
+      level,
+      (v) => {
+        level = v;
+        [a, b] = scope[level];
+        pairSelectors();
+        refresh(true);
+      },
+    );
+    const opts = scope[level].map((k) => [k, labels[k]]);
+    select('leftChoice', 'A · links', opts, a, (k) => {
+      if (k === b) {
+        b = a;
+        $('rightChoice').value = b;
+      }
+      a = k;
+      refresh();
+    });
+    select('rightChoice', 'B · rechts', opts, b, (k) => {
+      if (k === a) {
+        a = b;
+        $('leftChoice').value = a;
+      }
+      b = k;
+      refresh();
+    });
+    fields.append(
+      button(
+        '⇄  Seiten tauschen',
+        () => {
+          [a, b] = [b, a];
+          $('leftChoice').value = a;
+          $('rightChoice').value = b;
+          refresh();
+        },
+        'plain',
+      ),
+    );
+  }
+  function setup() {
+    const modes = [
+      ['winner', 'Stärkste Partei'],
+      ['share', 'Anteil'],
+    ];
+    if (compare) {
+      pairSelectors();
+      modes.push(['delta', 'Differenz']);
+    }
+    if (view === 'eu') {
+      const host = el('div', null, 'switch');
+      host.id = 'elections';
+      host.setAttribute('aria-label', 'Jahr der Europawahl');
+      fields.append(host);
+      buttons(
+        host,
+        euYears.map((y) => [y, y]),
+        year,
+        (y) => {
+          year = y;
+          press(host, y);
+          $('ewLevel').options[0].disabled = +year < 1999;
+          $('ewLevel').value = +year < 1999 ? 'land' : ewLevel;
+          refresh(true);
+        },
+      );
+      select(
+        'ewLevel',
+        'Kartenebene',
+        [
+          ['kreis', 'Kreise und kreisfreie Städte'],
+          ['land', 'Bundesländer'],
+        ],
+        ewLevel,
+        (v) => {
+          ewLevel = v;
+          refresh(true);
+        },
+      );
+    }
+    if (view === 'region')
+      select(
+        'regional',
+        'Verfügbare Wahlen',
+        ['bblt', 'be23', 'snlt'].map((k) => [k, labels[k]]),
+        region,
+        (v) => {
+          region = v;
+          refresh(true);
+        },
+      );
+    $('display').hidden = false;
+    buttons($('display'), modes, mode, (k) => {
+      mode = k;
+      press($('display'), mode);
+      preview();
+    });
+    $('party').onchange = preview;
+    refresh(true);
+  }
+  async function refresh(recenter = false) {
+    const request = ++version;
+    model = null;
+    close();
+    layers.clearLayers();
+    $('divider').hidden = true;
+    legend.replaceChildren();
+    $('note').textContent = 'Daten werden geladen …';
+    $('note').className = '';
+    $('pickRow').hidden = true;
+    $('details').hidden = true;
+    let geo,
+      sets,
+      keys,
+      title,
+      note,
+      unit,
+      picker,
+      levelHint = '';
+    try {
+      if (view === 'eu') {
+        const y = year,
+          circles = +y >= 1999 && ewLevel === 'kreis';
+        await Promise.all([
+          extra('europa'),
+          extra('ew' + y),
+          ...(circles ? [extra('kreise' + y)] : []),
+        ]);
+        if (request !== version) return;
+        const counties = rows(data['ew' + y], (id) => id.slice(0, 2)),
+          lands = rows(data.europa[y], (k) => k);
+        geo = circles ? data['kreise' + y] : states;
+        sets = [circles ? counties : lands];
+        keys = ['eu' + y];
+        title = 'Europawahl ' + y;
+        unit = circles ? 'Kreise und Städte' : 'Länder';
+        note =
+          format(Object.keys(counties).length) +
+          ' Kreisgebiete · ' +
+          format(Object.keys(lands).length) +
+          ' Länder. ' +
+          (+y < 1999 ? 'Historische Kreiswerte unten auswählen. Die Karte zeigt Länder. ' : '') +
+          (+y < 1990 ? 'Damals zehn westdeutsche Länder ohne Berlin.' : '');
+        picker = () => {
+          fillPick(counties, 'Kreisergebnis · ' + y, (id) => {
+            if (circles) zoomId(id);
+            card(counties[id].name, title + ' · Kreisgebiet ' + id, counties[id]);
+          });
+          $('details').textContent = 'Bundesergebnis';
+          $('details').hidden = false;
+          $('details').onclick = () => card('Deutschland', title, normalize(data.europa[y].D));
+        };
+      } else if (view === 'region') {
+        const k = region;
+        sets = [await series(k)];
+        if (request !== version) return;
+        keys = [k];
+        geo = data[local[k][2]];
+        unit = { be23: 'Bezirke', bblt: 'Gemeinden und Ämter', snlt: 'Gemeinden' }[k];
+        title = labels[k];
+        note =
+          local[k][4] +
+          ' · ' +
+          (k === 'bblt'
+            ? 'Amtsangehörige Gemeinden werden für die Briefwahl gemeinsam ausgewiesen.'
+            : k === 'snlt'
+              ? 'Bei gemeinsamer Briefwahl die Hinweise im jeweiligen Ergebnis beachten.'
+              : 'Ergebnis der Wiederholungswahl auf Bezirksebene.');
+      } else {
+        keys = [a, b];
+        sets = await Promise.all(keys.map(series));
+        if (request !== version) return;
+        geo = level === 'de' ? states : data[local[a][2]];
+        title = short(a) + ' / ' + short(b);
+        unit = { de: 'Länder', be: 'Bezirke', bb: 'Gemeinden und Ämter', sn: 'Vergleichsgebiete' }[
+          level
+        ];
+        note =
+          'EU-Stimmen und Zweitstimmen in Prozent der gültigen Stimmen. B − A in Prozentpunkten. Unterschiedliche Wahlberechtigung und Beteiligung beachten.';
+        if (keys.every((k) => k.startsWith('bt')))
+          note = 'Zweitstimmen auf Landesebene. Für den Wahlkreisvergleich „BT-Vergleich“ öffnen.';
+        if (keys.every((k) => k.startsWith('eu')))
+          note = 'Stimmenanteile je Land. Die Differenz zeigt B − A in Prozentpunkten.';
+        if (level !== 'de' && !keys.some((k) => k.endsWith('24')))
+          note = 'Zweit- bzw. Listenstimmen. B − A in Prozentpunkten.';
+        if (level === 'sn' && keys.includes('snland') && keys.includes('sn24'))
+          note = 'EU-Stimmen und Listenstimmen. B − A in Prozentpunkten.';
+        if (level === 'sn')
+          note += ' Für die Briefwahl sind 86 Gemeinden zu 33 Gruppen zusammengefasst.';
+        if (level === 'bb') note += ' Briefwahl nach Gemeinden und Ämtern.';
+        if (keys.some((k) => k.startsWith('eu') && +k.slice(2) < 1990))
+          note += ' Vor 1990 zehn westdeutsche Länder ohne Berlin.';
+        if (keys.includes('bt1990')) note += ' GRÜNE und B90/Gr sind 1990 getrennte Listen.';
+      }
+      model = { geo, sets, keys, title, unit };
+      $('note').textContent = note;
+      partyOptions(sets.flatMap((s) => Object.values(s)));
+      if (picker) picker();
+      else
+        fillPick(Object.assign({}, ...sets), 'Ergebnis im Gebiet', (id) => {
+          zoomId(id);
+          showArea(id);
+        });
+      paint();
+      if (recenter) fit(layers.getBounds());
+    } catch (e) {
+      if (request === version) fail(e);
+    }
+  }
+  function zoomId(id) {
+    fit(L.geoJSON(model.geo[id]).getBounds(), 12);
+  }
+  function showArea(id) {
+    const { sets, keys, title } = model,
+      rs = sets.map((s) => s[id]);
+    const name = rs.find(Boolean)?.name || Atlas.states[id]?.name;
+    if (!rs.some(Boolean)) {
+      close();
+      return;
+    }
+    card(name, title, rs[0], rs[1], compare ? keys.map(short) : []);
+  }
+  // Beide Kartenhälften sind deckend und erhalten genau dieselbe Klassengrenze pro Farbe.
+  function paint() {
+    if (!model) return;
+    close();
+    layers.clearLayers();
+    legend.replaceChildren();
+    const { sets, geo, keys, title, unit } = model,
+      p = $('party').value,
+      ids = Object.keys(geo),
+      paired = compare && mode !== 'delta';
+    const win = mode === 'winner';
+    $('partyRow').hidden = $('scaleRow').hidden = win;
+    $('divider').hidden = !paired;
+    $('maplabel').textContent = paired
+      ? ''
+      : mode === 'delta'
+        ? short(keys[1]) + ' − ' + short(keys[0])
+        : title;
+    if (paired)
+      document.querySelectorAll('.tags b').forEach((tag, i) => (tag.textContent = short(keys[i])));
+    const calc = (i, id) =>
+      mode === 'delta' ? delta(sets[0][id], sets[1][id], p) : value(sets[i][id], p);
+    const series = (paired ? [0, 1] : [0]).map((i) => ({
+      name: short(keys[i]),
+      values: ids.map((id) => calc(i, id)),
+    }));
+    const scale = win
+      ? null
+      : Atlas.stats.calculate(
+          mode,
+          p,
+          series.flatMap((s) => s.values),
+        );
+    if (scale) controls(mode, scale);
+    const shade = (i, id) => {
+      if (!win) return scale.paint(calc(i, id));
+      const row = sets[i][id];
+      return row ? (row.winner === 'Gleichstand' ? zero : main(row.winner)) : missing;
+    };
+    const tip = (id) => {
+      const wrap = el('div'),
+        rs = sets.map((s) => s[id]);
+      wrap.append(el('b', rs.find(Boolean)?.name || Atlas.states[id]?.name));
+      rs.forEach((r, i) => {
+        const who = win ? r?.winner : p;
+        wrap.append(
+          el(
+            'div',
+            short(keys[i]) +
+              ' · ' +
+              (!r || value(r, who) == null
+                ? who === 'Gleichstand'
+                  ? 'Gleichstand'
+                  : 'Keine Angabe'
+                : partyLabel(who, r) + ' ' + percent(value(r, who))),
+          ),
+        );
+      });
+      if (compare && !win) wrap.append(el('b', 'B − A  ' + difference(calcDelta(id))));
+      return wrap;
+    };
+    const calcDelta = (id) => delta(sets[0][id], sets[1][id], p);
+    for (const id of ids) {
+      const style = (i) => ({
+        fillColor: shade(i, id),
+        fillOpacity: 1,
+        weight: unit === 'Länder' ? 1.4 : 0.75,
+        color: '#fff',
+        opacity: 1,
+      });
+      const shape = L.geoJSON(geo[id], { renderer: right, style: style(paired ? 1 : 0) }).addTo(layers);
+      shape.bindTooltip(() => tip(id), { sticky: true });
+      shape.on('click', () => showArea(id));
+      if (paired)
+        L.geoJSON(geo[id], {
+          renderer: left,
+          pane: 'beforePane',
+          interactive: false,
+          style: style(0),
+        }).addTo(layers);
+    }
+    clip();
+    const rs = sets.flatMap((s) => Object.values(s));
+    legend.append(
+      el(
+        'h2',
+        win
+          ? 'Stärkste Partei'
+          : aliasName(p, rs) + (mode === 'delta' ? ' · B − A' : ' · Stimmenanteil'),
+      ),
+    );
+    legend.append(
+      el(
+        'p',
+        unit +
+          ' · ' +
+          (paired
+            ? keys.map(short).join(' / ')
+            : mode === 'delta'
+              ? 'Rot = niedriger, Grün = höher'
+              : title),
+      ),
+    );
+    if (win) {
+      const counts = {};
+      sets.forEach((s, i) =>
+        ids.forEach((id) => {
+          const key = s[id]?.winner || 'Keine Angabe';
+          (counts[key] ??= [0, 0])[i]++;
+        }),
+      );
+      for (const [k, nums] of Object.entries(counts).sort(
+        (a, b) => b[1][0] + b[1][1] - a[1][0] - a[1][1],
+      )) {
+        const row = button(
+          '',
+          () => {
+            $('party').value = k;
+            mode = 'share';
+            press($('display'), mode);
+            paint();
+          },
+          'partyKey',
+        );
+        const chip = el('i');
+        chip.style.backgroundColor =
+          k === 'Keine Angabe' ? missing : k === 'Gleichstand' ? zero : main(k);
+        row.append(chip, el('span', aliasName(k, rs)), el('b', paired ? nums.join(' / ') : nums[0]));
+        row.disabled = ['Gleichstand', 'Keine Angabe'].includes(k);
+        legend.append(row);
+      }
+    } else {
+      Atlas.histogram(legend, scale, series, mode === 'delta' ? 'Prozentpunkte' : 'Prozent');
+      if (!series.some((s) => s.values.some(Number.isFinite)))
+        legend.append(
+          el('p', 'Keine gemeinsamen Werte für diese Partei. Bitte eine andere Partei wählen.'),
+        );
+    }
+    legend.append(
+      el(
+        'p',
+        paired
+          ? 'Trennlinie verschieben. Ein Klick zeigt beide Ergebnisse.'
+          : 'Gebiet anklicken, um alle Parteiergebnisse zu sehen.',
+      ),
+    );
+  }
+  // Punkt-in-Polygon mit Innenringen, Mehrfachflächen und zwischengespeicherten Rahmen.
+  const boxes = new WeakMap();
+  function contains(g, x, y) {
+    const polygons = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+    function ring(coords) {
+      let within = false;
+      for (let i = 0, j = coords.length - 1; i < coords.length; j = i++) {
+        const [xi, yi] = coords[i],
+          [xj, yj] = coords[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) within = !within;
+      }
+      return within;
+    }
+    return polygons.some((poly) => {
+      const shell = poly[0];
+      let box = boxes.get(shell);
+      if (!box) {
+        box = [Infinity, Infinity, -Infinity, -Infinity];
+        for (const [u, v] of shell) {
+          box[0] = Math.min(box[0], u);
+          box[1] = Math.min(box[1], v);
+          box[2] = Math.max(box[2], u);
+          box[3] = Math.max(box[3], v);
+        }
+        boxes.set(shell, box);
+      }
+      return (
+        x >= box[0] &&
+        y >= box[1] &&
+        x <= box[2] &&
+        y <= box[3] &&
+        ring(shell) &&
+        !poly.slice(1).some(ring)
+      );
+    });
+  }
+  function hit(shapes, x, y) {
+    const ids = Object.keys(shapes).filter((k) => contains(shapes[k], x, y));
+    return ids.length === 1 ? ids[0] : null;
+  }
+  const plain = (t) =>
+    t
+      .toLocaleLowerCase('de-DE')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  const category = { Regional: '#ed833a', Bundestag: '#3183eb', Europawahl: '#0bb39a' };
+  let asLand = false,
+    lastPoint = null;
+  let chosen = 0,
+    locationRows = [],
+    point,
+    locationTitle,
+    base,
+    loaded;
+  function searchPlace() {
+    fields.innerHTML =
+      '<form class="placeBox"><input id="query" type="search" aria-label="Gemeinde, Bezirk oder Gemeindeschlüssel" autocomplete="off" placeholder="Gemeinde, Bezirk oder AGS"><button type="submit" class="submit">Suchen</button></form><div id="hits"></div><div class="examples"></div><div class="switch" id="placeLevel" role="group" aria-label="Ergebnisebene"></div><label class="overlayToggle"><input type="checkbox" id="overlays" checked> Weitere Grenzen einblenden</label>';
+    const q = $('query'),
+      hits = $('hits');
+    const search = () => {
+      const t = plain(q.value);
+      hits.replaceChildren();
+      if (!t) return [];
+      const scored = [];
+      for (const item of data.orte) {
+        const key = item[4];
+        const score =
+          item[1] === t || key === t
+            ? 0
+            : key.startsWith(t) || item[1].startsWith(t)
+              ? 1
+              : key.includes(t)
+                ? 2
+                : 3;
+        if (score < 3) scored.push([score, item]);
+      }
+      const found = scored
+        .sort((a, b) => a[0] - b[0] || sortName(a[1][0], b[1][0]))
+        .slice(0, 40)
+        .map((x) => x[1]);
+      for (const item of found)
+        hits.append(
+          button(item[0] + ' · ' + Atlas.states[item[1].slice(0, 2)].name + ' · ' + item[1], () =>
+            choose(item),
+          ),
+        );
+      if (!found.length)
+        hits.append(
+          el('p', 'Kein Treffer. Für Ortsteile die Gemeinde suchen und in die Karte klicken.'),
+        );
+      return found;
+    };
+    function choose(item) {
+      hits.replaceChildren();
+      q.value = item[0];
+      locate(item[2], item[3], item[0], item[1]);
+    }
+    q.oninput = search;
+    q.onkeydown = (e) => {
+      if (e.key === 'Escape') hits.replaceChildren();
+    };
+    fields.querySelector('form').onsubmit = (e) => {
+      e.preventDefault();
+      const found = search();
+      if (
+        found.length === 1 ||
+        (found.length &&
+          plain(found[0][0]) === plain(q.value) &&
+          plain(found[1]?.[0] || '') !== plain(q.value))
+      )
+        choose(found[0]);
+    };
+    for (const n of ['Potsdam', 'Berlin · Mitte', 'Leipzig']) {
+      const item = data.orte.find((r) => r[0] === n);
+      if (item) fields.querySelector('.examples').append(button(n, () => choose(item), 'plain'));
+    }
+    buttons(
+      $('placeLevel'),
+      [
+        ['area', 'Wahlgebiete'],
+        ['land', 'Bundesland'],
+      ],
+      'area',
+      (v) => {
+        asLand = v === 'land';
+        press($('placeLevel'), v);
+        $('overlays').parentElement.hidden = asLand;
+        if (lastPoint) locate(...lastPoint);
+      },
+    );
+    $('overlays').onchange = () => drawPlace(false);
+    $('party').onchange = () => {
+      drawPlace(false);
+      placeList();
+    };
+    $('details').textContent = 'Ergebnis';
+    $('details').onclick = () => openPlace(chosen, false);
+    $('extent').onclick = () => {
+      close();
+      if (locationRows.length) fit(layers.getBounds());
+      else fit(base.getBounds());
+    };
+    map.on('click', (e) => {
+      q.value = '';
+      hits.replaceChildren();
+      locate(e.latlng.lng, e.latlng.lat, 'Kartenpunkt');
+    });
+    $('note').textContent =
+      'Gemeinde suchen oder in die Karte klicken. Die Suche setzt einen Punkt im Gemeindegebiet. Für ein Dorf oder einen Stadtteil den Punkt auf der Karte versetzen.';
+    legend.append(
+      el('h2', 'Welche Gebiete gehören zum Ort?'),
+      el(
+        'p',
+        'Bundestag ab 1990 · Europa ab 1979. Lokale Ergebnisse zusätzlich in Berlin, Brandenburg und Sachsen. Wähle einen Ort für die Zeitreihe.',
+      ),
+    );
+  }
+  async function places() {
+    await extra('orte');
+    data.orte.forEach((r) => r.push(plain(r[0])));
+    base = L.geoJSON(
+      {
+        type: 'FeatureCollection',
+        features: Object.values(states).map((geometry) => ({
+          type: 'Feature',
+          properties: {},
+          geometry,
+        })),
+      },
+      {
+        interactive: false,
+        style: { weight: 1, color: '#c6d6e5', fillColor: '#6682a6', fillOpacity: 0.18 },
+      },
+    ).addTo(map);
+    fit(base.getBounds());
+    searchPlace();
+  }
+  function placeData() {
+    return (loaded ??= Promise.all([
+      ...Atlas.years.flatMap((y) => [load('results/' + y), load('boundaries/' + y)]),
+      ...euYears.filter((y) => +y >= 1999).flatMap((y) => [extra('ew' + y), extra('kreise' + y)]),
+      ...['europa', 'regional', 'bezirke', 'bb', 'gemeinden14', 'zuordnung', 'sn', 'snzuordnung'].map(
+        extra,
+      ),
+    ]));
+  }
+  async function locate(x, y, name, ags) {
+    const id = ++version;
+    lastPoint = [x, y, name, ags];
+    close();
+    layers.clearLayers();
+    locationRows = [];
+    chosen = 0;
+    point = [y, x];
+    locationTitle = name;
+    $('note').textContent = 'Wahlgebiete werden geladen und geprüft …';
+    $('note').className = '';
+    legend.replaceChildren();
+    $('partyRow').hidden = $('details').hidden = true;
+    $('maplabel').textContent = name;
+    if (ags) map.setView(point, 9, { animate: false });
+    try {
+      await placeData();
+      if (id !== version) return;
+      const state = ags?.slice(0, 2) || hit(states, x, y);
+      const add = (group, label, kind, key, r, geom, extra = '') => {
+        if (!r || !geom) return;
+        locationRows.push({ group, label, kind, key, r, geom, extra });
+      };
+      if (asLand && state) {
+        const lk = { 11: 'be23', 12: 'bblt', 14: 'snlt' }[state];
+        if (lk) {
+          const result = { name: Atlas.states[state].name, p: {}, valid: 0 };
+          for (const r of Object.values(data.regional[lk])) {
+            result.valid += r.valid;
+            for (const [k, v] of Object.entries(r.p)) result.p[k] = (result.p[k] || 0) + v;
+          }
+          add(
+            'Regional',
+            labels[lk],
+            'Bundesland',
+            state,
+            normalize(result, state),
+            states[state],
+            local[lk][4],
+          );
+        }
+        for (const year of [...Atlas.years].reverse())
+          add(
+            'Bundestag',
+            'Bundestag ' + year,
+            'Bundesland',
+            state,
+            bundes(year)[state],
+            states[state],
+            'Zweitstimmen',
+          );
+        for (const year of [...euYears].reverse())
+          add(
+            'Europawahl',
+            'Europa ' + year,
+            'Bundesland',
+            state,
+            normalize(data.europa[year][state], state),
+            states[state],
+          );
+      } else if (!asLand) {
+        const localAreas = {};
+        for (const [k, [label, abbr, geo, kind, ballot]] of Object.entries(local)) {
+          if (!(geo in localAreas))
+            localAreas[geo] = ags
+              ? geo === 'bb'
+                ? data.zuordnung[ags]
+                : geo === 'sn'
+                  ? data.snzuordnung[ags]
+                  : data[geo][ags]
+                    ? ags
+                    : hit(data[geo], x, y)
+              : hit(data[geo], x, y);
+          const localId = localAreas[geo];
+          if (k === 'snlt' && !data.regional.snland[localAreas.sn]?.note) continue;
+          if (localId) {
+            const localResult = normalize(data.regional[k][localId]);
+            const areaKind = geo === 'sn' && !localResult.note ? 'Gemeinde' : kind;
+            add('Regional', label, areaKind, localId, localResult, data[geo][localId], ballot);
+          }
+        }
+        for (const year of [...Atlas.years].reverse()) {
+          const geo = Atlas.boundaries[year],
+            nr = hit(geo, x, y);
+          if (!nr) continue;
+          const r = Atlas.results[year][nr],
+            t = normalize(r.second, r.land);
+          add(
+            'Bundestag',
+            'Bundestag ' + year,
+            'Wahlkreis ' + nr,
+            nr,
+            { ...t, name: r.name },
+            geo[nr],
+            'Zweitstimmen',
+          );
+        }
+        for (const year of [...euYears].reverse()) {
+          const geo = data['kreise' + year],
+            nr = geo ? hit(geo, x, y) : null;
+          if (nr)
+            add(
+              'Europawahl',
+              'Europa ' + year,
+              'Kreisgebiet',
+              nr,
+              normalize(data['ew' + year][nr], nr.slice(0, 2)),
+              geo[nr],
+            );
+          else if (state && data.europa[year][state])
+            add(
+              'Europawahl',
+              'Europa ' + year,
+              'Bundesland',
+              state,
+              normalize(data.europa[year][state], state),
+              states[state],
+              'nur Landeswert',
+            );
+        }
+      }
+      if (!locationRows.length) {
+        $('maplabel').textContent = 'Kein Treffer';
+        $('note').textContent =
+          'Keine eindeutige Zuordnung. Einen Punkt innerhalb Deutschlands wählen.';
+        return;
+      }
+
+      const bt = locationRows.filter((r) => r.group === 'Bundestag').length;
+      const ew = locationRows.filter((r) => r.group === 'Europawahl').length;
+      $('note').textContent =
+        (ags
+          ? 'Referenzpunkt im Gebiet · ' + ags
+          : 'Kartenpunkt · ' + y.toFixed(5) + ' / ' + x.toFixed(5)) +
+        '. ' +
+        bt +
+        ' Bundestags- und ' +
+        ew +
+        ' Europawahlen. Alle Werte gelten für das jeweils genannte Gebiet. Punkt per Klick ändern.';
+      if (bt < Atlas.years.length)
+        $('note').textContent +=
+          ' Bei ' +
+          (Atlas.years.length - bt) +
+          ' Bundestagswahlen ist kein Wahlkreis eindeutig zugeordnet.';
+      if (
+        !asLand &&
+        locationRows.some(
+          (t) => t.group === 'Europawahl' && t.kind === 'Bundesland' && +t.label.slice(-4) >= 1999,
+        )
+      )
+        $('note').textContent += ' Wo ein Kreis nicht eindeutig ist, steht der Landeswert.';
+      $('details').hidden = $('partyRow').hidden = false;
+      partyOptions(
+        locationRows.map((t) => t.r),
+        true,
+      );
+      placeList();
+      drawPlace(true);
+    } catch (e) {
+      if (version === id) {
+        loaded = null;
+        fail(e);
+      }
+    }
+  }
+  function placeList() {
+    legend.replaceChildren(
+      el('h2', locationTitle + ' · ' + locationRows.length + ' Ergebnisse'),
+      el(
+        'p',
+        'Eine Zeile öffnet die Fläche und das vollständige Ergebnis. Die Umrisse sind vereinfacht.',
+      ),
+    );
+    let last;
+    for (const [i, t] of locationRows.entries()) {
+      if (t.group !== last) {
+        last = t.group;
+        legend.append(el('h3', last, 'groupTitle'));
+      }
+      const b = button('', () => openPlace(i, true), 'placeEntry');
+      b.style.borderLeftColor = category[t.group];
+      b.setAttribute('aria-pressed', String(i === chosen));
+      b.dataset.index = i;
+      const label = el('span');
+      label.append(el('b', t.label), el('small', t.kind + ' · ' + t.r.name));
+      if (t.r.note) label.append(el('small', 'Briefwahlhinweis im Ergebnis'));
+      const k = $('party').value || t.r.winner;
+      const share = el('strong', partyLabel(k, t.r));
+      share.append(el('small', percent(value(t.r, k))));
+      b.append(label, share);
+      legend.append(b);
+    }
+    const hasRegional = locationRows.some((t) => t.group === 'Regional');
+    legend.append(
+      el(
+        'p',
+        (hasRegional ? '' : 'Für diesen Ort ist noch keine Landtagswahl hinterlegt. ') +
+          'Vor 1999 zeigt Europa nur das Bundesland. Vor 1990 fehlen Berlin und die östlichen Länder. Mehrdeutige Zuordnungen bleiben offen.',
+      ),
+    );
+  }
+  function drawPlace(recenter) {
+    if (!locationRows.length) return;
+    close();
+    layers.clearLayers();
+    const active = locationRows[chosen];
+    if (!asLand && $('overlays').checked) {
+      const drawn = new Set([active.geom]);
+      for (const t of locationRows) {
+        if (drawn.has(t.geom)) continue;
+        drawn.add(t.geom);
+        L.geoJSON(t.geom, {
+          interactive: false,
+          style: {
+            fill: false,
+            weight: 1.75,
+            opacity: 0.85,
+            color: category[t.group],
+            dashArray: t.group === 'Europawahl' ? '6 4' : null,
+          },
+        }).addTo(layers);
+      }
+    }
+    const shape = L.geoJSON(active.geom, {
+      interactive: false,
+      style: { fillColor: category[active.group], fillOpacity: 0.31, color: '#fff', weight: 3 },
+    }).addTo(layers);
+    L.geoJSON(active.geom, {
+      interactive: false,
+      style: { fill: false, color: category[active.group], weight: 1.7 },
+    }).addTo(layers);
+    L.circleMarker(point, {
+      radius: 6,
+      color: '#fff',
+      weight: 2,
+      fillColor: '#13253e',
+      fillOpacity: 1,
+      interactive: false,
+    }).addTo(layers);
+    $('maplabel').textContent = active.label + ' · ' + active.r.name;
+    if (recenter) {
+      const bounds = shape.getBounds();
+      bounds.extend(point);
+      fit(bounds, 13);
+    }
+  }
+  function openPlace(i, recenter) {
+    chosen = i;
+    legend
+      .querySelectorAll('[data-index]')
+      .forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.index === i)));
+    drawPlace(recenter);
+    const t = locationRows[i];
+    card(t.r.name, [t.label, t.kind, t.extra].filter(Boolean).join(' · '), t.r);
+  }
+  if (view === 'place') places().catch(fail);
+  else setup();
+})();

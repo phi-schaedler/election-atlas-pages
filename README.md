@@ -1,15 +1,90 @@
-# Election Atlas – Bundestagswahlen auf der Karte
+# Election Atlas – Europa, Bundestag und Landtagswahlen
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
-**Dokumentierter Stand 22.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
+**Bundestagskarte vom 22.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
 
 [Hauptkarte](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/index.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
-Election Atlas zeigt die Ergebnisse von zehn Bundestagswahlen auf zwei räumlichen Ebenen. Wo hat eine Partei die meisten Stimmen erhalten? Wie hat sich ihr Anteil in einem Bundesland verändert? Wie verteilen sich die Mandate im gewählten Bundestag?
+## Erweiterung vom 28.12.2026
+
+**Schnellstart.** Das Website-Paket vollständig entpacken und `index.html` öffnen. Die Ordnerstruktur beibehalten. Die zusätzlichen Karten laufen direkt aus den mitgelieferten Daten. Das bestehende Live-Register der Bundestagswahlen behält seine bisherige Schnittstelle.
+
+| Menüpunkt | Bedienung |
+| --- | --- |
+| Bundestag | Die bisherige Karte mit Erst- und Zweitstimmen, Zeitachse und Sitzverteilung |
+| BT-Vergleich | Öffnet den bisherigen Vergleich 2021 mit 2025 direkt mit Schieberegler. Andere Jahre lassen sich anschließend wählen. |
+| Europawahl | Jahr anklicken. Landes- oder Kreisansicht wählen. Gebiet oder Bundesergebnis öffnen. |
+| Landtag | Brandenburg 2024, Sachsen 2024 oder Berlin 2023 wählen. Berlin bezeichnet die Wiederholungswahl zum Abgeordnetenhaus. |
+| Wahlvergleich | Räumliche Ebene und Wahlen A und B festlegen. Schieberegler, gemeinsame Anteilsskala oder Differenz B − A wählen. |
+| Ortsprofil | Gemeindenamen, Berliner Bezirk oder achtstelligen Schlüssel eingeben. Einen Treffer öffnen oder auf die Karte klicken. Zwischen Wahlgebieten und Bundesland wechseln. |
+
+### Drei Beispiele
+
+1. **Bundesweit** die Europawahl 2024 links und die Bundestagswahl 2025 rechts einstellen. „Anteil“ und eine Partei wählen. Links und rechts gelten dieselben Klassengrenzen. Ein Klick auf ein Land zeigt beide Werte und die Differenz aus ungerundeten Anteilen. Rot bedeutet einen niedrigeren, Grün einen höheren Anteil bei B.
+2. **Lokal vergleichen** unter „Wahlvergleich“ die Ebene „Brandenburg“ wählen. Für B die Landtagswahl 2024 auswählen. Potsdam anklicken. In 51 Ämtern wurden Gemeinden zusammengefasst, damit gemeinsam ausgezählte Briefwahlstimmen enthalten sind. 143 weitere Gebiete bleiben einzeln.
+3. **Einen Ort verfolgen** im Ortsprofil „Berlin · Mitte“ auswählen. Die orange Markierung steht für die Regionalauswertung, Blau für Bundestagswahlkreise und Türkis für Europawahlgebiete. Eine Zeile fokussiert deren Polygon. Unter „Weitere Grenzen einblenden“ lassen sich die anderen Umrisse ausblenden. Bei einer Gemeinde, die zu mehreren Wahlkreisen gehört, durch Klick den Punkt versetzen.
+
+### Datenbestand der Europawahlen
+
+| Jahr | Kreisgebiete | Gültige Stimmen in Deutschland | Feinste Kartenebene |
+| --- | ---: | ---: | --- |
+| 1979 | 326 | 27.847.109 | Bundesland |
+| 1984 | 327 | 24.851.371 | Bundesland |
+| 1989 | 327 | 28.206.690 | Bundesland |
+| 1994 | 498 | 35.411.414 | Bundesland |
+| 1999 | 440 | 27.059.273 | Kreis |
+| 2004 | 439 | 25.783.678 | Kreis |
+| 2009 | 413 | 26.333.444 | Kreis |
+| 2014 | 402 | 29.355.092 | Kreis |
+| 2019 | 401 | 37.396.889 | Kreis |
+| 2024 | 400 | 39.810.489 | Kreis |
+
+Die 3.973 amtlichen Kreiszeilen sind in allen Jahrgängen über „Kreisergebnis“ abrufbar. Die vier frühen Jahrgänge haben in diesem Paket keine geprüften Kreisumrisse. Bis 1989 liegen Ergebnisse für zehn westdeutsche Länder ohne Berlin vor. Eine graue Fläche ist kein Nullwert.
+
+### Was ist räumlich vergleichbar?
+
+Die Europawahl verwendet Kreise und kreisfreie Städte, die Bundestagswahl Bundestagswahlkreise. Eine Zuordnung über identische Nummern, Flächenanteile oder den Mittelpunkt eines Gebiets würde keine belastbaren gemeinsamen Stimmenzahlen ergeben. Die neue Differenzkarte verwendet die amtlichen Landesergebnisse der Europawahl und aus vollständigen Wahlkreissummen berechnete Landesergebnisse der Bundestagswahl. Für beide Seiten wird dieselbe vereinfachte Landesgeometrie des bisherigen Atlas gezeigt. Gebietsänderungen zwischen Ländern sind nicht historisch zurückgerechnet. Im BT-Vergleich gelten weiterhin die unten beschriebenen Umrechnungen.
+
+Für die Regionalauswertung liegen zusätzliche Tabellen der statistischen Ämter vor. Die Vergleichsgebiete basieren auf dem gemeinsamen Verwaltungsschlüssel und der Briefwahlzuordnung.
+
+| Gebiet | Europawahl 2024 | Bundestagswahl 2025 | Landeswahl | Gemeinsame Einheiten |
+| --- | ---: | ---: | ---: | --- |
+| Berlin | 1.545.129 | 1.949.533 | 1.516.860 (2023) | 12 Bezirke |
+| Brandenburg | 1.383.510 | 1.647.338 | 1.501.619 (2024) | 194 Gemeinden und Ämter |
+| Sachsen | 2.234.874 | 2.569.572 | 2.347.973 (2024) | 365 Gebiete |
+
+Die Tabelle zählt gültige Stimmen. Bei Bundestag, Brandenburg und Berlin zählen die Zweitstimmen, in Sachsen die Listenstimmen. Für Sachsen sind alle Verbindungen der gemeinsamen Briefwahlauszählung über die drei Wahlen berücksichtigt. 86 Gemeinden bilden 33 Gruppen, die übrigen 332 bleiben einzeln. Die Landtagskarte zeigt außerdem alle 418 Einzelgemeinden mit den amtlichen Hinweisen. Die Gruppen sind für den Vergleich erstellte Summen, keine zusätzlichen Wahlkreise. Ein Gruppenergebnis und seine Einzelgemeinden dürfen nicht addiert werden.
+
+Parteianteil = Parteistimmen geteilt durch alle gültigen Stimmen des jeweiligen Gebiets mal 100. Die Differenz ist der Anteil bei B abzüglich des Anteils bei A. Rundung erfolgt erst bei der Anzeige. Wahlberechtigung, Stimmenart, Parteiangebot und Beteiligung unterscheiden sich. Der Vergleich beschreibt Ergebnisse, individuelle Wählerwanderungen lassen sich daraus nicht ableiten. PDS und Die Linke sind für den Vergleich verbunden. CDU und CSU sowie die beiden grünen Listen von 1990 bleiben getrennt. Bei älteren Quellen kann eine gemeldete Null auch eine fehlende Kandidatur bezeichnen. Wo ein Wert fehlt, gibt es keine Differenz.
+
+### Ortsprofil und Grenzen
+
+Die lokale Suche umfasst 10.753 Gemeinden und zwölf Berliner Bezirke. Pro Gemeinde liegt ein Referenzpunkt im größten Polygon (Stand 01.01.2024). Die Suchposition ist keine geocodierte Adresse. Dörfer ohne eigenen Gemeindeschlüssel lassen sich über die Gemeinde und einen Klick auswählen. Der Browser prüft den Punkt gegen die verfügbaren historischen Polygone einschließlich Inseln und Innenringen. Das angezeigte Ergebnis gilt für das genannte Gesamtgebiet. Gleichnamige Städte und Wahlkreise können unterschiedliche Umrisse haben. Die Einträge sind zum Teil mehrere Auswertungen derselben Wahl. Bei Inseln, Grenzlagen und stark generalisierten Umrissen können Zuordnungen fehlen oder abweichen. Unklare Wahlkreise bleiben offen. Bei fehlender Kreiszuordnung wird, soweit vorhanden, ausdrücklich der Landeswert angezeigt. Die Gemeindesuche verwendet für die regionalen Tabellen den Verwaltungsschlüssel. Kommunalwahlen und weitere Landeswahlen sind noch offen.
+
+### Dateiformate und nächste Erweiterung
+
+`atlas.html` enthält den gemeinsamen Rahmen, `css/explore.css` die Navigation und `js/explore.js` die Auswahl, die räumliche Suche und die Kartendarstellung. Die Daten in `data/atlas/` werden nach Bedarf als lokale Skripte eingelesen. Im Ortsprofil wird beim ersten Treffer der gesamte Satz historischer Grenzen benötigt. `data/atlas-kontrolle.js` enthält die gültigen Stimmen für die Eingangsprüfung.
+
+Die Website läuft standardmäßig mit `europaLive: false`. Eine getrennte, optionale Edge Function namens `atlas-ergebnisse` kann die zusätzlichen Ergebnisse aus den Tabellen `registry.ea_*` lesen. Die neue Karte ruft nach Freigabe ganze Ergebnispakete ab und prüft Gebietskennungen und Stimmensummen. Bei Fehlern wechselt sie auf den mitgelieferten Stand. Im Menü „Wahlvergleich“ und „Ortsprofil“ kommen die Bundestagswahlkreise und alle Geometrien aus dem Paket. Der Import erweitert die bestehenden BT-Tabellen und den Katalog der alten Funktion nicht automatisch. Die Anleitung liegt beim privaten Importpaket.
+
+Für eine weitere Landes- oder Kommunalwahl zuerst den genauen Wahltermin, die Stimmenart, das abgegrenzte Gebiet, Briefwahlgruppen und die Kontrollsummen prüfen. Verhältnis- und Personenwahlen mit unterschiedlichen Stimmenzahlen pro Wähler brauchen eine eigene Definition des Nenners. Das Ortsprofil kann verschiedene Flächen am selben Punkt nebeneinander anzeigen. Eine Differenzkarte braucht eine gemeinsame räumliche Grundlage.
+
+### Quellen der Erweiterung
+
+- © Der Bundeswahlleiter / Die Bundeswahlleiterin, Wiesbaden, 2016, 2019 und 2024. [Endgültige Europawahlergebnisse](https://www.bundeswahlleiterin.de/europawahlen/2024/ergebnisse.html) und [Tabellen 1979–2024](https://www.bundeswahlleiterin.de/dam/jcr/41fa4c86-f716-46b9-9e6e-8f9402110557/ew_kerg.zip). Endgültige Stimmen, keine Vorwahlspalten.
+- Amt für Statistik Berlin-Brandenburg, [Berlin](https://www.statistik-berlin-brandenburg.de/wahlen-berlin-wahlbezirksergebnisse/) und [Brandenburg](https://www.statistik-berlin-brandenburg.de/wahlen-brandenburg-wahlbezirksergebnisse/).
+- Statistisches Landesamt des Freistaates Sachsen, [Europa 2024](https://www.wahlen.sachsen.de/europawahlen-2024-informationen-und-downloads.html), [Landtag 2024](https://www.wahlen.sachsen.de/landtagswahlen-2024-informationen-und-downloads.html) und [Bundestag 2025](https://www.wahlen.sachsen.de/bundestagswahl-2025-informationen-und-downloads.html).
+- © [BKG](https://www.bkg.bund.de/) (2026) [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), [Datenquellen](https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf). VG1000 für die Kreisumrisse 1999–2019 und VG250 für 2024. Stand jeweils 1. Januar des Wahljahres. [Geoportal Berlin, ALKIS-Bezirke](https://gdi.berlin.de/services/wfs/alkis_bezirke?service=WFS&request=GetCapabilities), dl-de/zero-2-0. Geometrien in WGS84 umgeformt, vereinfacht und für die gemeinsamen Gebiete vereinigt. Die Länder- und BT-Wahlkreisquellen stehen unten.
+- [Quelldateien mit Downloadadressen und SHA-256-Prüfsummen](./data/quellen.json)
+
+
+## Bundestagswahlen
+
+Die bisherige Hauptkarte zeigt die Ergebnisse von zehn Bundestagswahlen auf zwei räumlichen Ebenen. Wo hat eine Partei die meisten Stimmen erhalten? Wie hat sich ihr Anteil in einem Bundesland verändert? Wie verteilen sich die Mandate im gewählten Bundestag?
 
 Die Karte verwendet aggregierte Wahlergebnisse. Die Sitzgrafik zeigt die bundesweite Verteilung der Mandate nach der Wahl. Spätere Fraktionswechsel, Nachrücker und aktuelle Umfragen sind darin nicht enthalten.
 
-## Was bereits funktioniert
+## Bundestagskarte und bisheriges Register
 
 | Bereich | Umgesetzt | Derzeitige Grenze |
 | --- | --- | --- |
@@ -24,7 +99,7 @@ Die Karte verwendet aggregierte Wahlergebnisse. Die Sitzgrafik zeigt die bundesw
 
 Die Links oben führen zum veröffentlichten Projekt. Dieses Paket dokumentiert die überarbeitete Fassung. Sie erscheint dort erst nach dem Deployment.
 
-## Eine erste Analyse in zwei Minuten
+## Eine erste Bundestagsanalyse in zwei Minuten
 
 1. Öffne die Hauptkarte. Mit **Alle ablehnen** bleiben die Wahlergebnisse und die dunkle Länderübersicht verfügbar. Mit **Alle erlauben** startet die beschriftungsfreie Karte von terrestris und die Hauptkarte fragt Supabase ab.
 2. Wähle **2021**, **Zweitstimmen** und **Stärkste Partei**. Die Legende zählt die Wahlkreise pro stärkster Partei. Diese Zahl ist kein bundesweiter Stimmenanteil.
@@ -42,7 +117,7 @@ Die Hauptkarte startet bei den Zweitstimmen 2025 auf Wahlkreisebene. In der Einz
 Für die sechs aufeinanderfolgenden Paare ab 2002 stehen umgerechnete Wahlkreisdaten zur Verfügung. Hier haben Wahlkreise Vorrang. Bei den übrigen 39 Paaren wechselt die Karte automatisch zu Bundesländern. Die zuletzt selbst gewählte Ebene bleibt beim Wechsel zu einem geeigneten Paar erhalten. Die Länderwerte verwenden die Originalergebnisse des jeweiligen Jahres. Pro Land werden die Parteistimmen addiert und durch die Summe der gültigen Stimmen geteilt. So erhalten unterschiedlich große Wahlkreise das richtige Gewicht.
 
 
-## Wahl- und Gebietsstände
+## Wahl- und Gebietsstände der Bundestagskarte
 
 | Wahl | Datenstand im Projekt | Einzelkarte | Als Vorwahl |
 | --- | --- | --- | --- |
@@ -225,7 +300,7 @@ GitHub Pages stellt die Seite in jedem Fall bereit. Die Wahlkreissuche bleibt lo
 
 ## Installation und Prüfung
 
-Alle vier HTML-Dateien und die Ordner js, css, assets und data gehören zusammen ins gleiche Verzeichnis. Es gibt keinen Build-Schritt. Für einen lokalen Test im entpackten Ordner genügt Python 3.
+Alle fünf HTML-Dateien und die Ordner js, css, assets und data gehören zusammen ins gleiche Verzeichnis. Es gibt keinen Build-Schritt. Für einen lokalen Test im entpackten Ordner genügt Python 3.
 
 ```bash
 python -m http.server 8000 --bind 127.0.0.1
@@ -236,12 +311,13 @@ python -m http.server 8000 --bind 127.0.0.1
 | Datei | Inhalt |
 | --- | --- |
 | [index.html](./index.html) | Hauptkarte, Diagramme, Vergleiche, lokale Wahldaten |
+| [atlas.html](./atlas.html) | Europa, Landtag, Wahlvergleich und Ortsprofil |
 | [register.html](./register.html) | Dynamischer Datenkatalog und Wahlkarte |
 | [impressum.html](./impressum.html) | Betreiberkontakt und Kennzeichnung als Studienprojekt |
 | [datenschutz.html](./datenschutz.html) | Datenschutzhinweise und Widerruf, vor Veröffentlichung Betreiberangaben prüfen |
 | README.md | Diese Projektdokumentation |
 
-**Veröffentlichung.** Zuerst die Verantwortlichkeit und Anbieterangaben bestätigen. Dann alle vier HTML-Dateien und die vier Ordner im bestehenden Pages-Verzeichnis gemeinsam aktualisieren. Die früheren Dateien app.js, config.js und style.css im Stamm sind entfallen. Die neuen Dateien in js und css bleiben erforderlich. README.md im Repository-Stamm ablegen. Nach dem Deployment in einem neuen Browserprofil testen. Keine Datenbankpasswörter, Service-Role-Schlüssel, privaten Backups oder Rohdaten mit Zugangsdaten veröffentlichen.
+**Veröffentlichung.** Zuerst die Verantwortlichkeit und Anbieterangaben bestätigen. Dann alle fünf HTML-Dateien und die vier Ordner im bestehenden Pages-Verzeichnis gemeinsam aktualisieren. Die früheren Dateien app.js, config.js und style.css im Stamm sind entfallen. Die neuen Dateien in js und css bleiben erforderlich. README.md im Repository-Stamm ablegen. Nach dem Deployment in einem neuen Browserprofil testen. Keine Datenbankpasswörter, Service-Role-Schlüssel, privaten Backups oder Rohdaten mit Zugangsdaten veröffentlichen.
 
 **Browser-Cache** – Lokale Skripte und Stylesheets erhalten eine Versionskennung aus dem Dateiinhalt. Das separate Wartungsskript aktualisiert diese automatisch beim Erzeugen der Sitzdaten. Nach Änderungen nur an JavaScript oder CSS genügt `python3 ../sitze.py --nur-versionieren` aus dem Website-Hauptordner. Die geänderten HTML-Dateien mit hochladen. Bei einer alten HTML-Version im Browser nach dem Deployment einmal mit Strg + F5 neu laden.
 

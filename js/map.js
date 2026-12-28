@@ -59,7 +59,7 @@
     roster = [],
     results = {},
     version = 0;
-  let slider = false,
+  let slider = new URLSearchParams(location.search).get('vergleich') === '1',
     preferredLevel = 'districts';
   const isCompare = () => slider || mode === 'delta';
   const forcedStates = () => isCompare() && stored.byState;
@@ -212,7 +212,9 @@
         party +
         ' · ' +
         entries
-          .map((k) => names[k] + ' · Bund ' + statistics.reference(k) + ' · ' + signed(deviation(k, nr)))
+          .map(
+            (k) => names[k] + ' · Bund ' + statistics.reference(k) + ' · ' + signed(deviation(k, nr)),
+          )
           .join(' / ')
       );
     return '';
@@ -479,6 +481,11 @@
     }
     $('pairRow').hidden = !isCompare();
     $('years').hidden = isCompare();
+    for (const link of document.querySelectorAll('.sections a')) {
+      if (link.dataset.view === (isCompare() ? 'pair' : 'bt'))
+        link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
     $('compare').setAttribute('aria-checked', String(slider));
     $('levels').firstElementChild.disabled = forcedStates();
     $('levels').firstElementChild.title = forcedStates()

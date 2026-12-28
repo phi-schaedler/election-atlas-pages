@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-dns-prefetch-control" content="off" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Election Atlas · Wahlen im Vergleich</title>
+
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="stylesheet" href="assets/libraries/leaflet.css?v=337bfca5cabd" />
+    <link rel="stylesheet" href="css/index.css?v=f14c9173a2cc" />
+    <link rel="stylesheet" href="css/index-responsive.css?v=fded6cde1831" />
+    <link rel="stylesheet" href="css/style.css?v=2d32aa42e80e" />
+
+    <script defer src="js/cookies.js?v=34719b879eef"></script>
+    <script defer src="assets/libraries/leaflet.js?v=dc71f8a6880b"></script>
+    <script defer src="js/config.js?v=ecdb6e0586e0"></script>
+    <link rel="stylesheet" href="css/atlas.css?v=397ab8919632" />
+    <link rel="stylesheet" href="css/statistics.css?v=cf28300ed933" />
+    <script defer src="js/colors.js?v=7e4b722c315b"></script>
+    <script defer src="js/statistics.js?v=2dfb5d51cb5a"></script>
+    <script defer src="js/class-controls.js?v=ba3b1554652d"></script>
+    <script defer src="data/boundaries/europe.js?v=1f7940da6e21"></script>
+    <script defer src="data/boundaries/states-2002.js?v=8d635cc0de53"></script>
+    <script defer src="js/background.js?v=6bbc927f54e8"></script>
+    <script defer src="data/atlas-kontrolle.js?v=205d70fd293d"></script>
+    <script defer src="js/explore.js?v=0e30eb203ed6"></script>
+    <link rel="stylesheet" href="css/explore.css?v=bc90e8996d3d" />
+  </head>
+  <body class="explore">
+    <aside aria-label="Kartensteuerung">
+      <header>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1153bb" />
+          <path d="M6 22V10l7-3v12zm9-3V7l5 4v13zm7 5V11l4-2v13z" fill="#fff" />
+        </svg>
+        Election Atlas<button
+          id="info"
+          aria-label="Bedienhilfe und Quellen"
+          title="Bedienhilfe und Quellen"
+        >
+          i
+        </button>
+      </header>
+      <div class="ea-project">
+        <span>Dies ist ein Studienprojekt</span
+        ><button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button
+        ><a href="./impressum.html">Impressum</a><a href="./datenschutz.html">Datenschutz</a>
+      </div>
+      <nav class="sections" aria-label="Karten und Vergleiche">
+        <a href="./index.html" data-view="bt">Bundestag</a
+        ><a href="./atlas.html?view=eu" data-view="eu">Europawahl</a
+        ><a href="./atlas.html?view=region" data-view="region">Landtag</a
+        ><a href="./index.html?vergleich=1" data-view="pair">BT-Vergleich</a
+        ><a href="./atlas.html?view=compare" data-view="compare">Wahlvergleich</a
+        ><a href="./atlas.html?view=place" data-view="place">Ortsprofil</a>
+      </nav>
+
+      <div id="settings">
+        <h1 id="title">Wahlatlas</h1>
+        <div id="fields"></div>
+        <div id="note" role="status">Daten werden geladen …</div>
+        <div id="display" class="switch" hidden aria-label="Darstellung" role="group"></div>
+        <div id="partyRow" hidden>
+          <label for="party">Partei</label
+          ><select id="party"></select>
+        </div>
+        <div id="scaleRow" class="scale-box" hidden>
+          <label for="scale">Methode</label
+          ><select id="scale"></select>
+        </div>
+        <div id="pickRow" hidden>
+          <label for="pickArea" id="pickLabel">Gebiet</label
+          ><select id="pickArea"></select>
+        </div>
+        <div class="ea-layer">
+          <label for="ea-layer">Hintergrund</label
+          ><select id="ea-layer">
+            <option value="dark">Dunkel · terrestris</option>
+            <option value="osm">OpenStreetMap</option>
+            <option value="local">Dunkel · lokal</option></select
+          ><small id="ea-note" role="status"></small>
+        </div>
+      </div>
+      <section id="legend" aria-label="Legende und Ergebnisse"></section>
+      <footer>
+        <p id="delivery" role="status"></p>
+        <button id="sources">Quellen &amp; Hinweise</button> · <a href="./register.html">BT-Register</a>
+        <p>Studienprojekt · Amtliche Endergebnisse</p>
+      </footer>
+    </aside>
+    <main>
+      <div id="map" aria-label="Interaktive Wahlkarte"></div>
+      <div id="toolbar">
+        <button id="extent">Gesamtansicht</button><button id="details" hidden>Ergebnis</button
+        ><span id="maplabel"></span>
+      </div>
+      <div id="divider" hidden>
+        <div class="tags"><b>2021</b><b>2025</b></div>
+        <div id="grip" aria-hidden="true">‹ ›</div>
+        <input
+          id="swipe"
+          type="range"
+          min="0"
+          max="100"
+          value="50"
+          aria-label="Trennlinie zwischen den Wahlen verschieben"
+        />
+      </div>
+      <section id="chart" aria-label="Ergebnisse des Gebiets" hidden>
+        <div id="chartHead">
+          <button id="close" aria-label="Diagramm schließen">×</button>
+          <div id="kicker"></div>
+          <h2 id="districtName"></h2>
+          <p id="stats"></p>
+        </div>
+        <div id="bars"></div>
+      </section>
+    </main>
+    <dialog id="about" aria-labelledby="how">
+      <form method="dialog"><button class="dismiss">Schließen ×</button></form>
+      <h1 id="how">Wahlkarten lesen</h1>
+      <h2>Welche Stimmen werden verglichen?</h2>
+      <p>
+        Anteile beziehen sich auf alle gültigen Stimmen der jeweiligen Wahl. Bei der Bundestagswahl, der
+        Berliner Wiederholungswahl und der Landtagswahl in Brandenburg zählen hier Zweitstimmen, in
+        Sachsen Listenstimmen. Bei der Europawahl hat jede Person eine Stimme. Die Differenz ist B minus
+        A in Prozentpunkten. Wahlrecht, Beteiligung und Parteienangebot können sich unterscheiden.
+        Daraus lassen sich keine individuellen Wählerwanderungen ableiten.
+      </p>
+      <p>
+        Alle Karten verwenden vereinfachte Grenzen. Beim Ländervergleich gilt die Landeszugehörigkeit
+        der jeweiligen Wahl, dargestellt auf einheitlichen Umrissen. Bei älteren Wahlen sind kleinere
+        Gebietsänderungen möglich. 1979 bis 1989 liegen Ergebnisse für zehn westdeutsche Länder ohne
+        Berlin vor. Kreiswerte vor 1999 sind tabellarisch abrufbar. Die Bezirke Berlins, die 194
+        Gemeinden und Ämter Brandenburgs und die 365 sächsischen Vergleichsgebiete ermöglichen feinere
+        Vergleiche. In Brandenburg sind amtsangehörige Gemeinden zusammengefasst, damit die Briefwahl
+        enthalten ist. In Sachsen werden im Vergleich 86 Gemeinden in 33 Gruppen zusammengefasst. Die
+        Landtagskarte zeigt zusätzlich die 418 amtlichen Gemeindeergebnisse.
+      </p>
+      <p>
+        Eine graue Fläche steht für fehlende oder nicht vergleichbare Angaben. CDU und CSU bleiben
+        getrennt. PDS und Die Linke sind verknüpft. Die beiden grünen Listen von 1990 bleiben getrennt.
+        Die Detailansicht zeigt die für das Gebiet gemeldeten Stimmen.
+      </p>
+      <h2>Wie funktioniert das Ortsprofil?</h2>
+      <p>
+        Suche nach einer Gemeinde oder einem Berliner Bezirk. Die Karte setzt einen Punkt im größten
+        Teilgebiet der Gemeinde (Stand 01.01.2024). Bei geteilten Städten, kleinen Orten und Grenzlagen
+        den Punkt durch Klick genauer setzen. Die Zuordnung zu vereinfachten historischen Flächen ist
+        eine Orientierung. Bei uneindeutigen Treffern wird kein Ergebnis geschätzt.
+      </p>
+      <p>
+        Die Linien zeigen die Grenzen verschiedener Gebietstypen. Jede Zeile bezieht sich auf das
+        gesamte genannte Gebiet. Mit „Bundesland“ wechseln alle Zeilen auf die Landesebene. Bei den
+        Landtagswahlen stehen zunächst Berlin 2023, Brandenburg und Sachsen 2024 zur Verfügung.
+        Kommunalwahlen sind noch nicht enthalten.
+      </p>
+      <h2>Quellen und Bearbeitung</h2>
+      <ul>
+        <li>
+          © Der Bundeswahlleiter / Die Bundeswahlleiterin, Wiesbaden 2016, 2019 und 2024.
+          <a href="https://www.bundeswahlleiterin.de/europawahlen/2024/ergebnisse.html"
+            >Europawahlen 1979–2024</a
+          >
+          und
+          <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html"
+            >Bundestagswahlen</a
+          >.
+        </li>
+        <li>
+          Amt für Statistik Berlin-Brandenburg ·
+          <a href="https://www.statistik-berlin-brandenburg.de/wahlen-berlin-wahlbezirksergebnisse/"
+            >Berlin</a
+          >
+          und
+          <a
+            href="https://www.statistik-berlin-brandenburg.de/wahlen-brandenburg-wahlbezirksergebnisse/"
+            >Brandenburg</a
+          >.
+          <a href="https://www.wahlen.sachsen.de/landtagswahlen-2024-informationen-und-downloads.html"
+            >Sachsen · Landtag</a
+          >,
+          <a href="https://www.wahlen.sachsen.de/europawahlen-2024-informationen-und-downloads.html"
+            >Europa</a
+          >
+          und
+          <a href="https://www.wahlen.sachsen.de/bundestagswahl-2025-informationen-und-downloads.html"
+            >Bundestag</a
+          >
+          beim Statistischen Landesamt Sachsen.
+        </li>
+        <li>
+          © BKG (2026), VG1000 und VG250,
+          <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a> ·
+          <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf"
+            >Datenquellen</a
+          >. Grenzen vereinfacht, zusammengefasst und nach WGS84 übertragen. Ortsreferenzen aus
+          Gemeindeflächen abgeleitet. Berliner Bezirke aus
+          <a
+            href="https://gdi.berlin.de/services/wfs/alkis_bezirke?service=WFS&amp;request=GetCapabilities"
+            >Geoportal Berlin · ALKIS</a
+          >, dl-de/zero-2-0.
+        </li>
+        <li>
+          Wahlkreise 1990 und 1994 nach ZEIT ONLINE, bearbeitet,
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+          <a href="./index.html#quellen">Weitere Quellen und Lizenzen der Bundestagskarte</a>.
+        </li>
+      </ul>
+    </dialog>
+    <dialog id="ea-consent" aria-labelledby="ea-heading" aria-describedby="ea-lead">
+      <div class="ea-kicker">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="21"
+          height="21"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z" />
+          <path d="m8 12 3 3 5-6" /></svg
+        >Election Atlas · Datenschutz
+      </div>
+      <h2 id="ea-heading">Cookies und externe Dienste</h2>
+      <p id="ea-lead">
+        Die Hauptkarte funktioniert ohne Freigabe. Für das Register brauchst du Supabase.
+      </p>
+      <p id="ea-intent"></p>
+      <div class="ea-services">
+        <label
+          ><input id="ea-dark" type="checkbox" autocomplete="off" /><span
+            ><strong>Dunkelgraue Karte · terrestris</strong>Beschriftungsfreie Kacheln zum
+            Kartenausschnitt. Standard bei Freigabe.</span
+          ></label
+        >
+        <label
+          ><input id="ea-db" type="checkbox" autocomplete="off" /><span
+            ><strong>Live-Wahldaten · Supabase</strong>Das Register sendet auch die gewählte Partei und
+            lädt Ergebnisse sowie Grenzen.</span
+          ></label
+        >
+        <label
+          ><input id="ea-tiles" type="checkbox" autocomplete="off" /><span
+            ><strong>Hintergrundkarte · OpenStreetMap</strong>Alternative mit Ortsnamen und Straßen zum
+            Kartenausschnitt.</span
+          ></label
+        >
+      </div>
+      <p class="ea-fine">
+        GitHub hostet die Seite. Freigegebene Dienste erhalten IP-Adresse und Browserdaten. Verarbeitung
+        außerhalb der EU ist möglich. Du kannst deine Auswahl jederzeit unter „Cookie-Einstellungen“
+        ändern oder widerrufen.
+      </p>
+      <p class="ea-fine" id="ea-memory">
+        Ein Cookie speichert deine Auswahl für 30 Tage. Der Wahlatlas setzt keine Werbe- oder
+        Analyse-Cookies.
+      </p>
+      <details>
+        <summary>Weitere Informationen</summary>
+        <p>
+          GitHub Pages stellt die Website bereit. Dafür entsteht bereits beim Öffnen eine Verbindung zu
+          GitHub. Die Abfrage hier betrifft die drei optionalen Dienste. Suchbegriffe für Wahlkreise
+          bleiben in der Hauptkarte im Browser.
+        </p>
+        <p>
+          Das Cookie <code>ea_services_v2</code> enthält nur die drei Einstellungen. Auch eine Ablehnung
+          wird gespeichert. Sind Cookies gesperrt, gilt die Auswahl nur für die geöffnete Seite.
+        </p>
+        <p>
+          Datenschutzhinweise der Anbieter<br /><a
+            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          ·
+          <a
+            href="https://terrestris.de/datenschutzerklaerung/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >terrestris</a
+          >
+          ·
+          <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>
+          ·
+          <a
+            href="https://osmfoundation.org/wiki/Privacy_Policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            >OpenStreetMap</a
+          >
+        </p>
+      </details>
+      <div class="ea-actions">
+        <button type="button" id="ea-no">Alle ablehnen</button>
+        <button type="button" id="ea-yes">Alle erlauben</button>
+        <button type="button" id="ea-save">Auswahl speichern</button>
+      </div>
+      <div class="ea-links">
+        <a href="./datenschutz.html">Datenschutz</a> · <a href="./impressum.html">Impressum</a> ·
+        <a href="./index.html#quellen">Quellen</a>
+      </div>
+    </dialog>
+  </body>
+</html>

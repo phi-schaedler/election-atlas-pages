@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="css/statistics.css?v=cf28300ed933" />
     <script defer src="js/cookies.js?v=34719b879eef"></script>
     <script defer src="assets/libraries/leaflet.js?v=dc71f8a6880b"></script>
-    <script defer src="js/config.js?v=ec682258688a"></script>
+    <script defer src="js/config.js?v=ecdb6e0586e0"></script>
     <script defer src="js/colors.js?v=7e4b722c315b"></script>
     <script defer src="js/statistics.js?v=2dfb5d51cb5a"></script>
     <script defer src="js/class-controls.js?v=ba3b1554652d"></script>
@@ -23,6 +23,7 @@
     <script defer src="data/boundaries/europe.js?v=1f7940da6e21"></script>
     <script defer src="js/background.js?v=6bbc927f54e8"></script>
     <script defer src="js/register.js?v=b01b8cfa1fc2"></script>
+    <link rel="stylesheet" href="css/explore.css?v=bc90e8996d3d" />
   </head>
   <body>
     <div class="app-shell">
@@ -33,6 +34,14 @@
           ><button type="button" data-ea-open aria-haspopup="dialog">Cookie-Einstellungen</button
           ><a href="./impressum.html">Impressum</a><a href="./datenschutz.html">Datenschutz</a>
         </div>
+        <nav class="sections" aria-label="Karten und Vergleiche">
+          <a href="./index.html" data-view="bt">Bundestag</a
+          ><a href="./atlas.html?view=eu" data-view="eu">Europawahl</a
+          ><a href="./atlas.html?view=region" data-view="region">Landtag</a
+          ><a href="./index.html?vergleich=1" data-view="pair">BT-Vergleich</a
+          ><a href="./atlas.html?view=compare" data-view="compare">Wahlvergleich</a
+          ><a href="./atlas.html?view=place" data-view="place">Ortsprofil</a>
+        </nav>
         <h1 id="atlas-title">Wahlatlas</h1>
         <div class="ea-layer">
           <label for="ea-layer">Hintergrund</label
@@ -383,7 +392,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             >terrestris</a
           >
           ·
-          <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> ·
+          <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>
+          ·
           <a
             href="https://osmfoundation.org/wiki/Privacy_Policy"
             target="_blank"
