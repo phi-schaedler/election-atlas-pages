@@ -1109,7 +1109,7 @@
             'Bundestag ' + year,
             'Wahlkreis ' + nr,
             nr,
-            { ...t, name: r.name },
+            { ...t, name: r.name, firstPlace: Atlas.direct.lookup(year, nr, r.first), year },
             geo[nr],
             Atlas.wk.has(year) ? 'Zweitstimmen · Detailgrenzen' : 'Zweitstimmen',
           );
@@ -1199,10 +1199,17 @@
       b.dataset.index = i;
       const label = el('span');
       label.append(el('b', t.label), el('small', t.kind + ' · ' + t.r.name));
+      if (t.r.firstPlace) {
+        const w = t.r.firstPlace;
+        const line = el('small', 'Erststimmen · ' + Atlas.direct.label(w), 'wk-place');
+        line.style.setProperty('--wk-party', main(w.party));
+        label.append(line);
+      }
       if (t.r.note) label.append(el('small', 'Briefwahlhinweis im Ergebnis'));
       const k = $('party').value || t.r.winner;
       const share = el('strong', partyLabel(k, t.r));
       share.append(el('small', percent(value(t.r, k))));
+      if (t.r.firstPlace) share.append(el('small', 'Zweitstimmen'));
       b.append(label, share);
       legend.append(b);
     }
@@ -1271,6 +1278,9 @@
     drawPlace(recenter);
     const t = locationRows[i];
     card(t.r.name, [t.label, t.kind, t.extra].filter(Boolean).join(' · '), t.r);
+    if (t.r.firstPlace) {
+      $('bars').prepend(Atlas.direct.card(t.r.firstPlace, t.r.year), el('div', 'Zweitstimmen nach Partei', 'wk-other-vote'));
+    }
   }
   if (view === 'place') places().catch(fail);
   else setup();

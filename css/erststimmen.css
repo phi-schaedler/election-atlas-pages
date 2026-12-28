@@ -1,0 +1,73 @@
+/* Gleicher Aufbau in der Wahlkreiskarte, im Register und im Ortsprofil. */
+.wk-person {
+  margin: 8px 0 10px;
+  padding: 11px 12px;
+  border-inline-start: 4px solid var(--wk-party);
+  border-radius: 0 9px 9px 0;
+  background: #f0f5fb;
+  color: #142942;
+  font:
+    13px/1.42 system-ui,
+    sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.wk-heading {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.075em;
+  font-weight: 700;
+  color: #435c78;
+}
+.wk-name {
+  display: block;
+  font-size: 17px;
+  line-height: 1.28;
+  margin: 4px 0 2px;
+}
+.wk-result {
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.wk-mandate {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #21594a;
+  font-weight: 620;
+}
+.wk-special {
+  color: #81400a;
+}
+.wk-prior {
+  font-size: 12px;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid #ccdbea;
+  color: #425673;
+}
+.wk-other-vote {
+  color: #405572;
+  font-size: 12px;
+  margin: 12px 0 4px;
+  font-weight: 700;
+}
+.explore .placeEntry small.wk-place {
+  color: #153c69;
+  font-weight: 600;
+}
+.explore .placeEntry small.wk-place::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--wk-party);
+  margin-right: 5px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+/* Breite an Inhalt und Kartenfenster anpassen, auch am rechten Kartenrand. */
+#map .leaflet-tooltip {
+  width: max-content;
+  max-width: min(295px, 72vw);
+  overflow-wrap: anywhere;
+}

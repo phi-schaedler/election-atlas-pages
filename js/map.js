@@ -15,7 +15,9 @@
     b.onclick = () => jump(years[i]);
   });
   for (const id of ['from', 'to']) $(id).replaceChildren(...years.map((y) => new Option(y, y)));
-  let pair = Atlas.pairs.at(-1),
+  const params = new URLSearchParams(location.search);
+  const initialYear = years.includes(params.get('jahr')) ? params.get('jahr') : years.at(-1);
+  let pair = Atlas.pairs[Math.max(1, years.indexOf(initialYear))-1],
     stored;
   try {
     for (const item of Atlas.pairs) Atlas.series(item);
@@ -47,8 +49,8 @@
     if (cls) el.className = cls;
     return el;
   };
-  let year = 'new',
-    ballot = 'second',
+  let year = initialYear === years[0] ? 'old' : 'new',
+    ballot = params.get('stimme') === 'erste' ? 'first' : 'second',
     mode = 'winner',
     party = 'SPD',
     picked = null;
@@ -217,15 +219,21 @@
       );
     return '';
   }
+  // Der linke Vergleichswert liegt auf neueren Grenzen und hat keine eigene Person.
+  const showNames = () => ballot === 'first' && !states();
+  const person = (nr) => showNames() ? Atlas.direct.lookup(names[active()], nr, rawResults[active()]?.[nr]) : null;
   function tooltip(nr) {
-    const line = nr + ' · ' + keyFor(nr).name;
+    const w = person(nr);
+    const line = nr + ' · ' + keyFor(nr).name + (w
+      ? '\n' + names[active()] + ' · ' + Atlas.direct.label(w) + '\n' + Atlas.direct.status(w)
+      : '');
     if (partyMode() || mode === 'national')
       return [
         line,
         ...(slider ? ['prior', active()] : [active()]).map((k) => {
           const r = get(k, nr),
             p = partyMode() ? top(r) : party;
-          let value = names[k] + ' · ' + p + ' ' + percent(share(r, p));
+          let value = names[k] + (k === 'prior' && w ? ' (umgerechnet)' : '') + ' · ' + p + ' ' + percent(share(r, p));
           if (mode === 'lead') value += ' · Vorsprung ' + signed(lead(r));
           if (mode === 'national') value += ' · zum Bund ' + signed(deviation(k, nr));
           return value;
@@ -280,7 +288,7 @@
     }).addTo(map);
     side = L.geoJSON(list, { renderer: priorRenderer, interactive: false, smoothFactor: 0 });
     switchGeometry(isLand ? null : names[vintage], areas, side);
-    $('districts').replaceChildren(...ids.map((n) => new Option(n + ' · ' + keyFor(n).name)));
+
     $('search').value = '';
   }
   function outline(nr) {
@@ -385,6 +393,8 @@
       chooseParty,
       signed,
     });
+    const w = person(nr);
+    if (w) $('bars').prepend(Atlas.direct.card(w, names[active()], isCompare() ? names.old : ''));
     if (detail(nr)) $('stats').textContent += ' · ' + detail(nr);
   }
   function closeChart() {
@@ -402,12 +412,26 @@
     paths.get(nr).closeTooltip();
     $('search').value = nr + ' · ' + keyFor(nr).name;
   }
+  const searchKey = s => s.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+  function refreshSearch() {
+    const type = states() ? 'Bundesland' : 'Wahlkreis';
+    $('search').placeholder = showNames() ? 'Name, Wahlkreis, Nr.' : type + ' oder Nr.';
+    $('search').setAttribute('aria-label', showNames() ? 'Erstplatzierte, Wahlkreis oder Nummer suchen' : type + ' oder Nummer suchen');
+    $('districts').replaceChildren(...ids.map(n => {
+      const w = person(n);
+      return new Option(n + ' · ' + keyFor(n).name + (w ? ' · ' + w.name : ''));
+    }));
+  }
   function search() {
     const q = $('search').value.trim().toLowerCase();
     const code = q.match(/^(\d{1,3})(?:\s*·.*)?$/);
     let rows = code
       ? [code[1].padStart(vintage === 'states' ? 2 : 3, '0')].filter((n) => paths.has(n))
-      : ids.filter((n) => q && keyFor(n).name.toLowerCase().includes(q));
+      : ids.filter(n => q && (searchKey(keyFor(n).name).includes(searchKey(q)) || searchKey(person(n)?.name || '').includes(searchKey(q))));
+    if (!code && rows.length > 1 && showNames()) {
+      const exact = rows.filter(n => searchKey(person(n)?.name || '') === searchKey(q));
+      if (exact.length === 1) rows = exact;
+    }
     if (rows.length !== 1) {
       $('search').setCustomValidity(
         rows.length ? 'Bitte einen der Treffer auswählen.' : 'Kein passendes Gebiet.',
@@ -547,6 +571,7 @@
     });
     if (isCompare()) $('ticks').ariaLabel = 'Vergleich bis zum gewählten Jahr mit der vorherigen Wahl';
     else $('ticks').ariaLabel = 'Wahljahr auswählen';
+    refreshSearch();
     if (source) status(source, sourceState);
     options();
     legend();
@@ -668,6 +693,11 @@
   });
   applyBackground();
   load();
+  const initialWK = params.get('wk');
+  if (!isCompare() && /^\d{3}$/.test(initialWK) && paths.has(initialWK)) {
+    $('search').value = initialWK;
+    search();
+  }
   let timer;
   new ResizeObserver(() => {
     clearTimeout(timer);

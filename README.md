@@ -5,6 +5,28 @@
 
 [Hauptkarte](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/index.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
+## Erststimmensieger und Wahlkreismandate 1990–2025
+
+Wähle auf der Hauptkarte **Erststimmen** und **Wahlkreise**. Die Suche versteht Wahlkreisnummern, Gebiete und Namen des gewählten Jahrgangs. Der Klick auf eine Fläche öffnet über den Parteibalken das Ergebnis der erstplatzierten Person. Im Live-Register bleibt die eingefärbte Partei frei wählbar. Das Popup weist die Erstplatzierung getrennt aus.
+
+| Beispiel | Besonderheit |
+|---|---|
+| [Berlin-Treptow-Köpenick 2025](https://phi-schaedler.github.io/election-atlas-pages/?jahr=2025&stimme=erste&wk=083) | Gregor Gysi, Die Linke, 70.572 von 168.680 gültigen Erststimmen |
+| [Flensburg – Schleswig 2025](https://phi-schaedler.github.io/election-atlas-pages/?jahr=2025&stimme=erste&wk=001) | Petra Nicolaisen, CDU, Erststimmenmehrheit ohne Zweitstimmendeckung |
+| [Tübingen 2025](https://phi-schaedler.github.io/election-atlas-pages/?jahr=2025&stimme=erste&wk=290) | Christoph Naser, CDU, später am 27.05.2026 nachgerückt |
+| [Saarbrücken I 1990](https://phi-schaedler.github.io/election-atlas-pages/?jahr=1990&stimme=erste&wk=244) | Oskar Lafontaine, SPD, Mandat nicht angenommen |
+
+**Zeitvergleich.** Für denselben Ort in mehreren Jahren dient das [Ortsprofil](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place). Es ermittelt die Wahlkreisnummer pro Jahr durch Punkt-in-Polygon. Rechts stehen die Zweitstimmenanteile. Die zusätzliche Zeile nennt die Erstplatzierung der Erststimmen. Im Kartenvergleich ist die Vorwahl auf die späteren Grenzen umgerechnet. Daher erscheint dort nur der Name der neueren Wahl. Auf Landesebene gibt es keine einzelne siegreiche Person.
+
+**Stand und Datenumfang.** 3.077 Wahlkreisergebnisse von 1.256 Personen für alle zehn Bundestagswahlen seit 1990. In 3.053 Fällen traten die Gewählten das Wahlkreismandat zu Beginn der jeweiligen Wahlperiode an. Ein Mandat wurde nicht angenommen. 2025 blieben 23 Erstplatzierte bei der Wahl ohne Mandat. Zwei davon rückten im Mai 2026 nach. Der Atlas zeigt das Wahlergebnis mit ergänzendem Nachrückhinweis. Unterlegene Kandidaturen sind noch nicht erfasst.
+
+**Zuordnung und Kontrolle.** Grundlage sind die [MdB-Stammdaten des Deutschen Bundestags](https://www.bundestag.de/services/opendata) vom 01.12.2026. Zuordnung über Wahlperiode, Direktwahl, Wahlkreisnummer und Beginn der Mitgliedschaft. Die Kurzform des Namens folgt der Namenshistorie zum Beginn der Mitgliedschaft. Die Partei stammt aus den Erststimmen der damaligen Wahl. Die bestehende Anzeige vereinheitlicht die Schreibweisen von Die Linke. Geprüft werden das eindeutige Stimmenmaximum, die Partei, die Stimmen und die gültige Gesamtsumme. Die Darstellung bezieht sich auf das Endergebnis einschließlich der Nachwahl 2005 und der Berliner Teilwiederholung 2024.
+
+- [Statistisches Landesamt Saarland, 1990, S. 11](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/SLMonografie_derivate_00000783/SL_Vierteljahresheft_1990-03-vj_10-12.pdf) und [Verzeichnis zur 12. Wahlperiode](https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Deutschen_Bundestages_%2812._Wahlperiode%29) für den Sonderfall 244.
+- [Die Bundeswahlleiterin, Endergebnis 2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html), Datei `gesamtergebnis_02.xml`. Die 23 fehlenden Namen stammen aus der [Aufstellung des Bundestags](https://www.bundestag.de/dokumente/textarchiv/2025/kw09-wahlkreis-unbesetzt-1055568). Die Zweitstimmendeckung wurde mit dem Endergebnis abgeglichen. Die [Nachrückerliste](https://www.bundestag.de/abgeordnete/biografien/ausgeschiedene) belegt die beiden späteren Einzüge.
+
+**Technik.** Die privaten Tabellen `registry.persons`, `registry.candidacies` und `registry.mandates` verweisen auf die Ergebnisse von `registry.wm_votes`. Ein Jahrgang ist über [action=winners&year=2025](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas?action=winners&year=2025) erreichbar. Die Edge Function ergänzt bei Erststimmen das Objekt `winner` in den Originalen der Aktionen `atlas`, `originals` und `results`. Der Browser verarbeitet nur Name, Partei, Stimmen, gültige Stimmen, Mandatsstatus und gegebenenfalls das Datum des Nachrückens. `js/erststimmen.js` prüft die Angaben der Hauptkarte gegen die geladenen Stimmen. Die Hauptkarte kann auf die lokale Datei `data/erststimmen.js` zurückgreifen. Das Ortsprofil arbeitet für diese Zuordnung vollständig lokal. Die Suche verschickt weder Namen noch Koordinaten.
+
 ## Wahlkreisgrenzen ab 2009
 
 **In Berlin testen** — Wähle auf der Hauptkarte 2017 und klicke auf „Berlin“. Im Südosten ist der Ausläufer von Treptow-Köpenick sichtbar. Wechsle auf 2013 oder aktiviere den Schieberegler für 2013–2017. Beide Seiten des direkten Vergleichs nutzen die Wahlkreisgrenzen von 2017 und die dafür vorliegenden Vorwahlwerte. Die Einzelansicht 2013 verwendet ihren eigenen Gebietsstand.

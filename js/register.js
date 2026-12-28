@@ -106,13 +106,19 @@
     Atlas.histogram(legend, scale, [{ name: 'Gebiete', values: shares }], '%');
   }
 
-  function buildPopup(properties) {
+  function buildPopup(properties, selection) {
     const root = document.createElement('div');
     const heading = document.createElement('h3');
     heading.className = 'popup-title';
     heading.textContent = `${properties.wahlkreis_nr} · ${properties.wahlkreis_name}`;
     root.appendChild(heading);
 
+    if (selection.ballot === 'first' && selection.kind === 'BT' && Atlas.direct.valid(properties.winner)) {
+      root.append(Atlas.direct.card(properties.winner, selection.day.slice(0, 4)));
+      const subheading = document.createElement('strong');
+      subheading.textContent = 'Ausgewählte Partei';
+      root.append(subheading);
+    }
     const dl = document.createElement('dl');
     dl.className = 'popup-details';
     const rows = [
@@ -332,7 +338,7 @@
       smoothFactor: 0,
       style,
       onEachFeature(feature, polygon) {
-        polygon.bindPopup(() => buildPopup(feature.properties));
+        polygon.bindPopup(() => buildPopup(feature.properties, selection), { maxWidth: 315 });
         polygon.on({
           mouseover: () => polygon.setStyle({ weight: 2, color: '#213549' }),
           mouseout: () => polygon.setStyle(style(feature)),
