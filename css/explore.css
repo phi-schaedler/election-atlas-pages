@@ -465,3 +465,23 @@
   margin: 4px 0 14px;
   font-size: 11px;
 }
+
+.explore #fields label[hidden] {
+  display: none !important;
+}
+.explore .land-separator {
+  margin: 16px 0 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 650;
+  color: #465c77;
+}
+.explore #regionLevel {
+  width: 100%;
+  min-width: 0;
+}
+/* Neben der geöffneten Ergebniskarte keine Schwebetipps anderer Wahlgebiete einblenden. */
+.explore main:has(#timeline.wal-short):has(#chart:not([hidden])) .leaflet-tooltip-pane {
+  display: none;
+}
