@@ -148,5 +148,5 @@ Atlas.wk = (() => {
       refresh();
     };
   }
-  return { store, has, point, control };
+  return { store, has, point, control, decode };
 })();

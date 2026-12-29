@@ -66,11 +66,17 @@
   const forcedStates = () => isCompare() && stored.byState;
   const states = () => preferredLevel === 'states' || forcedStates();
   const active = () => (isCompare() ? 'new' : year);
-  const geoYear = () => (states() ? 'states' : active());
+  let gemeinde = null,
+    gemRequest = 0,
+    gemAbort,
+    gemKind = params.get('auszaehlung') === 'urne' ? 'urn' : 'total';
+  const canGem = () => !isCompare() && names[year] === '2025';
+  const municipal = () => preferredLevel === 'gemeinden' && canGem() && !!gemeinde;
+  const geoYear = () => (municipal() ? 'gem-' + gemeinde.kind : states() ? 'states' : active());
   const voteTitle = () => (ballot === 'second' ? 'Zweitstimmen' : 'Erststimmen');
   let names = { old: pair.split('-')[0], new: pair.split('-')[1], prior: pair.split('-')[0] };
   const title = () => (isCompare() ? names.old + ' und ' + names.new : names[year]);
-  const get = (set, nr) => results[set === 'states' ? active() : set]?.[nr];
+  const get = (set, nr) => results[set === 'states' || set.startsWith('gem-') ? active() : set]?.[nr];
   function share(b, p = party) {
     return b && Object.hasOwn(b.p, p) && b.valid > 0 ? (b.p[p] * 100) / b.valid : null;
   }
@@ -143,7 +149,11 @@
     fit(limits);
   };
   function keyFor(nr) {
-    return vintage === 'states' ? Atlas.states[nr] : stored[vintage][nr];
+    return vintage.startsWith('gem-')
+      ? gemeinde.meta[nr]
+      : vintage === 'states'
+        ? Atlas.states[nr]
+        : stored[vintage][nr];
   }
   const controls = Atlas.classControls($('scaleRow'), redraw);
   const leftControls = Atlas.classControls($('leftScaleRow'), redraw);
@@ -170,15 +180,17 @@
   // Gesamtanteil aus den historischen Originalstimmen, auch wenn die Karte umgerechnete Wahlkreise verwendet.
   function nationalShare(key) {
     const source = key === 'prior' ? 'old' : key;
-    const rows = Atlas.prepareRows(
-      rawResults[source],
-      stored[source],
-      names[source],
-      false,
-      isCompare(),
-      names,
-      isCompare(),
-    );
+    const rows = municipal()
+      ? results[active()]
+      : Atlas.prepareRows(
+          rawResults[source],
+          stored[source],
+          names[source],
+          false,
+          isCompare(),
+          names,
+          isCompare(),
+        );
     let sum = 0,
       total = 0,
       listed = false;
@@ -219,13 +231,13 @@
     return '';
   }
   // Der linke Vergleichswert liegt auf neueren Grenzen und hat keine eigene Person.
-  const showNames = () => ballot === 'first' && !states();
+  const showNames = () => ballot === 'first' && !states() && !municipal();
   const person = (nr) =>
     showNames() ? Atlas.direct.lookup(names[active()], nr, rawResults[active()]?.[nr]) : null;
   function tooltip(nr) {
     const w = person(nr);
     const line =
-      nr +
+      (keyFor(nr).label || nr) +
       ' · ' +
       keyFor(nr).name +
       (w ? '\n' + names[active()] + ' · ' + Atlas.direct.label(w) + '\n' + Atlas.direct.status(w) : '');
@@ -236,12 +248,7 @@
           const r = get(k, nr),
             p = partyMode() ? top(r) : party;
           let value =
-            names[k] +
-            (k === 'prior' && w ? ' (umgerechnet)' : '') +
-            ' · ' +
-            p +
-            ' ' +
-            percent(share(r, p));
+            names[k] + (k === 'prior' && w ? ' (umgerechnet)' : '') + ' · ' + p + ' ' + percent(share(r, p));
           if (mode === 'lead') value += ' · Vorsprung ' + signed(lead(r));
           if (mode === 'national') value += ' · zum Bund ' + signed(deviation(k, nr));
           return value;
@@ -271,8 +278,8 @@
     paths.clear();
     const geo = vintage === 'old' ? stored.historicGeo : stored.recentGeo;
     const isLand = vintage === 'states';
-    ids = Object.keys(isLand ? Atlas.states : stored[vintage]).sort();
-    const item = isLand ? 'Bundesland' : 'Wahlkreis';
+    ids = Object.keys(municipal() ? gemeinde.meta : isLand ? Atlas.states : stored[vintage]).sort();
+    const item = municipal() ? 'Gemeinde' : isLand ? 'Bundesland' : 'Wahlkreis';
     $('search').placeholder = item + ' oder Nr.';
     $('search').setAttribute('aria-label', item + ' oder Nummer suchen');
     $('go').setAttribute('aria-label', item + ' anzeigen');
@@ -281,11 +288,11 @@
       type: 'Feature',
       id,
       properties: {},
-      geometry: isLand ? Atlas.states[id].geometry : geo[id],
+      geometry: municipal() ? gemeinde.meta[id].geometry : isLand ? Atlas.states[id].geometry : geo[id],
     }));
     areas = L.geoJSON(list, {
       renderer: baseRenderer,
-      smoothFactor: 0,
+      smoothFactor: municipal() ? 0.45 : 0,
       onEachFeature(f, l) {
         paths.set(f.id, l);
         l.bindTooltip(() => asText('div', tooltip(f.id)), { sticky: true, opacity: 1 });
@@ -294,14 +301,23 @@
         l.on('mouseout', () => l.setStyle(outline(f.id)));
       },
     }).addTo(map);
-    side = L.geoJSON(list, { renderer: priorRenderer, interactive: false, smoothFactor: 0 });
-    switchGeometry(isLand ? null : names[vintage], areas, side);
+    side = L.geoJSON(municipal() ? [] : list, {
+      renderer: priorRenderer,
+      interactive: false,
+      smoothFactor: 0,
+    });
+    switchGeometry(isLand || municipal() ? null : names[vintage], areas, side);
 
     $('search').value = '';
   }
   function outline(nr) {
-    return nr === picked ? { weight: 2.6, color: '#0f2c48' } : { weight: 0.85, color: '#fff' };
+    return nr === picked
+      ? { weight: 2.6, color: '#0f2c48' }
+      : { weight: municipal() ? (map.getZoom() < 7 ? 0.21 : 0.68) : 0.85, color: '#fff' };
   }
+  map.on('zoomend', () => {
+    if (municipal() && areas) areas.eachLayer((l) => l.setStyle(outline(l.feature.id)));
+  });
   function style(nr, before) {
     let fill;
     const row = get(before ? 'prior' : vintage, nr);
@@ -401,6 +417,7 @@
       chooseParty,
       signed,
     });
+    if (municipal()) Atlas.gem.explain($('bars'), keyFor(nr), gemeinde.kind, get(vintage, nr));
     const w = person(nr);
     if (w) $('bars').prepend(Atlas.direct.card(w, names[active()], isCompare() ? names.old : ''));
     if (detail(nr)) $('stats').textContent += ' · ' + detail(nr);
@@ -412,13 +429,18 @@
     if (areas) paint();
   }
   $('close').onclick = closeChart;
-  function select(nr) {
+  function select(nr, matchName) {
     picked = nr;
     paint();
     chart(nr);
+    if (matchName && municipal() && keyFor(nr).members.length > 1) {
+      $('districtName').textContent = matchName + ' und ' + (keyFor(nr).members.length - 1) + ' weitere Orte';
+      if (keyFor(nr).members.length === 2) $('districtName').textContent = keyFor(nr).name;
+    }
     $('chart').scrollTop = 0;
     paths.get(nr).closeTooltip();
-    $('search').value = nr + ' · ' + keyFor(nr).name;
+    $('search').value =
+      municipal() && keyFor(nr).members.length > 1 ? keyFor(nr).name : nr + ' · ' + keyFor(nr).name;
   }
   const searchKey = (s) =>
     s
@@ -426,7 +448,24 @@
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/ß/g, 'ss');
+  function gemMatches(q) {
+    const query = searchKey(q.split(' · ')[0].trim());
+    if (!query) return [];
+    return gemeinde.search
+      .filter(([a, n]) => a.startsWith(query) || searchKey(n).includes(query))
+      .sort(
+        (a, b) =>
+          Number(searchKey(b[1]) === query) - Number(searchKey(a[1]) === query) ||
+          a[1].localeCompare(b[1], 'de'),
+      );
+  }
   function refreshSearch() {
+    if (municipal()) {
+      $('search').placeholder = 'Gemeinde oder AGS';
+      $('search').setAttribute('aria-label', 'Gemeinde oder Gemeindeschlüssel suchen');
+      $('districts').replaceChildren();
+      return;
+    }
     const type = states() ? 'Bundesland' : 'Wahlkreis';
     $('search').placeholder = showNames() ? 'Name, Wahlkreis, Nr.' : type + ' oder Nr.';
     $('search').setAttribute(
@@ -442,15 +481,24 @@
   }
   function search() {
     const q = $('search').value.trim().toLowerCase();
-    const code = q.match(/^(\d{1,3})(?:\s*·.*)?$/);
-    let rows = code
-      ? [code[1].padStart(vintage === 'states' ? 2 : 3, '0')].filter((n) => paths.has(n))
-      : ids.filter(
-          (n) =>
-            q &&
-            (searchKey(keyFor(n).name).includes(searchKey(q)) ||
-              searchKey(person(n)?.name || '').includes(searchKey(q))),
-        );
+    const match = q.match(/^(\d{8})(?:\s*·.*)?$/);
+    const code = municipal() ? match : q.match(/^(\d{1,3})(?:\s*·.*)?$/);
+    let rows, matchName;
+    if (municipal()) {
+      const hits = gemMatches(q),
+        exact = hits.filter(([a, n]) => a === q.split(' · ')[0] || searchKey(n) === searchKey(q));
+      const matches = exact.length ? exact : hits;
+      rows = matches.map((r) => r[2]);
+      matchName = matches[0]?.[1];
+    } else
+      rows = code
+        ? [code[1].padStart(vintage === 'states' ? 2 : 3, '0')].filter((n) => paths.has(n))
+        : ids.filter(
+            (n) =>
+              q &&
+              (searchKey(keyFor(n).name).includes(searchKey(q)) ||
+                searchKey(person(n)?.name || '').includes(searchKey(q))),
+          );
     if (!code && rows.length > 1 && showNames()) {
       const exact = rows.filter((n) => searchKey(person(n)?.name || '') === searchKey(q));
       if (exact.length === 1) rows = exact;
@@ -463,7 +511,7 @@
       return;
     }
     const nr = rows[0];
-    select(nr);
+    select(nr, matchName);
     const wide = window.innerWidth > 760;
     map.fitBounds(paths.get(nr).getBounds(), {
       maxZoom: 12,
@@ -476,6 +524,17 @@
   }
   $('search').oninput = () => {
     $('search').setCustomValidity('');
+    if (municipal()) {
+      const q = $('search').value;
+      if (/^\d{8} · /.test(q)) search();
+      else
+        $('districts').replaceChildren(
+          ...gemMatches(q)
+            .slice(0, 40)
+            .map(([a, n]) => new Option(a + ' · ' + n)),
+        );
+      return;
+    }
     if (/^\d{2,3} · /.test($('search').value)) search();
   };
   $('search').onkeydown = (e) => {
@@ -486,6 +545,10 @@
     if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeChart();
   });
   function redraw() {
+    $('gemButton').hidden = !canGem();
+    if (!canGem() && preferredLevel === 'gemeinden') preferredLevel = 'districts';
+    $('gemKind').hidden = !municipal();
+    if (!canGem()) $('gemMessage').hidden = true;
     const next = geoYear(),
       initial = !areas;
     // Nur Originalzahlen auf Landesebene. Auf Wahlkreisebene liegt die Vorwahl auf den neueren Grenzen.
@@ -500,7 +563,7 @@
         isCompare() && !partyMode(),
       );
     results = {};
-    results[active()] = normalize(active(), stored[active()], names[active()]);
+    results[active()] = municipal() ? gemeinde.rows : normalize(active(), stored[active()], names[active()]);
     if (isCompare())
       results.prior = states()
         ? normalize('old', stored.old, names.old)
@@ -514,7 +577,8 @@
     for (const [id, value] of [
       ['modes', mode],
       ['ballots', ballot],
-      ['levels', states() ? 'states' : 'districts'],
+      ['gemKind', gemKind],
+      ['levels', municipal() ? 'gemeinden' : states() ? 'states' : 'districts'],
     ]) {
       for (const b of $(id).children) b.setAttribute('aria-pressed', String(b.dataset.val === value));
     }
@@ -544,6 +608,11 @@
       if (pair.includes('2021')) note += ' · inkl. Teilwiederholung in Berlin';
       if (pair.includes('2005')) note += ' · inkl. Nachwahl Dresden I';
     } else if (states()) note = note.split(' · ')[0] + ' · 16 Bundesländer';
+    if (municipal())
+      note =
+        gemeinde.kind === 'total'
+          ? '2025 · 572 Gebiete mit gemeinsamer Auszählung. Orte per Klick anzeigen.'
+          : '2025 · Nur Urnen- und Sonderwahl. 93 Gebiete gemeinsam ausgezählt.';
     $('subtitle').textContent = note;
     $('partyRow').hidden = partyMode();
     $('scaleRow').hidden = mode === 'winner';
@@ -565,7 +634,8 @@
       national: 'Abstand zum Bund',
       delta: 'Gewinn / Verlust',
     }[mode];
-    $('caption').textContent = caption + ' · ' + (states() ? 'Bundesländer' : 'Wahlkreise');
+    $('caption').textContent =
+      caption + ' · ' + (municipal() ? 'Gemeinden' : states() ? 'Bundesländer' : 'Wahlkreise');
     $('earlier').disabled = position === 0;
     $('later').disabled = position === years.length - 1;
     ticks.forEach((el, i) => {
@@ -603,6 +673,7 @@
   // Die Zeitleiste gehört nur zur Einzelkarte. Im Rechner gilt Von/Bis.
   function jump(x) {
     if (!years.includes(x) || isCompare()) return;
+    if (x !== names[year]) cancelGem();
     const index = Math.max(1, years.indexOf(x));
     changePair(Atlas.pairs[index - 1], x);
   }
@@ -613,20 +684,79 @@
       b = $('to').value;
     if (a < b) changePair(a + '-' + b, b);
   };
+  // Langsame Antworten nach Wechsel des Jahres, der Ebene oder der Einwilligung verwerfen.
+  function cancelGem() {
+    gemRequest++;
+    gemAbort?.abort();
+    $('gemMessage').hidden = true;
+  }
+  async function loadGem(kind, requestedBallot) {
+    if (!canGem()) return;
+    cancelGem();
+    const ticket = gemRequest,
+      message = $('gemMessage');
+    message.textContent = 'Gemeinden werden geladen …';
+    message.hidden = false;
+    const valid = () => ticket === gemRequest && canGem();
+    let data;
+    try {
+      data = await Atlas.gem.local(kind, requestedBallot);
+    } catch (e) {
+      if (valid()) message.textContent = 'Laden fehlgeschlagen. Bitte Gemeinden erneut wählen.';
+      return;
+    }
+    if (!valid()) return;
+    const changed = ballot !== requestedBallot;
+    ballot = requestedBallot;
+    preferredLevel = 'gemeinden';
+    gemKind = kind;
+    gemeinde = { ...data, status: 'Lokaler Datenstand', style: 'local' };
+    message.hidden = true;
+    const online = !file && eaChoice.db();
+    if (online) {
+      gemeinde.status = 'Supabase wird geprüft …';
+      gemeinde.style = 'loading';
+    }
+    if (changed) load();
+    else redraw();
+    if (!online) return;
+    const ctrl = (gemAbort = new AbortController());
+    const timer = setTimeout(() => ctrl.abort(), 22000);
+    try {
+      const result = await Atlas.gem.live(data, ctrl.signal);
+      if (!valid()) return;
+      gemeinde = { ...result, status: 'Supabase', style: 'live' };
+      results[active()] = gemeinde.rows;
+    } catch (e) {
+      if (!valid()) return;
+      gemeinde.status = 'Lokale Daten · Live-Prüfung fehlgeschlagen';
+      gemeinde.style = 'fallback';
+    } finally {
+      clearTimeout(timer);
+    }
+    status(source, sourceState);
+  }
+  bindGroup('gemKind', (kind) => loadGem(kind, ballot));
   bindGroup('levels', (level) => {
+    if (level === 'gemeinden') return loadGem(gemKind, ballot);
+    cancelGem();
     preferredLevel = level;
     redraw();
   });
   bindGroup('modes', (x) => {
+    if (x === 'delta') cancelGem();
     mode = x;
     redraw();
   });
   $('compare').onclick = () => {
+    cancelGem();
     slider = !slider;
     redraw();
   };
   $('seats').onclick = () => Atlas.openSeats(isCompare() ? [names.old, names.new] : [names[year]]);
   bindGroup('ballots', (x) => {
+    if (municipal()) return loadGem(gemKind, x);
+    cancelGem();
     ballot = x;
     load();
   });
@@ -637,25 +767,35 @@
   function status(text, state) {
     source = text;
     sourceState = state;
+    if (municipal()) {
+      $('status').textContent = gemeinde.status + ' · ' + number(ids.length) + ' Gebiete';
+      $('status').className = gemeinde.style;
+      $('status').title = '';
+      $('retry').hidden = gemeinde.style !== 'fallback';
+      return;
+    }
     $('status').textContent =
       text + ' · ' + ids.length + (vintage === 'states' ? ' Bundesländer' : ' Wahlkreise');
     $('status').title = '';
     $('status').className = state;
     $('retry').hidden = state !== 'fallback';
   }
+  function loadOriginal() {
+    rawResults = {};
+    for (const key of stored.byState ? ['old', 'new'] : ['old', 'new', 'prior']) {
+      rawResults[key] = Object.fromEntries(
+        Object.entries(stored[key]).map(([n, d]) => [
+          n,
+          { ...d[ballot], voters: d.voters, eligible: d.eligible },
+        ]),
+      );
+    }
+  }
   async function load() {
     // Die lokale Fassung ist sofort verfügbar. Eine veraltete Antwort wird ignoriert.
     const seq = ++version;
     pending?.abort();
-    rawResults = {};
-    for (const key of stored.byState ? ['old', 'new'] : ['old', 'new', 'prior']) {
-      rawResults[key] = Object.fromEntries(
-        Object.keys(stored[key]).map((n) => {
-          const d = stored[key][n];
-          return [n, { ...d[ballot], voters: d.voters, eligible: d.eligible }];
-        }),
-      );
-    }
+    loadOriginal();
     redraw();
     $('registry').hidden = !eaChoice.db();
     if (file || !eaChoice.db()) {
@@ -682,14 +822,16 @@
       clearTimeout(timer);
     }
   }
-  $('retry').onclick = load;
+  $('retry').onclick = () => (municipal() ? loadGem(gemKind, ballot) : load());
   window.addEventListener('ea-choice', (event) => {
     changeBackground(event);
+    if (municipal()) loadGem(gemKind, ballot);
     if ((event.detail[0] === '1') !== eaChoice.db()) load();
     else redraw();
   });
   applyBackground();
   load();
+  if (params.get('ebene') === 'gemeinden' && canGem()) loadGem(gemKind, ballot);
   const initialWK = params.get('wk');
   if (!isCompare() && /^\d{3}$/.test(initialWK) && paths.has(initialWK)) {
     $('search').value = initialWK;

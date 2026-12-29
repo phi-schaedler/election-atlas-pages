@@ -480,3 +480,22 @@
     font-size: 11px;
   }
 }
+
+/* Nur im Einzeljahr 2025 sind drei Ebenen verfügbar. */
+#levels:has(#gemButton:not([hidden])) {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 2px;
+}
+#levels:has(#gemButton:not([hidden])) button { font-size: 12px; }
+#gemKind, #gemMessage { grid-column: 1 / -1; }
+#gemKind[hidden], #gemButton[hidden] {display:none}
+#gemMessage, .gemNote, #bars details {
+  background: #eaf3fa;
+  color: #224760;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 6px 0;
+}
+#bars details summary {cursor:pointer;font-weight:650}

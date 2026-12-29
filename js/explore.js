@@ -74,8 +74,7 @@
   function checkDelivery(key, values) {
     const groups = key.startsWith('ew') ? { [key]: values } : values;
     const expected = packageTotals[key];
-    if (!groups || Object.keys(groups).length !== Object.keys(expected).length)
-      throw Error('Fehlende Wahl');
+    if (!groups || Object.keys(groups).length !== Object.keys(expected).length) throw Error('Fehlende Wahl');
     for (const [group, totals] of Object.entries(expected)) {
       const incoming = groups[group];
       if (!incoming || Object.keys(incoming).length !== Object.keys(totals).length)
@@ -728,8 +727,7 @@
       : mode === 'delta'
         ? short(keys[1]) + ' − ' + short(keys[0])
         : title;
-    if (paired)
-      document.querySelectorAll('.tags b').forEach((tag, i) => (tag.textContent = short(keys[i])));
+    if (paired) document.querySelectorAll('.tags b').forEach((tag, i) => (tag.textContent = short(keys[i])));
     const calc = (i, id) => (mode === 'delta' ? delta(sets[0][id], sets[1][id], p) : value(sets[i][id], p));
     const series = (paired ? [0, 1] : [0]).map((i) => ({
       name: short(keys[i]),
@@ -803,11 +801,7 @@
         'p',
         unit +
           ' · ' +
-          (paired
-            ? keys.map(short).join(' / ')
-            : mode === 'delta'
-              ? 'Rot = niedriger, Grün = höher'
-              : title),
+          (paired ? keys.map(short).join(' / ') : mode === 'delta' ? 'Rot = niedriger, Grün = höher' : title),
       ),
     );
     if (win) {
@@ -818,9 +812,7 @@
           (counts[key] ??= [0, 0])[i]++;
         }),
       );
-      for (const [k, nums] of Object.entries(counts).sort(
-        (a, b) => b[1][0] + b[1][1] - a[1][0] - a[1][1],
-      )) {
+      for (const [k, nums] of Object.entries(counts).sort((a, b) => b[1][0] + b[1][1] - a[1][0] - a[1][1])) {
         const row = button(
           '',
           () => {
@@ -840,9 +832,7 @@
     } else {
       Atlas.histogram(legend, scale, series, mode === 'delta' ? 'Prozentpunkte' : 'Prozent');
       if (!series.some((s) => s.values.some(Number.isFinite)))
-        legend.append(
-          el('p', 'Keine gemeinsamen Werte für diese Partei. Bitte eine andere Partei wählen.'),
-        );
+        legend.append(el('p', 'Keine gemeinsamen Werte für diese Partei. Bitte eine andere Partei wählen.'));
     }
     legend.append(
       el(
@@ -908,7 +898,7 @@
       .replace(/ß/g, 'ss')
       .replace(/[^a-z0-9]+/g, ' ')
       .trim();
-  const category = { Regional: '#ed833a', Bundestag: '#3183eb', Europawahl: '#0bb39a' };
+  const category = { Gemeinde: '#14766b', Regional: '#ed833a', Bundestag: '#3183eb', Europawahl: '#0bb39a' };
   let asLand = false,
     lastPoint = null;
   let chosen = 0,
@@ -1000,9 +990,7 @@
       ...Atlas.years.map((y) => load('results/' + y)),
       ...Atlas.years.filter((y) => !Atlas.wk.has(y)).map((y) => load('boundaries/' + y)),
       ...euYears.filter((y) => +y >= 1999).flatMap((y) => [extra('ew' + y), extra('kreise' + y)]),
-      ...['europa', 'regional', 'bezirke', 'bb', 'gemeinden14', 'zuordnung', 'sn', 'snzuordnung'].map(
-        extra,
-      ),
+      ...['europa', 'regional', 'bezirke', 'bb', 'gemeinden14', 'zuordnung', 'sn', 'snzuordnung'].map(extra),
     ]));
   }
   async function locate(x, y, name, ags, hint = '') {
@@ -1100,6 +1088,44 @@
             add('Regional', label, areaKind, localId, localResult, data[geo][localId], ballot);
           }
         }
+        // Nur lokale Deutschland-Daten verwenden, keine Standortangaben an Supabase.
+        try {
+          const g = await Atlas.gem.local('total', 'second');
+          if (id !== version) return;
+          const a = g.index[ags] ? ags : hit(Atlas.gem.shapes, x, y, true);
+          const code = g.index[a];
+          if (code) {
+            const m = g.meta[code],
+              r = normalize(g.rows[code], m.land);
+            const note =
+              m.members.length > 1
+                ? 'Gemeinsam ausgezählt für ' + m.places + '. Kein Einzelwert.'
+                : r.voters > r.eligible
+                  ? 'Wählende übersteigen die Zahl der Wahlberechtigten. Beteiligung unklar.'
+                  : '';
+            // Bereits vorhandene regionale Darstellungen derselben Auszählung nicht doppelt aufführen.
+            const duplicate = locationRows.findIndex(
+              (t) =>
+                t.group === 'Regional' &&
+                t.label === 'Bundestagswahl 2025' &&
+                t.kind !== 'Bezirk' &&
+                t.r.valid === r.valid &&
+                Object.keys(r.p).every((k) => (t.r.p[k] ?? 0) === r.p[k]),
+            );
+            if (duplicate >= 0) locationRows.splice(duplicate, 1);
+            add(
+              'Gemeinde',
+              'Bundestag 2025',
+              m.members.length > 1 ? 'Gemeinsames Gebiet' : 'Einzelgebiet',
+              code,
+              { ...r, name: m.name, note, eligible: r.voters > r.eligible ? null : r.eligible },
+              m.geometry,
+              'Zweitstimmen mit Briefwahl · vereinfachte Grenzen',
+            );
+          }
+        } catch {
+          missingDetails.push('Gemeinden 2025');
+        }
         for (const year of [...Atlas.years].reverse()) {
           const geo = byYear[year];
           if (!geo) continue;
@@ -1163,9 +1189,7 @@
         $('note').textContent += ' Detailgrenzen fehlen für ' + missingDetails.sort().join(', ') + '.';
       if (bt < Atlas.years.length)
         $('note').textContent +=
-          ' Bei ' +
-          (Atlas.years.length - bt) +
-          ' Bundestagswahlen ist kein Wahlkreis eindeutig zugeordnet.';
+          ' Bei ' + (Atlas.years.length - bt) + ' Bundestagswahlen ist kein Wahlkreis eindeutig zugeordnet.';
       if (
         !asLand &&
         locationRows.some(
@@ -1213,7 +1237,7 @@
         line.style.setProperty('--wk-party', main(w.party));
         label.append(line);
       }
-      if (t.r.note) label.append(el('small', 'Briefwahlhinweis im Ergebnis'));
+      if (t.r.note) label.append(el('small', 'Hinweis zur Auszählung im Ergebnis'));
       const k = $('party').value || t.r.winner;
       const share = el('strong', partyLabel(k, t.r));
       share.append(el('small', percent(value(t.r, k))));

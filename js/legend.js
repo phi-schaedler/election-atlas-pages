@@ -26,9 +26,12 @@ Atlas.legend = function ({
   const heading = (text) => root.append(asText('h2', text));
   const note = (text) => root.append(asText('p', text));
   const groups = slider ? ['prior', active()] : [active()];
-  const series = (fn) =>
-    groups.map((key) => ({ name: names[key], values: ids.map((nr) => fn(key, nr)) }));
-  const level = vintage === 'states' ? 'Bundesländer' : 'Wahlkreise';
+  const series = (fn) => groups.map((key) => ({ name: names[key], values: ids.map((nr) => fn(key, nr)) }));
+  const level = vintage.startsWith('gem-')
+    ? 'Auszählungsgebiete'
+    : vintage === 'states'
+      ? 'Bundesländer'
+      : 'Wahlkreise';
   let scale = null;
   if (mode === 'winner' || mode === 'lead') {
     const byYear = groups.map((key) => {
@@ -119,9 +122,7 @@ Atlas.legend = function ({
     controls(mode, scale);
     heading(party + ' · ' + voteTitle());
     if (national) {
-      note(
-        'Bundesergebnis · ' + groups.map((k) => names[k] + ' ' + statistics.reference(k)).join('  /  '),
-      );
+      note('Bundesergebnis · ' + groups.map((k) => names[k] + ' ' + statistics.reference(k)).join('  /  '));
       note('Rot zeigt Werte unter dem Bundesergebnis, Grün darüber. Δ in Prozentpunkten.');
     } else if (slider) note('Gemeinsame Grenzen für beide Wahljahre.');
     Atlas.histogram(root, scale, sets, national ? 'Pp.' : '%');

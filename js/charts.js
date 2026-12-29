@@ -27,17 +27,22 @@ Atlas.chart = function (
     prior = isCompare() ? get('prior', nr) : null;
   $('chart').hidden = false;
   $('kicker').textContent =
-    title() + ' · ' + voteTitle() + (nr.length === 2 ? ' · Land ' : ' · WK ') + nr;
+    title() +
+    ' · ' +
+    voteTitle() +
+    (row.label ? ' · ' + row.label : (nr.length === 2 ? ' · Land ' : ' · WK ') + nr);
   $('districtName').textContent = row.name;
   $('stats').textContent = prior
     ? 'Anteil ' + names.old + ' → ' + names.new + ' · Differenz in Prozentpunkten'
-    : number(b.valid) + ' gültig · Beteiligung ' + percent((100 * b.voters) / b.eligible);
+    : number(b.valid) +
+      ' gültig' +
+      (row.label && (vintage === 'gem-urn' || b.voters > b.eligible)
+        ? ''
+        : ' · Beteiligung ' + percent((100 * b.voters) / b.eligible));
   const el = $('bars');
   el.replaceChildren();
   const listedParties = [...new Set([...Object.keys(b.p), ...Object.keys(prior?.p || {})])];
-  listedParties.sort(
-    (p, q) => (b.p[q] ?? -1) - (b.p[p] ?? -1) || (prior?.p[q] ?? 0) - (prior?.p[p] ?? 0),
-  );
+  listedParties.sort((p, q) => (b.p[q] ?? -1) - (b.p[p] ?? -1) || (prior?.p[q] ?? 0) - (prior?.p[p] ?? 0));
   const others = [...new Set([...Object.keys(b.other), ...Object.keys(prior?.other || {})])];
   if (prior && names.old === '1990' && !['winner', 'lead'].includes(mode))
     el.append(
@@ -62,10 +67,7 @@ Atlas.chart = function (
       line.onclick = () => chooseParty(p);
       line.title = p + ' auf der Karte anzeigen';
     }
-    line.append(
-      asText('b', p),
-      asText('span', prior ? percent(old) + ' → ' + percent(now) : percent(now)),
-    );
+    line.append(asText('b', p), asText('span', prior ? percent(old) + ' → ' + percent(now) : percent(now)));
     const track = (v, opacity) => {
       if (v == null) return;
       const t = asText('div', '', 'track'),

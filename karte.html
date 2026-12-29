@@ -18,8 +18,9 @@
     <script defer src="js/cookies.js?v=c77d1526ca6b"></script>
     <script defer src="assets/libraries/leaflet.js?v=dc71f8a6880b"></script>
     <script defer src="js/config.js?v=855a067d9f64"></script>
-    <script defer src="js/wahlkreise.js?v=9b06d93a97ee"></script>
-    <link rel="stylesheet" href="css/atlas.css?v=397ab8919632" />
+    <script defer src="js/gemeinden.js?v=50cb9cd9d5a2"></script>
+    <script defer src="js/wahlkreise.js?v=fd695c905211"></script>
+    <link rel="stylesheet" href="css/atlas.css?v=3f6e99f41dc9" />
     <link rel="stylesheet" href="css/statistics.css?v=cf28300ed933" />
     <script defer src="data/sitze.js?v=4910e6c84ec3"></script>
     <script defer src="js/parliament.js?v=380a94f73242"></script>
@@ -60,9 +61,9 @@
     <script defer src="data/results/2025.js?v=91b2d1b4993e"></script>
     <script defer src="data/boundaries/2025.js?v=e29261fcd698"></script>
     <script defer src="js/elections.js?v=e7e08e705e47"></script>
-    <script defer src="js/legend.js?v=70a40393aa42"></script>
-    <script defer src="js/charts.js?v=87bf10cb0251"></script>
-    <script defer src="js/map.js?v=e88c34349451"></script>
+    <script defer src="js/legend.js?v=c7004feb9cb0"></script>
+    <script defer src="js/charts.js?v=269ed219fb24"></script>
+    <script defer src="js/map.js?v=e05691a90c1b"></script>
     <link rel="stylesheet" href="css/explore.css?v=bc90e8996d3d" />
     <link rel="icon" href="assets/orca.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/wal.css?v=b039c44a2217" />
@@ -120,7 +121,12 @@
         <div id="levels" class="switch" role="group" aria-label="Gebietsebene">
           <button data-val="districts">Wahlkreise</button
           ><button data-val="states">Bundesländer</button>
+          <button data-val="gemeinden" id="gemButton">Gemeinden</button>
         </div>
+        <div class="switch" id="gemKind" role="group" aria-label="Auszählung" hidden>
+          <button data-val="total">Mit Briefwahl</button><button data-val="urn">Ohne Briefwahl</button>
+        </div>
+        <p id="gemMessage" role="status" hidden></p>
         <p id="subtitle" role="status"></p>
         <div class="ea-layer">
           <label for="ea-layer">Hintergrund</label
@@ -265,6 +271,14 @@
         Mandatsverteilung zur Wahl. Beim Vergleich erscheinen beide Bundestage.
       </p>
       <p>
+        <b>Gemeinden 2025</b> · Suche nach Gemeindename oder achtstelligem amtlichem Gemeindeschlüssel (AGS).
+        „Mit Briefwahl“ zeigt 6.099 Auszählungsgebiete, davon 572 mit mehreren Orten. „Ohne Briefwahl“
+        zeigt die Urnen- und Sonderwahlbezirke in 10.629 Gebieten, davon 93 gemeinsam ausgezählt.
+        Ein Klick nennt die zugehörigen Orte. Gemeinsame Stimmen werden nie anteilig verteilt.
+        Beim Abstand zum Bund gilt jeweils dieselbe Auswahl. Der zeitliche Vergleich bleibt auf
+        Wahlkreise und Länder beschränkt.
+      </p>
+      <p>
         <b>Wer hatte die meisten Erststimmen?</b> Wähle „Erststimmen“ und „Wahlkreise“.
         Suche nach einer Person, einer Nummer oder einem Gebiet. Klicke auf die Fläche für
         Name, Stimmen und Mandatsstatus. Im Vergleich gilt der Name für die neuere Wahl.
@@ -344,6 +358,13 @@
         verlinkt für jede Wahl das verwendete Ergebnis. Die Daten sind lokal enthalten.
       </p>
       <p>
+        <b>Gemeindeebene 2025</b><br/>
+        © Die Bundeswahlleiterin (im Auftrag der Herausgebergemeinschaft), Wiesbaden 2025.
+        <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/weitere-ergebnisse.html">Wahlbezirksstatistik</a>.
+        © GeoBasis-DE / BKG (2026), VG250 vom 31.12.2024, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>,
+        <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf">Datenquellen</a>.
+        Gemeindegrenzen vereinfacht, Obergeckler und Niedergeckler vereinigt. Zwei bewohnte gemeindefreie Bezirke sind berücksichtigt.
+      </p><p>
         <b>1990 und 1994 · jeweils 328 Wahlkreise</b><br />
         Amtliche Ergebnisse der
         <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/1990.html">Bundestagswahl 1990</a>

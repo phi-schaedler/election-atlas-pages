@@ -1,7 +1,7 @@
 # Wal-Atlas – Europa, Bundestag und Landtagswahlen
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
-**Bundestagskarte vom 28.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
+**Bundestagskarte vom 29.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
 
 [Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
@@ -12,6 +12,32 @@ Auf der Startseite springt ein animierter Orca aus dem Wasser. Die Illustration,
 Über **Atlas öffnen** oder die drei Bereiche der Menüleiste gelangst du zur Karte. Ohne gespeicherte Entscheidung fragt die Website jetzt nach den optionalen Diensten. **Alle ablehnen** öffnet die gewünschte Ansicht mit lokalen Daten. Über **Menü** erreichst du die Cookie-Einstellungen, das Impressum, den Datenschutz, die Quellen und das Live-Register. Das Register benötigt die Freigabe für Supabase.
 
 Die bisherige Projektadresse bleibt erhalten. Alte Links mit `jahr`, `stimme`, `wk`, `vergleich` oder `#quellen` führen direkt zur Bundestagskarte. Beim direkten Aufruf einer Karte ohne gespeicherte Auswahl bleiben optionale Dienste bis zur Freigabe deaktiviert.
+
+## Bundestagswahl 2025 auf Gemeindeebene
+
+[Mit Briefwahl](https://phi-schaedler.github.io/election-atlas-pages/karte.html?ebene=gemeinden) · [Ohne Briefwahl](https://phi-schaedler.github.io/election-atlas-pages/karte.html?ebene=gemeinden&auszaehlung=urne)
+
+Wähle unter **Wahldaten → Bundestagswahl → 2025 → Gemeinden** die Erst- oder Zweitstimmen. Über die Suche findest du eine Gemeinde per Name oder achtstelligem amtlichem Gemeindeschlüssel (AGS). Ein Klick öffnet die Ergebnisse. Bei zusammen ausgezählten Stimmen lässt sich die Liste der zugehörigen Orte ausklappen. „Vor Ort“ zeigt die Zweitstimmen einschließlich Briefwahl für das zugehörige Auszählungsgebiet. Der Pilot umfasst die Wahl vom 23. Februar 2025. Bei früheren Wahlen und im Vergleich wechselt die Karte wieder auf Wahlkreise oder Bundesländer.
+
+| Auswertung | Auszählungsgebiete | Davon gemeinsam | Gültige Erststimmen | Gültige Zweitstimmen |
+|---|---:|---:|---:|---:|
+| Mit Briefwahl | 6.099 | 572 | 49.505.389 | 49.649.512 |
+| Ohne Briefwahl | 10.629 | 93 | 31.130.181 | 31.212.772 |
+
+**Beispiel Dahme in Ostholstein.** Der AGS `01055010` führt mit Briefwahl zum gemeinsamen Ergebnis von Dahme, Grömitz, Grube und Kellenhusen (Ostsee) mit 7.003 gültigen Zweitstimmen. Ohne Briefwahl enthält die Fläche nur Dahme mit 524 gültigen Zweitstimmen. Der Unterschied umfasst weitere Orte und darf deshalb nicht als Zahl der Briefstimmen in Dahme gelesen werden.
+
+### Aufbereitung und Qualität
+
+1. Die [Wahlbezirksstatistik der Bundestagswahl 2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/weitere-ergebnisse.html) enthält [95.111 Datensätze](https://www.bundeswahlleiterin.de/dam/jcr/e79a7bd3-0607-4e87-9752-8e601e299e00/btw25_wbz.zip). © Die Bundeswahlleiterin (im Auftrag der Herausgebergemeinschaft), Wiesbaden 2025. Maßgeblich sind die mitgelieferten Datensatzbeschreibungen, Hinweise und das Leitband. Der Pilot aggregiert absolute Stimmen. Die Prozentanteile beziehen sich auf die gültigen Stimmen der jeweiligen Auswertung.
+2. Die Briefwahlzugehörigkeit (EF8) verbindet innerhalb eines Kreises und Wahlkreises die Gemeinden mit gemeinsamer Auszählung. Berlin und Hamburg sind jeweils zu einer Gemeinde zusammengefasst. Auch bei der Urnenwahl kommen gemeinsame Auszählungen vor. Dafür werden EF7 sowie die in den Gemeindebezeichnungen dokumentierten Zusammenlegungen berücksichtigt. „Ohne Briefwahl“ entfernt ausschließlich die 28.640 Zeilen der Bezirksart 5. Der Abstand zum Bund nutzt dieselbe Auswahl. Der Atlas schätzt keine Stimmen für einzelne Gemeinden.
+3. Die [VG250-Grenzen](https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_1231/2024/vg250_12-31.utm32s.shape.ebenen.zip) vom 31.12.2024 umfassen hier 10.753 Flächen einschließlich der bewohnten gemeindefreien Bezirke Lohheide und Osterheide. [Niedergeckler und Obergeckler](https://www.vg-suedeifel.de/gemeinden/unsere-gemeinden/ortsgemeinden/obergeckler/) bilden zum Wahltag eine Gemeinde. Geteilte Grenzen wurden in EPSG:25832 gemeinsam vereinfacht, nach WGS84 übertragen und auf fünf Nachkommastellen gerundet. Für gemeinsame Ergebnisse sind die Flächen vereinigt. Die Umrisse sind für die Kartendarstellung generalisiert. Bei Adressen an Grenzen kann die Zuordnung abweichen. © GeoBasis-DE / BKG (2026), [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), [Datenquellen](https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf).
+4. Für alle 299 Wahlkreise wurden Wahlberechtigte, Wählende, gültige und ungültige Stimmen sowie die Parteisummen mit dem Wahlkreisbestand abgeglichen. Der Sammelwert „Übrige“ bleibt separat. Für Kruft weist die Quelldatei 2.801 Wählende bei 2.667 Wahlberechtigten aus. Die Beteiligung ist deshalb ausgeblendet. In der Ansicht ohne Briefwahl wird generell keine Gesamtbeteiligung ausgewiesen.
+
+### Technische Umsetzung
+
+Die Tabellen `registry.bt25_kommunen` (AGS, Name, Geometrie, beide Zuordnungen), `registry.bt25_auszaehlung` (Stimmen je Modus und Gebiet) und `registry.bt25_parteien` (Reihenfolge der Parteien) sind über Supabase angebunden. Ein Gruppenschlüssel ist ein repräsentativer AGS. Bei Auswertungen jedes Ergebnis nur einmal pro Modus und Gebiet zählen. Die Verknüpfung mit allen Einzelgeometrien würde gemeinsame Stimmen mehrfach zählen.
+
+Die Funktion [election-atlas](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas?action=gemeinden25&kind=total&ballot=second) liefert mit `action=gemeinden25`, `kind=total|urn` und `ballot=first|second` stets die bundesweite Auswertung. Nach Einwilligung vergleicht die Bundestagskarte alle gelieferten Zahlen mit dem geprüften lokalen Datenstand. Bei Abweichungen, Netzfehlern oder fehlender Einwilligung bleibt die lokale Fassung verfügbar. Die Gemeindezuordnung unter „Vor Ort“ erfolgt im Browser. Die Daten in `data/gemeinden25/` werden bedarfsweise nachgeladen. Das sind abgeleitete Auswertungen des Studienprojekts.
 
 ## Erststimmensieger und Wahlkreismandate 1990–2025
 
