@@ -53,7 +53,8 @@
         file,
         new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          script.src = 'data/' + file + '.js?v=20261228a';
+          const version = file === 'atlas/landdetails' ? '4ba8411bc649' : '20261228a';
+          script.src = 'data/' + file + '.js?v=' + version;
           script.onload = resolve;
           script.onerror = () => {
             loading.delete(file);
@@ -196,6 +197,7 @@
           try {
             const url = new URL('./atlas-ergebnisse', Atlas.api);
             url.searchParams.set('paket', key);
+            if (key === 'landdetails') url.searchParams.set('v', '4ba8411bc649');
             const response = await fetch(url, { credentials: 'omit', signal: controller.signal });
             if (!response.ok) throw Error('Dienst nicht erreichbar');
             const payload = await response.json();
@@ -268,7 +270,7 @@
   if (view !== 'eu') credits.addAttribution('AfS Berlin-Brandenburg · Geoportal Berlin · StLA Sachsen');
   if (view === 'place' || view === 'region')
     credits.addAttribution(
-      '© <a href="https://www.statistik-bw.de/service/karten-und-atlanten/wahlkreiskarten/">Statistisches Landesamt Baden-Württemberg, Fellbach 2025</a>',
+      '© <a href="https://www.statistik-bw.de/service/karten-und-atlanten/wahlkreiskarten/">Statistisches Landesamt Baden-Württemberg, Stuttgart 2020 und Fellbach 2025</a>',
     );
   if (view === 'region') {
     // Auch bei schmalen Bildschirmen die Quellen unterhalb der Zeitleiste freihalten.
@@ -614,7 +616,7 @@
   }
   function ballot(key) {
     const code = key.slice(0, 2);
-    if (key === '08-2021') return 'Stimmen';
+    if (key === '08-2021') return 'Eine Stimme pro Person';
     if (key === '11-2023') return 'Wiederholungswahl von 2021 · Zweitstimmen';
     return (
       {

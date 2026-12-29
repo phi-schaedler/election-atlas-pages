@@ -6,9 +6,9 @@ Atlas.parliament = (() => {
     be23urn: ['land-be23urn-b81a71bd9f', 'land-be23urn-859f617c63'],
     be26wk: ['land-be26wk-9167442812'],
     be26urn: ['land-be26urn-6fd4380031', 'land-be26urn-17792b6f31'],
-    bw26wk: ['land-bw26wk-e8076bc6ef', 'land-bw26wk-5513b1083a', 'land-bw26wk-70a412cb63'],
+    bw26wk: ['land-bw26wk-e8076bc6ef', 'land-bw26wk-2775bc15cb', 'land-bw26wk-354a1e103e'],
   };
-  // Anzahl der Gebiete, gültige Zweitstimmen und Kontrollsummen in der Reihenfolge der Parteien.
+  // Anzahl der Gebiete, gültige Stimmen und Kontrollsummen in der Reihenfolge der Parteien.
   const checks = {
     be23wk: [
       78,
@@ -42,6 +42,14 @@ Atlas.parliament = (() => {
         369, 39,
       ],
     ],
+    bw21wk: [
+      70,
+      4859651,
+      [
+        1586192, 1168975, 535489, 508429, 473485, 173317, 146259, 59463, 48497, 42685, 41128,
+        37819, 22782, 4081, 2878, 1005, 976, 975, 468, 178, 107, 4463,
+      ],
+    ],
     bw26wk: [
       70,
       5375109,
@@ -52,6 +60,7 @@ Atlas.parliament = (() => {
     ],
   };
   const datasets = {
+    '08-2021': { wk: 'bw21wk' },
     '08-2026': { wk: 'bw26wk' },
     '11-2026': { urn: 'be26urn', wk: 'be26wk' },
     '11-2023': { urn: 'be23urn', wk: 'be23wk' },
@@ -140,7 +149,10 @@ Atlas.parliament = (() => {
     const key = datasets[k]?.[level];
     if (!key) return;
     if (ready.has(key)) return ready.get(key);
-    const [geo] = await Promise.all([geometry(key, load), extra('landdetails')]);
+    // Nach Abgleich der Gemeindelisten und beider Grenzdateien ist der Zuschnitt identisch.
+    // Grenzen nur einmal laden, die Stimmen bleiben nach Wahljahr getrennt.
+    const boundaryKey = key === 'bw21wk' ? 'bw26wk' : key;
+    const [geo] = await Promise.all([geometry(boundaryKey, load), extra('landdetails')]);
     const pack = Atlas.extra.landdetails;
     const { parties, rows } = pack[key];
     const records = {};
@@ -157,7 +169,9 @@ Atlas.parliament = (() => {
           ? 'Nur Zweitstimmen im Wahllokal. Die Briefwahl ist im Ergebnis des Wahlkreises ' +
             parent +
             ' enthalten.'
-          : 'Zweitstimmen einschließlich Briefwahl.',
+          : k === '08-2021'
+            ? '2021 hatte jede Person eine Stimme. Die Briefwahl ist enthalten.'
+            : 'Zweitstimmen einschließlich Briefwahl.',
         areaLabel: urn ? name : 'Wahlkreis ' + id + ' · ' + name,
         wk,
       };
