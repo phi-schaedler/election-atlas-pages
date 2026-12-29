@@ -156,7 +156,7 @@
   const retry = byId('retry');
   const types = {
     BT: 'Bundestagswahl',
-    LT: 'Landtagswahl',
+    LT: 'Landesparlamentswahl',
     EU: 'Europawahl',
     EP: 'Europawahl',
     KW: 'Kommunalwahl',

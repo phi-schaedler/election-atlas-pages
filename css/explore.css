@@ -405,3 +405,63 @@
     height: 34px;
   }
 }
+
+/* Die Sitzleiste zeigt die Verteilung im Parlament, die Karte die Stimmenanteile. */
+.explore .seat-strip {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  overflow: hidden;
+  margin: 12px 0 6px;
+  border-radius: 4px;
+}
+.explore .partyKey.state-party {
+  grid-template-columns: 14px minmax(0, 1fr) auto 62px;
+  font-variant-numeric: tabular-nums;
+  gap: 7px;
+  font-size: 12px;
+}
+.explore .state-party span {
+  overflow-wrap: anywhere;
+}
+.explore .state-party b {
+  text-align: right;
+}
+.explore .state-all {
+  color: #006966;
+  font-weight: 650;
+  font-size: 13px;
+  padding: 12px 0;
+}
+.explore .state-all:hover {
+  text-decoration: underline;
+}
+.explore .state-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.explore .state-value i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex: none;
+}
+.explore .state-value strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.explore .state-ramp {
+  height: 10px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.explore .state-ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 14px;
+  font-size: 11px;
+}

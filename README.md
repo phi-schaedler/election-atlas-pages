@@ -1,4 +1,4 @@
-# Wal-Atlas – Europa, Bundestag und Landtagswahlen
+# Wal-Atlas – Europa, Bundestag und Landesparlamentswahlen
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
 **Bundestagskarte vom 29.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
@@ -123,7 +123,7 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 
 | Hauptbereich | Bedienung |
 | --- | --- |
-| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landtagswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Bei den Landesparlamenten stehen Berlin 2023, Sachsen 2024 und Brandenburg 2024 zur Auswahl. |
+| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste enthält genau die beiden letzten Wahlen dieses Landes. |
 | Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht zwei Wahlen auf einer gemeinsamen Gebietsebene, etwa Europa und Bundestag. Beide Ansichten lassen die Zeitleiste weg. |
 | Vor Ort | Suche einen Ort, eine PLZ, eine Adresse mit Hausnummer und Ort oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
 
@@ -132,6 +132,41 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 1. **Bundesweit** die Europawahl 2024 links und die Bundestagswahl 2025 rechts einstellen. „Anteil“ und eine Partei wählen. Links und rechts gelten dieselben Klassengrenzen. Ein Klick auf ein Land zeigt beide Werte und die Differenz aus ungerundeten Anteilen. Rot bedeutet einen niedrigeren, Grün einen höheren Anteil bei B.
 2. **Lokal vergleichen** unter „Vergleichsrechner → Wahlarten und Regionen“ die Ebene „Brandenburg“ wählen. Für B die Landtagswahl 2024 auswählen. Potsdam anklicken. In 51 Ämtern wurden Gemeinden zusammengefasst, damit gemeinsam ausgezählte Briefwahlstimmen enthalten sind. 143 weitere Gebiete bleiben einzeln.
 3. **Einen Ort verfolgen** unter „Vor Ort“ „Berlin · Mitte“ auswählen. Die orange Markierung steht für die Regionalauswertung, Blau für Bundestagswahlkreise und Türkis für Europawahlgebiete. Eine Zeile fokussiert deren Polygon. Unter „Weitere Grenzen einblenden“ lassen sich die anderen Umrisse ausblenden. Bei einer Gemeinde, die zu mehreren Wahlkreisen gehört, durch Klick den Punkt versetzen.
+
+### Landesparlamentswahlen
+
+Die Auswahl umfasst alle 16 Länder einschließlich Abgeordnetenhaus und Bürgerschaften. Pro Land startet die Karte mit der jüngsten Wahl. Beim Wechsel des Landes wird die Zeitleiste neu aufgebaut. Der Link in der Adresszeile enthält Land und Jahr. Unter „Vor Ort → Bundesland“ stehen beide Landesergebnisse für den ausgewählten Ort.
+
+| Land | Frühere Wahl | Jüngste Wahl |
+| --- | --- | --- |
+| [Baden-Württemberg](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2026) | 14.03.2021 | 08.03.2026 |
+| [Bayern](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=09&jahr=2023) | 14.10.2018 | 08.10.2023 |
+| [Berlin](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2026) | 12.02.2023 | 20.09.2026 |
+| [Brandenburg](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=12&jahr=2024) | 01.09.2019 | 22.09.2024 |
+| [Bremen](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=04&jahr=2023) | 26.05.2019 | 14.05.2023 |
+| [Hamburg](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=02&jahr=2025) | 23.02.2020 | 02.03.2025 |
+| [Hessen](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=06&jahr=2023) | 28.10.2018 | 08.10.2023 |
+| [Mecklenburg-Vorpommern](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=13&jahr=2026) | 26.09.2021 | 20.09.2026 |
+| [Niedersachsen](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=03&jahr=2022) | 15.10.2017 | 09.10.2022 |
+| [Nordrhein-Westfalen](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=05&jahr=2022) | 14.05.2017 | 15.05.2022 |
+| [Rheinland-Pfalz](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=07&jahr=2026) | 14.03.2021 | 22.03.2026 |
+| [Saarland](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=10&jahr=2022) | 26.03.2017 | 27.03.2022 |
+| [Sachsen](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=14&jahr=2024) | 01.09.2019 | 01.09.2024 |
+| [Sachsen-Anhalt](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=15&jahr=2026) | 06.06.2021 | 06.09.2026 |
+| [Schleswig-Holstein](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=01&jahr=2022) | 07.05.2017 | 08.05.2022 |
+| [Thüringen](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=16&jahr=2024) | 27.10.2019 | 01.09.2024 |
+
+Berlin 2023 bezeichnet die vollständige Wiederholungswahl der Abgeordnetenhauswahl 2021. Sie wird einmal gezählt. Die Sitzleiste bildet die Sitzverteilung aus dem Wahlergebnis ab. Für Hamburg und Bremen sind bis zu fünf Stimmen möglich, in Bayern zählen Erst- und Zweitstimmen zusammen. Deshalb verwenden wir für die Wahlbeteiligung ausschließlich die Zahl der Wählenden und der Wahlberechtigten.
+
+Alle 32 Wahlen zeigen das Landesergebnis. Für acht Termine liegen zusätzliche Karten vor. Berlin 2023 und 2026 zeigt zwölf Bezirke. Mecklenburg-Vorpommern und Sachsen-Anhalt zeigen 2021 und 2026 acht bzw. 14 Kreise und kreisfreie Städte mit vereinfachten Grenzen von 2024. Brandenburg 2024 zeigt 194 Gemeinden und Ämter, Sachsen 2024 zeigt 418 Gemeinden. Bei einer einzelnen Landesfläche wird der Anteil auf einer festen Skala von 0 bis 50 % eingefärbt. Für höhere Werte gilt der kräftigste Ton.
+
+**Quellen und Prüfungen**
+
+- © [Die Bundeswahlleiterin, Wiesbaden 2026](https://www.bundeswahlleiterin.de/dam/jcr/a333e523-0717-42ad-a772-d5ad7e7e97cc/ltw_erg_gesamt.pdf), Tabelle 3, Stand 25.11.2026. Stimmen und Sitze pro Partei ergeben die jeweiligen Landessummen.
+- [Amt für Statistik Berlin-Brandenburg](https://www.statistik-berlin-brandenburg.de/abgeordnetenhauswahlen-bvv-berlin/), Blatt AGH_W2 einschließlich Briefwahl, nach Bezirksnummer summiert.
+- Landeswahlleitung Mecklenburg-Vorpommern, [2021](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2021/Ergebnisse/) und [2026](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2026/Ergebnisse/). Absolute Zweitstimmen aus l_gemeinden.csv mit Briefwahlgruppen nach Kreisschlüssel summiert.
+- Statistisches Landesamt Sachsen-Anhalt, [2021](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt21/erg/csv/lt21dat1.csv) und [2026](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/downloads.html). KRS-Gesamtergebnisse ohne doppelte Zählung der Urnen- und Briefwahl.
+- Bei aktivierter Datenbank lädt die Karte das gemeinsame Paket `atlas-ergebnisse?paket=parlamente` aus `registry.ea_parlament` und `registry.ea_parlament_partei`. Die neuen Teilgebiete werden je Partei gegen das Landesergebnis geprüft. Ohne Freigabe und bei Lieferfehlern dient `data/atlas/parlamente.js` als lokale Kopie. Die bereits vorhandenen Detailkarten nutzen weiterhin das Regionalpaket.
 
 ### Datenbestand der Europawahlen
 
@@ -414,7 +449,7 @@ Für den nächsten Import, etwa die BTW 1987, sind folgende Arbeitsschritte vorg
 4. Zunächst unveröffentlicht importieren. Abdeckung, Duplikate und Vergleichbarkeit prüfen. Erst dann Datensätze und zulässige Vergleichspaare freigeben.
 5. Katalog, Parteienliste und Stichproben im Register kontrollieren. Für die Hauptkarte zusätzlich Jahresauswahl, Paarlogik, Prüfregeln und mitgelieferte Daten aktualisieren.
 
-Landtags-, Europa- und Kommunalwahlen sowie internationale Datensätze sind Ausbauziele. Andere Wahlsysteme verlangen eigene Regeln für Wahlgänge, Kandidaturen, Stimmenarten und Gebietsanzahl. Eine pauschale Prüfung auf 299 Gebiete wäre dort falsch.
+Weitere Regional- und Kommunalwahlen sowie internationale Datensätze sind Ausbauziele. Andere Wahlsysteme verlangen eigene Regeln für Wahlgänge, Kandidaturen, Stimmenarten und Gebietsanzahl. Eine pauschale Prüfung auf 299 Gebiete wäre dort falsch.
 
 ## Hintergrundkarten und Datenschutz
 
@@ -442,7 +477,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | --- | --- |
 | [index.html](./index.html) | Startseite mit Orca und Zugang zu den drei Ansichten |
 | [karte.html](./karte.html) | Hauptkarte, Diagramme, Vergleiche, lokale Wahldaten |
-| [atlas.html](./atlas.html) | Europa, Landtag, Vergleichsrechner und „Vor Ort“ |
+| [atlas.html](./atlas.html) | Europa, Landesparlamentswahl, Vergleichsrechner und „Vor Ort“ |
 | [register.html](./register.html) | Dynamischer Datenkatalog und Wahlkarte |
 | [impressum.html](./impressum.html) | Betreiberkontakt und Kennzeichnung als Studienprojekt |
 | [datenschutz.html](./datenschutz.html) | Datenschutzhinweise und Widerruf, vor Veröffentlichung Betreiberangaben prüfen |
