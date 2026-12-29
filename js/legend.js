@@ -128,6 +128,6 @@ Atlas.legend = function ({
   }
   if (!scale.known && (mode === 'share' || (mode === 'delta' && slider)))
     note('Ersatzfarbe für eine Partei ohne Farbcode.');
-  if (slider) note('Grau kennzeichnet fehlende Ergebnisse. Ein Vergleich benötigt zwei Einzelwerte.');
+  if (slider) note('Hellgrau kennzeichnet fehlende Ergebnisse. Ein Vergleich benötigt zwei Einzelwerte.');
   return scale;
 };

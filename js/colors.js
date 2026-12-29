@@ -3,7 +3,7 @@
 const mainColors = new Map([
   ['SPD', '#E3000F'],
   ['CDU', '#000000'],
-  ['CSU', '#0570C9'],
+  ['CSU', '#595959'],
   ['B90/GR', '#007A6D'],
   ['GRÜNE', '#1AA037'],
   ['DIE LINKE', '#8C46A5'],
