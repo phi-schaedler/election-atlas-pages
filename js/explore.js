@@ -1089,43 +1089,45 @@
           }
         }
         // Nur lokale Deutschland-Daten verwenden, keine Standortangaben an Supabase.
-        try {
-          const g = await Atlas.gem.local('total', 'second');
-          if (id !== version) return;
-          const a = g.index[ags] ? ags : hit(Atlas.gem.shapes, x, y, true);
-          const code = g.index[a];
-          if (code) {
-            const m = g.meta[code],
-              r = normalize(g.rows[code], m.land);
-            const note =
-              m.members.length > 1
-                ? 'Gemeinsam ausgezählt für ' + m.places + '. Kein Einzelwert.'
-                : r.voters > r.eligible
-                  ? 'Wählende übersteigen die Zahl der Wahlberechtigten. Beteiligung unklar.'
-                  : '';
-            // Bereits vorhandene regionale Darstellungen derselben Auszählung nicht doppelt aufführen.
-            const duplicate = locationRows.findIndex(
-              (t) =>
-                t.group === 'Regional' &&
-                t.label === 'Bundestagswahl 2025' &&
-                t.kind !== 'Bezirk' &&
-                t.r.valid === r.valid &&
-                Object.keys(r.p).every((k) => (t.r.p[k] ?? 0) === r.p[k]),
-            );
-            if (duplicate >= 0) locationRows.splice(duplicate, 1);
-            add(
-              'Gemeinde',
-              'Bundestag 2025',
-              m.members.length > 1 ? 'Gemeinsames Gebiet' : 'Einzelgebiet',
-              code,
-              { ...r, name: m.name, note, eligible: r.voters > r.eligible ? null : r.eligible },
-              m.geometry,
-              'Zweitstimmen mit Briefwahl · vereinfachte Grenzen',
-            );
+        for (const y of ['2025', '2021'])
+          try {
+            const g = await Atlas.gem.local('total', 'second', y);
+            if (id !== version) return;
+            const a = g.index[ags] ? ags : hit(g.shapes, x, y, true);
+            const code = g.index[a];
+            if (code) {
+              const m = g.meta[code],
+                r = normalize(g.rows[code], m.land);
+              const note =
+                m.members.length > 1
+                  ? 'Gemeinsam ausgezählt für ' + m.places + '. Kein Einzelwert.'
+                  : r.voters > r.eligible
+                    ? 'Wählende übersteigen die Zahl der Wahlberechtigten. Beteiligung unklar.'
+                    : '';
+              // Bereits vorhandene regionale Darstellungen derselben Auszählung nicht doppelt aufführen.
+              const duplicate = locationRows.findIndex(
+                (t) =>
+                  t.group === 'Regional' &&
+                  t.label === 'Bundestagswahl ' + y &&
+                  t.kind !== 'Bezirk' &&
+                  t.r.valid === r.valid &&
+                  Object.keys(r.p).every((k) => (t.r.p[k] ?? 0) === r.p[k]),
+              );
+              if (duplicate >= 0) locationRows.splice(duplicate, 1);
+              add(
+                'Gemeinde',
+                'Bundestag ' + y,
+                m.members.length > 1 ? 'Gemeinsames Gebiet' : 'Einzelgebiet',
+                code,
+                { ...r, name: m.name, note, eligible: r.voters > r.eligible ? null : r.eligible },
+                m.geometry,
+                'Zweitstimmen mit Briefwahl · vereinfachte Grenzen' +
+                  (y === '2021' ? ' · inkl. Teilwiederholung Berlin 2024' : ''),
+              );
+            }
+          } catch {
+            missingDetails.push('Gemeinden ' + y);
           }
-        } catch {
-          missingDetails.push('Gemeinden 2025');
-        }
         for (const year of [...Atlas.years].reverse()) {
           const geo = byYear[year];
           if (!geo) continue;

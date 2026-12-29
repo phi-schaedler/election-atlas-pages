@@ -13,11 +13,38 @@ Auf der Startseite springt ein animierter Orca aus dem Wasser. Die Illustration,
 
 Die bisherige Projektadresse bleibt erhalten. Alte Links mit `jahr`, `stimme`, `wk`, `vergleich` oder `#quellen` führen direkt zur Bundestagskarte. Beim direkten Aufruf einer Karte ohne gespeicherte Auswahl bleiben optionale Dienste bis zur Freigabe deaktiviert.
 
+## Gemeindeergebnisse 2021 und Vergleich mit 2025
+
+[Bundestagswahl 2021](https://phi-schaedler.github.io/election-atlas-pages/karte.html?jahr=2021&ebene=gemeinden) · [Vergleich mit Schieber](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1&ebene=gemeinden) · [Gewinn und Verlust](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1&ebene=gemeinden&modus=delta)
+
+Im **Vergleichsrechner** unter **Bundestagswahlen** die Jahre 2021 und 2025 und die Ebene **Gemeinden** wählen. Die Suche im Vergleich kennt die Namen und achtstelligen Gemeindeschlüssel des neueren Gebietsstands. Die angezeigte Differenz ist der Anteil 2025 minus dem Anteil 2021 in Prozentpunkten. Bei der Gewinn- und Verlustkarte zeigt der Schieber links den früheren Anteil und rechts die Veränderung. Bei den anderen Darstellungen zeigt er beide Wahljahre. Rot bedeutet Verlust, Grün Gewinn. Bei fehlendem Antritt gibt es keine Differenz.
+
+**Beispiel Leipzig.** Die Linke erhielt 2021 insgesamt 47.356 und 2025 insgesamt 85.207 Zweitstimmen. Mit Briefwahl stieg ihr Anteil von 13,68 % auf 22,53 %, also um 8,85 Prozentpunkte. Für diese Berechnung werden die ungerundeten Anteile verwendet.
+
+| Auswertung | 2021 | 2025 | Gemeinsame Vergleichsgebiete |
+|---|---:|---:|---:|
+| Mit Briefwahl | 6.171 | 6.099 | 5.956 |
+| Ohne Briefwahl, in der Karte sichtbar | 10.460 | 10.629 | 10.411 |
+
+### Wie der Vergleich entsteht
+
+- Die [Wahlbezirksstatistik 2021](https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse/weitere-ergebnisse.html) umfasst [94.668 Einträge](https://www.bundeswahlleiterin.de/dam/jcr/c2cd99e6-064e-4ebc-b634-f86b5c0e14b3/btw21_wbz.zip) einschließlich der Teilwiederholung vom 11.02.2024 in Berlin. © Die Bundeswahlleiterin (im Auftrag der Herausgebergemeinschaft), Wiesbaden 2024. Alle 299 Wahlkreise wurden gegen den Wahlkreisbestand geprüft. Es ergeben sich 46.218.860 gültige Erst- und 46.298.387 gültige Zweitstimmen. Für Berlin sind es 1.682.119 bzw. 1.682.945.
+- Die Zuordnung berücksichtigt gemeinsame Briefwahlbezirke, zusammen ausgezählte Urnen und die Erläuterungen im Leitband. Dazu gehört 2021 die Zusammenlegung im Gebiet der Verbandsgemeinde Altenahr nach der Flut. In Westerheim im Alb-Donau-Kreis (08425134) gibt es 2021 keinen getrennten Briefwahlbezirk im Datensatz. Daher wird in der Ansicht ohne Briefwahl eines der 10.461 Gebiete ausgeblendet. Im Vergleich gilt der Ausschluss für beide Seiten. Auch der Bezugswert für den Abstand zum Bund beruht dort nur auf den berücksichtigten Gebieten.
+- Für den historischen Stand wurden 10.789 Gebietsflächen aus [VG250 vom 31.12.2021](https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_1231/2021/vg250_12-31.utm32s.shape.ebenen.zip) einschließlich zweier bewohnter gemeindefreier Bezirke verwendet. © GeoBasis-DE / BKG (2026), [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), [Datenquellen](https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf). Die Karte verwendet gemeinsam vereinfachte Grenzen in WGS84.
+- Die Vergleichsgebiete sind eine eigene Auswertung des Wal-Atlas. Sie verbinden alle Gebiete, die in mindestens einem Jahr gemeinsam ausgezählt wurden. Für aufgelöste Gemeindeschlüssel wurden die historischen und neueren Flächen überlagert. Bei Aufteilungen wie [Dünwald, Anrode und Rodeberg](https://statistik.thueringen.de/DatenBank/gebiet2.asp?krs=64) werden die Nachfolgegebiete zusammen betrachtet. Bei unveränderten Schlüsseln wurden vier auffällige Gebietsüberlappungen vorsorglich gruppiert. Kleinere Grenzverschiebungen können verbleiben. Der Vergleich nutzt die Umrisse von 2025. Die Prozentanteile werden aus den Summen der Stimmen neu berechnet. Stimmen werden weder geschätzt noch nach Fläche aufgeteilt.
+- **Vor Ort** zeigt die örtlichen Zweitstimmenergebnisse beider Jahre mit den jeweiligen Gebieten. Für die gemeinsame Vergleichsfläche den Vergleichsrechner verwenden. Bei Erststimmen vergleicht der Atlas die Parteizugehörigkeit der Kandidierenden. Die Personen können zwischen den Jahren wechseln.
+
+### Datenbank und Bereitstellung
+
+Die Tabellen `registry.bt21_kommunen`, `registry.bt21_auszaehlung` und `registry.bt21_parteien` entsprechen den Tabellen des 2025er Piloten. Die Zuordnung `registry.bt21_bt25_gebiete` verbindet beide Gebietsstände. Die Tabelle kann mehrere Zeilen pro Auszählungsgebiet enthalten. Die Auswertung zählt jede Auszählungs-ID je Jahr und Modus genau einmal. Die Zuordnung im Browser ist in den beiden Dateien mit `-paar-` in `data/gemeinden21/` abgelegt.
+
+Mit Freigabe der Live-Daten ruft die Karte über `election-atlas` die Aktionen [gemeinden21](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas?action=gemeinden21&kind=total&ballot=second) und `gemeinden25` ab und prüft beide Antworten gegen die lokalen Daten. Die Berechnung der Vergleichswerte und die Ortszuordnung laufen im Browser. Die Daten werden erst bei Bedarf geladen. Ohne Freigabe stehen dieselben Auswertungen lokal zur Verfügung.
+
 ## Bundestagswahl 2025 auf Gemeindeebene
 
 [Mit Briefwahl](https://phi-schaedler.github.io/election-atlas-pages/karte.html?ebene=gemeinden) · [Ohne Briefwahl](https://phi-schaedler.github.io/election-atlas-pages/karte.html?ebene=gemeinden&auszaehlung=urne)
 
-Wähle unter **Wahldaten → Bundestagswahl → 2025 → Gemeinden** die Erst- oder Zweitstimmen. Über die Suche findest du eine Gemeinde per Name oder achtstelligem amtlichem Gemeindeschlüssel (AGS). Ein Klick öffnet die Ergebnisse. Bei zusammen ausgezählten Stimmen lässt sich die Liste der zugehörigen Orte ausklappen. „Vor Ort“ zeigt die Zweitstimmen einschließlich Briefwahl für das zugehörige Auszählungsgebiet. Der Pilot umfasst die Wahl vom 23. Februar 2025. Bei früheren Wahlen und im Vergleich wechselt die Karte wieder auf Wahlkreise oder Bundesländer.
+Wähle unter **Wahldaten → Bundestagswahl → 2025 → Gemeinden** die Erst- oder Zweitstimmen. Über die Suche findest du eine Gemeinde per Name oder achtstelligem amtlichem Gemeindeschlüssel (AGS). Ein Klick öffnet die Ergebnisse. Bei zusammen ausgezählten Stimmen lässt sich die Liste der zugehörigen Orte ausklappen. „Vor Ort“ zeigt die Zweitstimmen einschließlich Briefwahl für das zugehörige Auszählungsgebiet. Für 2021 und 2025 stehen die Gemeindeebene und der direkte Vergleich zur Verfügung. Bei älteren Wahlen wechselt die Karte zu Wahlkreisen oder Bundesländern.
 
 | Auswertung | Auszählungsgebiete | Davon gemeinsam | Gültige Erststimmen | Gültige Zweitstimmen |
 |---|---:|---:|---:|---:|

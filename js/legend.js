@@ -27,11 +27,13 @@ Atlas.legend = function ({
   const note = (text) => root.append(asText('p', text));
   const groups = slider ? ['prior', active()] : [active()];
   const series = (fn) => groups.map((key) => ({ name: names[key], values: ids.map((nr) => fn(key, nr)) }));
-  const level = vintage.startsWith('gem-')
-    ? 'Auszählungsgebiete'
-    : vintage === 'states'
-      ? 'Bundesländer'
-      : 'Wahlkreise';
+  const level = vintage.startsWith('gem-pair')
+    ? 'Vergleichsgebiete'
+    : vintage.startsWith('gem-')
+      ? 'Auszählungsgebiete'
+      : vintage === 'states'
+        ? 'Bundesländer'
+        : 'Wahlkreise';
   let scale = null;
   if (mode === 'winner' || mode === 'lead') {
     const byYear = groups.map((key) => {

@@ -50,7 +50,7 @@
   };
   let year = initialYear === years[0] ? 'old' : 'new',
     ballot = params.get('stimme') === 'erste' ? 'first' : 'second',
-    mode = 'winner',
+    mode = params.get('modus') === 'delta' && params.get('vergleich') === '1' ? 'delta' : 'winner',
     party = 'SPD',
     picked = null;
   let vintage = '',
@@ -60,7 +60,7 @@
     roster = [],
     results = {},
     version = 0;
-  let slider = new URLSearchParams(location.search).get('vergleich') === '1',
+  let slider = params.get('vergleich') === '1' && mode !== 'delta',
     preferredLevel = 'districts';
   const isCompare = () => slider || mode === 'delta';
   const forcedStates = () => isCompare() && stored.byState;
@@ -70,9 +70,11 @@
     gemRequest = 0,
     gemAbort,
     gemKind = params.get('auszaehlung') === 'urne' ? 'urn' : 'total';
-  const canGem = () => !isCompare() && names[year] === '2025';
-  const municipal = () => preferredLevel === 'gemeinden' && canGem() && !!gemeinde;
-  const geoYear = () => (municipal() ? 'gem-' + gemeinde.kind : states() ? 'states' : active());
+  const era = () => (isCompare() ? 'pair' : names[year]);
+  const canGem = () => (isCompare() ? pair === '2021-2025' : ['2021', '2025'].includes(names[year]));
+  const municipal = () => preferredLevel === 'gemeinden' && canGem() && gemeinde?.era === era();
+  const geoYear = () =>
+    municipal() ? 'gem-' + gemeinde.era + '-' + gemeinde.kind : states() ? 'states' : active();
   const voteTitle = () => (ballot === 'second' ? 'Zweitstimmen' : 'Erststimmen');
   let names = { old: pair.split('-')[0], new: pair.split('-')[1], prior: pair.split('-')[0] };
   const title = () => (isCompare() ? names.old + ' und ' + names.new : names[year]);
@@ -181,7 +183,7 @@
   function nationalShare(key) {
     const source = key === 'prior' ? 'old' : key;
     const rows = municipal()
-      ? results[active()]
+      ? results[key]
       : Atlas.prepareRows(
           rawResults[source],
           stored[source],
@@ -194,7 +196,7 @@
     let sum = 0,
       total = 0,
       listed = false;
-    for (const row of Object.values(rows)) {
+    for (const row of municipal() ? ids.map((n) => rows[n]) : Object.values(rows)) {
       total += row.valid;
       if (Object.hasOwn(row.p, party)) {
         listed = true;
@@ -279,6 +281,8 @@
     const geo = vintage === 'old' ? stored.historicGeo : stored.recentGeo;
     const isLand = vintage === 'states';
     ids = Object.keys(municipal() ? gemeinde.meta : isLand ? Atlas.states : stored[vintage]).sort();
+    // Westerheim weist 2021 nur einen ungetrennten Datensatz aus.
+    if (municipal() && gemeinde.kind === 'urn' && era() !== '2025') ids = ids.filter((k) => k !== '08425134');
     const item = municipal() ? 'Gemeinde' : isLand ? 'Bundesland' : 'Wahlkreis';
     $('search').placeholder = item + ' oder Nr.';
     $('search').setAttribute('aria-label', item + ' oder Nummer suchen');
@@ -301,10 +305,10 @@
         l.on('mouseout', () => l.setStyle(outline(f.id)));
       },
     }).addTo(map);
-    side = L.geoJSON(municipal() ? [] : list, {
+    side = L.geoJSON(municipal() && !isCompare() ? [] : list, {
       renderer: priorRenderer,
       interactive: false,
-      smoothFactor: 0,
+      smoothFactor: municipal() ? 0.45 : 0,
     });
     switchGeometry(isLand || municipal() ? null : names[vintage], areas, side);
 
@@ -316,7 +320,10 @@
       : { weight: municipal() ? (map.getZoom() < 7 ? 0.21 : 0.68) : 0.85, color: '#fff' };
   }
   map.on('zoomend', () => {
-    if (municipal() && areas) areas.eachLayer((l) => l.setStyle(outline(l.feature.id)));
+    if (municipal() && areas) {
+      for (const layer of slider ? [areas, side] : [areas])
+        layer.eachLayer((l) => l.setStyle(outline(l.feature.id)));
+    }
   });
   function style(nr, before) {
     let fill;
@@ -452,7 +459,9 @@
     const query = searchKey(q.split(' · ')[0].trim());
     if (!query) return [];
     return gemeinde.search
-      .filter(([a, n]) => a.startsWith(query) || searchKey(n).includes(query))
+      .filter(
+        ([a, n]) => paths.has(gemeinde.index[a]) && (a.startsWith(query) || searchKey(n).includes(query)),
+      )
       .sort(
         (a, b) =>
           Number(searchKey(b[1]) === query) - Number(searchKey(a[1]) === query) ||
@@ -488,7 +497,7 @@
       const hits = gemMatches(q),
         exact = hits.filter(([a, n]) => a === q.split(' · ')[0] || searchKey(n) === searchKey(q));
       const matches = exact.length ? exact : hits;
-      rows = matches.map((r) => r[2]);
+      rows = matches.map((r) => r[2]).filter((id) => paths.has(id));
       matchName = matches[0]?.[1];
     } else
       rows = code
@@ -546,7 +555,10 @@
   });
   function redraw() {
     $('gemButton').hidden = !canGem();
-    if (!canGem() && preferredLevel === 'gemeinden') preferredLevel = 'districts';
+    if (preferredLevel === 'gemeinden' && !municipal()) {
+      preferredLevel = 'districts';
+      if (canGem()) loadGem(gemKind, ballot);
+    }
     $('gemKind').hidden = !municipal();
     if (!canGem()) $('gemMessage').hidden = true;
     const next = geoYear(),
@@ -565,9 +577,11 @@
     results = {};
     results[active()] = municipal() ? gemeinde.rows : normalize(active(), stored[active()], names[active()]);
     if (isCompare())
-      results.prior = states()
-        ? normalize('old', stored.old, names.old)
-        : normalize('prior', stored.new, names.old);
+      results.prior = municipal()
+        ? gemeinde.prior
+        : states()
+          ? normalize('old', stored.old, names.old)
+          : normalize('prior', stored.new, names.old);
     if (next !== vintage) {
       picked = null;
       $('chart').hidden = true;
@@ -608,11 +622,19 @@
       if (pair.includes('2021')) note += ' · inkl. Teilwiederholung in Berlin';
       if (pair.includes('2005')) note += ' · inkl. Nachwahl Dresden I';
     } else if (states()) note = note.split(' · ')[0] + ' · 16 Bundesländer';
-    if (municipal())
-      note =
-        gemeinde.kind === 'total'
-          ? '2025 · 572 Gebiete mit gemeinsamer Auszählung. Orte per Klick anzeigen.'
-          : '2025 · Nur Urnen- und Sonderwahl. 93 Gebiete gemeinsam ausgezählt.';
+    if (municipal()) {
+      const n = gemeinde.kind === 'urn';
+      note = isCompare()
+        ? '2021 → 2025 · Gemeinsame Vergleichsgebiete.'
+        : names[year] +
+          ' · ' +
+          (n ? 'Nur Urnen- und Sonderwahl. ' : 'Mit Briefwahl. ') +
+          Object.values(gemeinde.meta).filter((m) => m.members.length > 1).length +
+          ' Gebiete gemeinsam ausgezählt.';
+      if (era() !== '2025') note += ' Inkl. Teilwiederholung Berlin 2024.';
+      if (n && era() !== '2025')
+        note += ' Westerheim (08425134) ohne getrennten Briefwahlnachweis ausgeblendet.';
+    }
     $('subtitle').textContent = note;
     $('partyRow').hidden = partyMode();
     $('scaleRow').hidden = mode === 'winner';
@@ -682,7 +704,10 @@
   $('from').onchange = $('to').onchange = () => {
     const a = $('from').value,
       b = $('to').value;
-    if (a < b) changePair(a + '-' + b, b);
+    if (a < b) {
+      cancelGem();
+      changePair(a + '-' + b, b);
+    }
   };
   // Langsame Antworten nach Wechsel des Jahres, der Ebene oder der Einwilligung verwerfen.
   function cancelGem() {
@@ -697,10 +722,11 @@
       message = $('gemMessage');
     message.textContent = 'Gemeinden werden geladen …';
     message.hidden = false;
-    const valid = () => ticket === gemRequest && canGem();
+    const target = era();
+    const valid = () => ticket === gemRequest && canGem() && target === era();
     let data;
     try {
-      data = await Atlas.gem.local(kind, requestedBallot);
+      data = await Atlas.gem.local(kind, requestedBallot, target);
     } catch (e) {
       if (valid()) message.textContent = 'Laden fehlgeschlagen. Bitte Gemeinden erneut wählen.';
       return;
@@ -727,6 +753,7 @@
       if (!valid()) return;
       gemeinde = { ...result, status: 'Supabase', style: 'live' };
       results[active()] = gemeinde.rows;
+      if (isCompare()) results.prior = gemeinde.prior;
     } catch (e) {
       if (!valid()) return;
       gemeinde.status = 'Lokale Daten · Live-Prüfung fehlgeschlagen';
@@ -743,16 +770,24 @@
     preferredLevel = level;
     redraw();
   });
-  bindGroup('modes', (x) => {
-    if (x === 'delta') cancelGem();
-    mode = x;
-    redraw();
-  });
-  $('compare').onclick = () => {
-    cancelGem();
-    slider = !slider;
-    redraw();
-  };
+  // Beim Einstieg aus der Einzelkarte 2021 das verfügbare kommunale Paar wählen.
+  function viewChange(fn) {
+    const was = municipal(),
+      before = isCompare();
+    fn();
+    if (before !== isCompare()) cancelGem();
+    if (was && isCompare() && pair !== '2021-2025') changePair('2021-2025', '2025');
+    else redraw();
+  }
+  bindGroup('modes', (x) =>
+    viewChange(() => {
+      mode = x;
+    }),
+  );
+  $('compare').onclick = () =>
+    viewChange(() => {
+      slider = !slider;
+    });
   $('seats').onclick = () => Atlas.openSeats(isCompare() ? [names.old, names.new] : [names[year]]);
   bindGroup('ballots', (x) => {
     if (municipal()) return loadGem(gemKind, x);

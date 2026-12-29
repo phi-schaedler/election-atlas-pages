@@ -36,7 +36,7 @@ Atlas.chart = function (
     ? 'Anteil ' + names.old + ' → ' + names.new + ' · Differenz in Prozentpunkten'
     : number(b.valid) +
       ' gültig' +
-      (row.label && (vintage === 'gem-urn' || b.voters > b.eligible)
+      (row.label && (vintage.endsWith('-urn') || b.voters > b.eligible)
         ? ''
         : ' · Beteiligung ' + percent((100 * b.voters) / b.eligible));
   const el = $('bars');
