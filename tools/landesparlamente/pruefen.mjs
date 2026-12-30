@@ -31,7 +31,12 @@ function covers(geom, x, y) {
 }
 
 let count = 0;
-for (const key of ['08-2021', '08-2026', '11-2026', '11-2023']) {
+const historical = await Atlas.parliament.oldDistricts(load);
+assert.equal(Object.keys(historical).length, 23);
+const modern = (await load('atlas/bezirke'), data.bezirke);
+const years = [1990, 1995, 1999, 2001, 2006, 2011, 2016, 2021];
+let checkedDistricts = 0;
+for (const key of ['08-2021', '08-2026', '11-2026', '11-2023', ...years.map(y => '11-' + y)]) {
   const land = data.parlamente[key];
   const layers = {};
   for (const kind of ['wk', 'urn']) {
@@ -80,6 +85,35 @@ for (const key of ['08-2021', '08-2026', '11-2026', '11-2023']) {
     if (kind === 'wk') {
       assert.equal(sum, land.valid);
       assert.deepEqual(totals, { ...land.p });
+      const year = Number(key.slice(3));
+      if (key.startsWith('11-') && years.includes(year)) {
+        const choices = Atlas.parliament.options(key);
+        assert.equal(choices.map(([kind]) => kind).join(','), 'wk,area,land');
+        assert.equal(Object.keys(records).length, ({1990: 120, 1995: 90})[year] || 78);
+        const old = year < 2001;
+        const map = old ? historical : modern;
+        assert.equal(Atlas.parliament.oldBerlin(key), old);
+        assert.equal(Object.keys(land.areas).length, old ? 23 : 12);
+        assert.equal(Object.values(land.seats).reduce((a,b) => a+b, 0), land.total);
+        // Historische Nummern wurden nach der Bezirksreform neu vergeben.
+        for (const [id, district] of Object.entries(land.areas)) {
+          assert.ok(map[id]?.coordinates?.length, key + ' ' + id);
+          const parts = Object.entries(records).filter(([wk]) => wk.startsWith(id.slice(-2)));
+          assert.ok(parts.length > 0);
+          assert.equal(parts.reduce((sum, [,wk]) => sum + wk.valid, 0), district.valid);
+          for (const party of Object.keys(land.p)) {
+            const votes = parts.reduce((sum, [,wk]) => sum + wk.p[party], 0);
+            assert.equal(votes, district.p[party], key + ' ' + id + ' ' + party);
+          }
+          checkedDistricts++;
+        }
+        // Alexanderplatz und Rathaus Spandau liegen beidseits der Reform in eindeutigen Bezirken.
+        for (const [x,y,before,after] of [[13.413,52.5219,'01','01'],[13.201,52.535,'08','05']]) {
+          const ids = Object.keys(geo).filter(id => covers(geo[id], x, y));
+          assert.equal(ids.length, 1, key);
+          assert.equal(ids[0].slice(0,2), old ? before : after, key);
+        }
+      }
     } else {
       const brief = key === '11-2026' ? 745233 : 676705;
       assert.equal(sum + brief, land.valid);
@@ -95,5 +129,6 @@ for (const key of ['08-2021', '08-2026', '11-2026', '11-2023']) {
     console.log(key, unit, Object.keys(geo).length, sum);
   }
 }
-assert.equal(count, 5095);
-console.log('Alle 5.095 Ergebnisgebiete geprüft.');
+assert.equal(count, 5773);
+assert.equal(checkedDistricts, 129);
+console.log('5.773 Detailgebiete und 129 historische Berliner Bezirksergebnisse geprüft.');

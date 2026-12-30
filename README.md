@@ -5,6 +5,14 @@
 
 [Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
+## Abgeordnetenhaus Berlin seit 1990
+
+[Wahlkreise 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1990) · [Bezirke 1995](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1995&ebene=area) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place)
+
+Öffne **Wahldaten → Landesparlamentswahl → Berlin**. Die acht Termine von 1990 bis 2021 starten mit den Wahlkreisen. Über die Kartenebene wechselst du zu den Bezirken oder zum gesamten Land. Alle drei Ebenen enthalten die Briefwahl. Klickst du einen Wahlkreis an, siehst du die absoluten Zweitstimmen und die Anteile an den gültigen Zweitstimmen.
+
+Vor der Bezirksreform gab es 23 Bezirke. Seit 2001 sind es zwölf. Die Kennung 01 stand zum Beispiel früher für Mitte und umfasst seit 2001 auch Tiergarten und Wedding. „Vor Ort“ ordnet die Koordinate den Flächen für jeden Termin neu zu. Derselbe Ort kann daher in unterschiedlich großen Wahlkreisen liegen. Die Ergebnisse beziehen sich immer auf die gesamte angezeigte Fläche. Ein Vergleich allein über die Nummer ist ungeeignet.
+
 ## Der Einstieg in den Wal-Atlas
 
 Auf der Startseite springt ein animierter Orca aus dem Wasser. Die Illustration, die Schrift und die Navigation benötigen keine Drittanbieter. Die Taste unten rechts hält die Animation an. Bei reduzierter Bewegung im Betriebssystem startet sie pausiert.
@@ -187,7 +195,7 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 
 | Hauptbereich | Bedienung |
 | --- | --- |
-| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste enthält genau die beiden letzten Wahlen dieses Landes. |
+| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste zeigt in Berlin alle Termine seit 1990, in den übrigen Ländern die beiden jüngsten Wahlen. |
 | Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht Wahlen wie Europa und Bundestag auf gemeinsamer Ebene. Für die Berliner Europawahlen zeigt der Schieber auf Wunsch die jeweiligen Wahlbezirke. Beide Ansichten lassen die Zeitleiste weg. |
 | Vor Ort | Suche einen Ort, eine PLZ, eine Adresse mit Hausnummer und Ort oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
 
@@ -199,7 +207,7 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 
 ### Landesparlamentswahlen
 
-Die Auswahl umfasst alle 16 Länder einschließlich Abgeordnetenhaus und Bürgerschaften. Pro Land startet die Karte mit der jüngsten Wahl. Beim Wechsel des Landes wird die Zeitleiste neu aufgebaut. Der Link in der Adresszeile enthält Land und Jahr. Unter „Vor Ort → Bundesland“ stehen beide Landesergebnisse für den ausgewählten Ort.
+Die Auswahl umfasst alle 16 Länder einschließlich Abgeordnetenhaus und Bürgerschaften. Pro Land startet die Karte mit der jüngsten Wahl. Beim Wechsel des Landes wird die Zeitleiste neu aufgebaut. Der Link in der Adresszeile enthält Land und Jahr. Unter „Vor Ort → Bundesland“ stehen die verfügbaren Landesergebnisse für den ausgewählten Ort. Die Tabelle zeigt die beiden jüngsten Termine je Land.
 
 | Land | Frühere Wahl | Jüngste Wahl |
 | --- | --- | --- |
@@ -220,9 +228,9 @@ Die Auswahl umfasst alle 16 Länder einschließlich Abgeordnetenhaus und Bürger
 | [Schleswig-Holstein](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=01&jahr=2022) | 07.05.2017 | 08.05.2022 |
 | [Thüringen](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=16&jahr=2024) | 27.10.2019 | 01.09.2024 |
 
-Berlin 2023 bezeichnet die vollständige Wiederholungswahl der Abgeordnetenhauswahl 2021. Sie wird einmal gezählt. Die Sitzleiste bildet die Sitzverteilung aus dem Wahlergebnis ab. Für Hamburg und Bremen sind bis zu fünf Stimmen möglich, in Bayern zählen Erst- und Zweitstimmen zusammen. Deshalb verwenden wir für die Wahlbeteiligung ausschließlich die Zahl der Wählenden und der Wahlberechtigten.
+In Berlin zeigt die Zeitleiste zehn Termine. Die [für ungültig erklärte Wahl vom 26.09.2021](https://www.berlin.de/gerichte/sonstige-gerichte/verfassungsgerichtshof/pressemitteilungen/2022/pressemitteilung.1265423.php) bleibt als historisches Ergebnis abrufbar. Die vollständige Wiederholungswahl vom 12.02.2023 hat einen eigenen Eintrag. Die Sitzleiste bildet die Sitzverteilung aus dem Wahlergebnis ab. Für Hamburg und Bremen sind bis zu fünf Stimmen möglich, in Bayern zählen Erst- und Zweitstimmen zusammen. Deshalb verwenden wir für die Wahlbeteiligung ausschließlich die Zahl der Wählenden und der Wahlberechtigten.
 
-Alle 32 Wahlen zeigen das Landesergebnis. Für zehn Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg oder Berlin bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
+Alle 40 Wahltermine zeigen das Landesergebnis. Für 18 Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg oder Berlin bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
 
 | Wahl | Startansicht | Weitere Ebenen | Gültige Stimmen in der Startansicht | Gültige Stimmen im Land |
 | --- | --- | --- | ---: | ---: |
@@ -230,12 +238,20 @@ Alle 32 Wahlen zeigen das Landesergebnis. Für zehn Termine liegen zusätzliche 
 | [Baden-Württemberg 2021](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2021) | 70 Wahlkreise | Land | 4.859.651 | 4.859.651 |
 | [Berlin 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2026) | 2.542 Urnenwahlbezirke | 78 Wahlkreise, 12 Bezirke, Land | 1.080.439 | 1.825.672 |
 | [Berlin 2023](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2023) | 2.257 Urnenwahlbezirke | 78 Wahlkreise, 12 Bezirke, Land | 840.155 | 1.516.860 |
+| [Berlin 2021 (ungültig erklärt)](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2021) | 78 Wahlkreise | 12 Bezirke, Land | 1.821.664 | 1.821.664 |
+| [Berlin 2016](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2016) | 78 Wahlkreise | 12 Bezirke, Land | 1.635.169 | 1.635.169 |
+| [Berlin 2011](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2011) | 78 Wahlkreise | 12 Bezirke, Land | 1.461.185 | 1.461.185 |
+| [Berlin 2006](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2006) | 78 Wahlkreise | 12 Bezirke, Land | 1.377.355 | 1.377.355 |
+| [Berlin 2001](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2001) | 78 Wahlkreise | 12 Bezirke, Land | 1.623.338 | 1.623.338 |
+| [Berlin 1999](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1999) | 78 Wahlkreise | 23 Bezirke, Land | 1.563.576 | 1.563.576 |
+| [Berlin 1995](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1995) | 90 Wahlkreise | 23 Bezirke, Land | 1.669.186 | 1.669.186 |
+| [Berlin 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1990) | 120 Wahlkreise | 23 Bezirke, Land | 2.019.198 | 2.019.198 |
 
 In Baden-Württemberg hatte jede Person 2021 eine Stimme. Sie galt für die Kandidatur und gegebenenfalls für deren Partei. 2026 zeigt die Karte die Zweitstimmen für die Landeslisten. Beide Karten enthalten die Briefwahl. In Berlin zählen für die folgenden Karten die Zweitstimmen.
 
-In Berlin bezieht sich die feinste Karte auf die Stimmabgabe im Wahllokal. Eine Briefwahlgruppe kann mehrere Urnenwahlbezirke umfassen. Für die nächsthöhere Ebene zählen alle Urnen- und Briefwahlbezirke genau einmal. Für beide Jahre wurden auch die Summen pro Partei abgeglichen. Der Anteil einer Partei bezieht sich immer auf die gültigen Stimmen der angezeigten Ebene.
+In Berlin bezieht sich die feinste Karte 2023 und 2026 auf die Stimmabgabe im Wahllokal. Eine Briefwahlgruppe kann mehrere Urnenwahlbezirke umfassen. Für die nächsthöhere Ebene zählen alle Urnen- und Briefwahlbezirke genau einmal. Für beide Jahre wurden auch die Summen pro Partei abgeglichen. Der Anteil einer Partei bezieht sich immer auf die gültigen Stimmen der angezeigten Ebene.
 
-Im Bereich [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) zeigt „Wahlgebiete“ die beiden Landesparlamentswahlen zuerst. Fehlt für ein Jahr eine feinere Zuordnung, wird ausschließlich der als solcher gekennzeichnete Landeswert angeboten. Ein Orts- oder PLZ-Treffer steht für einen Referenzpunkt. Bei geteilten Städten wie Stuttgart am besten eine genaue Adresse suchen. Die Auswahl „Bundesland“ zeigt für jedes Jahr den Landeswert.
+Im Bereich [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) zeigt „Wahlgebiete“ die verfügbaren Landesparlamentswahlen zuerst. Fehlt für ein Jahr eine feinere Zuordnung, wird ausschließlich der als solcher gekennzeichnete Landeswert angeboten. Ein Orts- oder PLZ-Treffer steht für einen Referenzpunkt. Bei geteilten Städten wie Stuttgart am besten eine genaue Adresse suchen. Die Auswahl „Bundesland“ zeigt für jedes Jahr den Landeswert.
 
 Mecklenburg-Vorpommern und Sachsen-Anhalt zeigen 2021 und 2026 acht bzw. 14 Kreise und kreisfreie Städte mit vereinfachten Grenzen von 2024. Brandenburg 2024 zeigt 194 Gemeinden und Ämter, Sachsen 2024 zeigt 418 Gemeinden. Bei einer einzelnen Landesfläche wird der Anteil auf einer festen Skala von 0 bis 50 % eingefärbt. Für höhere Werte gilt der kräftigste Ton.
 
@@ -254,11 +270,28 @@ Mecklenburg-Vorpommern und Sachsen-Anhalt zeigen 2021 und 2026 acht bzw. 14 Krei
 - [Amt für Statistik Berlin-Brandenburg](https://www.statistik-berlin-brandenburg.de/abgeordnetenhauswahlen-bvv-berlin/), Blatt AGH_W2. Die Kennung W steht für Urnenwahl, B für Briefwahl. Im Wahlkreisergebnis sind 2026 zusätzlich 745.233 und 2023 zusätzlich 676.705 gültige Briefwahlstimmen enthalten.
 - [Amt für Statistik Berlin-Brandenburg 2026 / Wahlgebiete für die Wahl zum 20. Abgeordnetenhaus von Berlin 2026](https://daten.berlin.de/datensaetze/wahlgebiete-fur-die-wahl-zum-20-abgeordnetenhaus-von-berlin-2026-wfs-bc61142d), [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/). Der WFS-Layer `agh2026_uwb` liefert zwei Teilflächen für 08511 in Neukölln. Beide bilden einen einzigen Ergebnisbereich.
 - Für die Wiederholungswahl wurden die [amtlichen Urnenwahlbezirke 2021](https://daten.berlin.de/datensaetze/geometrien-wahlbezirke-bundestagswahl-abgeordnetenhaus-berlin-2021) des Amts für Statistik Berlin-Brandenburg (CC BY) genutzt. Alle 2.257 Schlüssel und die Zuordnungen zu Wahlkreis und Briefwahlbezirk stimmen mit der Ergebnistabelle 2023 überein.
-- Grenzen aus ETRS89/UTM 32N bzw. 33N wurden an gemeinsamen Kanten vereinheitlicht, für die Anzeige vereinfacht und in WGS84 umgerechnet. Berliner Wahlkreise entstanden aus den Urnenwahlbezirken des jeweiligen Wahljahrs. Die Geometrien in `data/atlas/land-*.js` sind als TWKB mit sieben Nachkommastellen gespeichert.
-- `atlas-ergebnisse?paket=landdetails` liefert alle sechs Detaildatensätze gemeinsam aus `registry.ea_parlament_ebene` und `registry.ea_parlament_gebiet`. Die Felder je Gebiet sind Wahlkreisverweis, Name und Stimmen in Reihenfolge von `parties`. Die Rückfallkopie liegt in `data/atlas/landdetails.js`. Die Zuordnung des Suchpunkts geschieht im Browser. Mit `node tools/landesparlamente/pruefen.mjs` lassen sich die Stimmen und die geometrische Zuordnung aller 5.095 Ergebnisgebiete lokal prüfen.
+- Grenzen aus ETRS89/UTM 32N bzw. 33N wurden an gemeinsamen Kanten vereinheitlicht, für die Anzeige vereinfacht und in WGS84 umgerechnet. Die Berliner Wahlkreiskarten 2016, 2021, 2023 und 2026 basieren auf den Urnenwahlbezirken. Die Wiederholungswahl nutzt den Gebietsstand von 2021. Die Geometrien in `data/atlas/land-*.js` sind als TWKB mit sieben Nachkommastellen gespeichert.
+- `atlas-ergebnisse?paket=landdetails` liefert alle 14 Detaildatensätze gemeinsam aus `registry.ea_parlament_ebene` und `registry.ea_parlament_gebiet`. Die Felder je Gebiet sind Wahlkreisverweis, Name und Stimmen in Reihenfolge von `parties`. Die Rückfallkopie liegt in `data/atlas/landdetails.js`. Die Zuordnung des Suchpunkts geschieht im Browser. Mit `node tools/landesparlamente/pruefen.mjs` lassen sich die Stimmen und Kartenschlüssel der 5.773 Detailgebiete sowie die 129 neuen historischen Berliner Bezirkssummen lokal prüfen.
 - Landeswahlleitung Mecklenburg-Vorpommern, [2021](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2021/Ergebnisse/) und [2026](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2026/Ergebnisse/). Absolute Zweitstimmen aus l_gemeinden.csv mit Briefwahlgruppen nach Kreisschlüssel summiert.
 - Statistisches Landesamt Sachsen-Anhalt, [2021](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt21/erg/csv/lt21dat1.csv) und [2026](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/downloads.html). KRS-Gesamtergebnisse ohne doppelte Zählung der Urnen- und Briefwahl.
 - Bei aktivierter Datenbank lädt die Karte das gemeinsame Paket `atlas-ergebnisse?paket=parlamente` aus `registry.ea_parlament` und `registry.ea_parlament_partei`. Die neuen Teilgebiete werden je Partei gegen das Landesergebnis geprüft. Ohne Freigabe und bei Lieferfehlern dient `data/atlas/parlamente.js` als lokale Kopie. Die bereits vorhandenen Detailkarten nutzen weiterhin das Regionalpaket.
+
+### Berliner Ergebnisse und historische Grenzen
+
+Die acht ergänzten Tabellen enthalten 678 Wahlkreise. Jede Zeile stammt aus dem Berliner Wahlbericht des betreffenden Jahres. Bei 1990 und 1995 wurden die gescannten Tabellen zeilenweise ausgelesen und Lesefehler anhand der Bezirkssummen und der Originalseiten korrigiert. Die Bezirkswerte entstehen aus der Summe der Wahlkreise. Die Landeswerte wurden mit den [langen Reihen des Amts für Statistik Berlin-Brandenburg](https://www.statistik-berlin-brandenburg.de/abgeordnetenhauswahlen-bvv-berlin/) abgeglichen. Die Landesmandate folgen der Tabelle 4.8 des Berichts 2021. Für 1990 bleiben GRÜNE/AL und B90/Gr mit zwölf und elf Sitzen getrennt. Die PDS trägt die gemeinsame Farbe mit Die Linke.
+
+| Bericht der Berliner Landeswahlleitung | PDF-Seiten der Zweitstimmen | Kartengrundlage |
+| --- | --- | --- |
+| [1990](https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/landeswahlleiter_bt_1990_bea.pdf) | 42–43 | Karte auf PDF-Seite 9, digitalisiert |
+| [1995](https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/landeswahlleiter_ah_bvv_4j-95_bea.pdf) | 62–65 | Karte auf PDF-Seite 189, digitalisiert |
+| [1999](https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/landeswahlleiterbericht_ah1999.pdf) | 72–75 | Vektorkarte auf PDF-Seite 173 |
+| [2001](https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/landeswahlleiterbericht_ah2001.pdf) | 62–65 | Vektorkarte auf PDF-Seite 145 |
+| [2006](https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/landeswahlleiterbericht_ah06.pdf) | 32–35 | Vektorkarte auf PDF-Seite 149 |
+| [2011](https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/sb_b7-2-3-j05-11_be.pdf) | 32–35 | Vektorkarte auf PDF-Seite 155 |
+| [2016](https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/sb_b07-02-03_2016j05_be-1.pdf) | 21–98 | [Urnenwahlbezirke 2016, AfS](https://www.statistik-berlin-brandenburg.de/opendata/RBS_OD_UWB_AGH_09_2016.zip), nach AWK zusammengefasst |
+| [2021](https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/sb_b07-02-03_2021j05_be_ah_bvv-2.pdf) | 21–98 | Wahlkreise wie 2023, Einteilung von 2021 |
+
+**Genauigkeit der Karte.** Die Wahlkreise bis einschließlich 2011 sind aus amtlichen Übersichtskarten georeferenziert und vereinfacht. Für 1990 und 1995 wurden die Karten an die Bezirksumrisse von 1999 angepasst. Beschriftungen verdecken einzelne Linien. Die genaue Zuordnung von Adressen nahe einer Grenze ist daher unsicher. Für die Bezirksansicht dienen bis 1999 die 23 Bezirke des Kartenstands 1999, ab 2001 die zwölf Bezirke der vorhandenen Berlin-Karte. Es wurden keine Stimmen räumlich umgerechnet oder geschätzt.
 
 ### Datenbestand der Europawahlen
 
