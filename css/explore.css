@@ -485,3 +485,26 @@
 .explore main:has(#timeline.wal-short):has(#chart:not([hidden])) .leaflet-tooltip-pane {
   display: none;
 }
+
+/* Nur im Vergleich unterschiedlicher Zuschnitte ist die linke Karte selbst anklickbar. */
+.explore #map.eube-pair .leaflet-before-pane svg path.leaflet-interactive {
+  pointer-events: auto;
+}
+
+.explore .berlin-link {
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 9px;
+  border: 1px solid #087771;
+  border-radius: 7px;
+  background: #f0fbfa;
+  color: #075d59;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.explore .berlin-link:is(:hover, :focus-visible) {
+  color: white;
+  background: #075d59;
+}

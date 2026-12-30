@@ -13,6 +13,31 @@ Auf der Startseite springt ein animierter Orca aus dem Wasser. Die Illustration,
 
 Die bisherige Projektadresse bleibt erhalten. Alte Links mit `jahr`, `stimme`, `wk`, `vergleich` oder `#quellen` führen direkt zur Bundestagskarte. Beim direkten Aufruf einer Karte ohne gespeicherte Auswahl bleiben optionale Dienste bis zur Freigabe deaktiviert.
 
+## Europawahl in Berlin · 30.12.2026
+
+[Urnenwahl 2024](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=eu&jahr=2024&ebene=urn) · [Mit Briefwahl](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=eu&jahr=2024&ebene=brief) · [Vergleich 2019 und 2024](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=compare&raum=be-urn&von=be19&bis=be24) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place)
+
+Wähle **Wahldaten → Europawahl** und auf der Zeitleiste 2014, 2019 oder 2024. In der Kreisansicht schaltet die Karte ab Zoomstufe 10 auf Urnenwahlbezirke, wenn ihre Mitte in Berlin liegt. Beim Herauszoomen kehrst du zur Kreiskarte zurück. Über **Kartenebene** kannst du eine Berliner Ebene fest auswählen. **Ergebnis Berlin** öffnet die Stadtwerte mit Briefwahl, **Deutschland** führt zurück zur Kreiskarte.
+
+| Europawahl | Urnenwahlbezirke | Gemeinsame Gebiete mit Briefwahl | Gültig im Wahllokal | Gültig per Brief | Zusammen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2014 | 1.709 | 529 | 827.763 | 331.903 | 1.159.666 |
+| 2019 | 1.800 | 718 | 1.040.265 | 467.092 | 1.507.357 |
+| 2024 | 2.220 | 1.205 | 875.854 | 669.275 | 1.545.129 |
+
+**Ohne Briefwahl** siehst du die Stimmen aus dem jeweiligen Wahllokal. Die Karte lässt die Beteiligung auf dieser Ebene offen, weil Briefstimmen fehlen. **Mit Briefwahl** fasst der Atlas zusammengehörige Urnenwahlbezirke zusammen und addiert einmal die Stimmen ihres gemeinsamen Briefwahlbezirks. **Beispiel Mitte 2024** · 288 gültige Stimmen aus 01W100, 296 aus 01W101 und 447 aus 01B1A ergeben 1.031 gültige Stimmen. Die einzelnen Urnen und das gemeinsame Gebiet enthalten damit zum Teil dieselben Stimmen.
+
+Im **Vergleichsrechner → Wahlarten und Regionen** kannst du die beiden Berliner EU-Ebenen mit dem Schieber vergleichen. Jede Seite zeigt ihre eigenen Grenzen. Eine gleich gebliebene Kennung kann ein anderes Gebiet bezeichnen. **Differenz · Bezirke** wechselt deshalb für beide Jahre zu den zwölf Verwaltungsbezirken einschließlich Briefwahl und berechnet den Anteil bei B abzüglich des Anteils bei A in Prozentpunkten. Auch die Vergleiche mit der Bundestagswahl 2025 und der Berliner Wiederholungswahl 2023 bleiben auf dieser Ebene verfügbar.
+
+**Vor Ort** ordnet eine Adresse oder einen Kartenpunkt für jedes Wahljahr gesondert zu. Bei eindeutiger Zuordnung stehen pro Wahl drei Einträge unter „Europawahl“. Ein Klick öffnet die Fläche und das vollständige Ergebnis. Eine PLZ liefert nur einen Näherungspunkt. Für frühere Europawahlen zeigt der Atlas weiterhin die verfügbaren Kreis- oder Landeswerte.
+
+### Daten und Prüfung der Berliner Europawahlen
+
+- © Amt für Statistik Berlin-Brandenburg, [endgültige Wahlbezirksergebnisse](https://www.statistik-berlin-brandenburg.de/wahlen-berlin-wahlbezirksergebnisse/), bearbeitet, [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/). Der Atlas verwendet die absoluten Stimmenzahlen und berechnet die Anteile aus den gültigen Stimmen.
+- © Amt für Statistik Berlin-Brandenburg, Wahlgebiete [2014](https://daten.berlin.de/datensaetze/geometrien-der-europawahl-berlin-2014) und [2019](https://daten.berlin.de/datensaetze/geometrien-der-wahlbezirke-fur-die-europawahl-2019-in-berlin) (CC BY) sowie [2024](https://daten.berlin.de/datensaetze/geometrien-der-wahlbezirke-fur-die-wahl-des-europaischen-parlaments-in-berlin-2024) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Für den Browser wurden die gemeinsamen Kanten aufbereitet, die Umrisse vereinfacht und in WGS 84 umgerechnet. Die Gebiete mit Briefwahl entstehen aus der amtlichen Zuordnung der Urnen zu den Briefwahlbezirken.
+- Die drei Pakete `eube2014`, `eube2019` und `eube2024` liegen in PostgreSQL/PostGIS. Die Tabelle `registry.ea_eu_zuordnung` verbindet die Urnen mit ihrer Briefwahlauszählung je Jahr. Nach Freigabe fragt die Karte die vollständigen Jahrestabellen bei `atlas-ergebnisse` ab. Die Prüfung und Aggregation laufen in [js/eu-berlin.js](./js/eu-berlin.js). Bei abgelehnter Freigabe oder fehlgeschlagener Abfrage stehen die geprüften Pakete in `data/atlas/` bereit. Alle Grenzdateien stammen vom Webhost.
+- `node tools/europawahlen/berlin.mjs` prüft die Geometriezuordnung, gültige und ungültige Stimmen, Beteiligungszahlen, jede Partei gegen das amtliche Landesergebnis, die Briefwahlgruppen und die zwölf Berliner Bezirksergebnisse von 2024. Fehlerhafte Eingaben müssen abgewiesen werden.
+
 ## Gemeindeergebnisse 2021 und Vergleich mit 2025
 
 [Bundestagswahl 2021](https://phi-schaedler.github.io/election-atlas-pages/karte.html?jahr=2021&ebene=gemeinden) · [Vergleich mit Schieber](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1&ebene=gemeinden) · [Gewinn und Verlust](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1&ebene=gemeinden&modus=delta)
@@ -124,7 +149,7 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 | Hauptbereich | Bedienung |
 | --- | --- |
 | Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste enthält genau die beiden letzten Wahlen dieses Landes. |
-| Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht zwei Wahlen auf einer gemeinsamen Gebietsebene, etwa Europa und Bundestag. Beide Ansichten lassen die Zeitleiste weg. |
+| Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht Wahlen wie Europa und Bundestag auf gemeinsamer Ebene. Für die Berliner Europawahlen zeigt der Schieber auf Wunsch die jeweiligen Wahlbezirke. Beide Ansichten lassen die Zeitleiste weg. |
 | Vor Ort | Suche einen Ort, eine PLZ, eine Adresse mit Hausnummer und Ort oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
 
 ### Drei Beispiele
@@ -207,9 +232,9 @@ Mecklenburg-Vorpommern und Sachsen-Anhalt zeigen 2021 und 2026 acht bzw. 14 Krei
 | 1999 | 440 | 27.059.273 | Kreis |
 | 2004 | 439 | 25.783.678 | Kreis |
 | 2009 | 413 | 26.333.444 | Kreis |
-| 2014 | 402 | 29.355.092 | Kreis |
-| 2019 | 401 | 37.396.889 | Kreis |
-| 2024 | 400 | 39.810.489 | Kreis |
+| 2014 | 402 | 29.355.092 | Kreis, in Berlin Urnenwahlbezirk |
+| 2019 | 401 | 37.396.889 | Kreis, in Berlin Urnenwahlbezirk |
+| 2024 | 400 | 39.810.489 | Kreis, in Berlin Urnenwahlbezirk |
 
 Die 3.973 amtlichen Kreiszeilen sind in allen Jahrgängen über „Kreisergebnis“ abrufbar. Die vier frühen Jahrgänge haben in diesem Paket keine geprüften Kreisumrisse. Bis 1989 liegen Ergebnisse für zehn westdeutsche Länder ohne Berlin vor. Eine graue Fläche ist kein Nullwert.
 
