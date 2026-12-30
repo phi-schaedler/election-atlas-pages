@@ -13,7 +13,7 @@ Atlas.direct = (() => {
       Number.isSafeInteger(w.valid) &&
       ((w.party === 'Parteilose' && w.votes === null && w.grouped === true) ||
         (Number.isSafeInteger(w.votes) && w.votes > 0 && w.valid >= w.votes)) &&
-      ['direct', 'declined', 'uncovered'].includes(w.status) &&
+      ['direct', 'declined', 'uncovered', 'annulled'].includes(w.status) &&
       (w.later == null || (w.status === 'uncovered' && /^\d{4}-\d{2}-\d{2}$/.test(w.later)))
     );
   }
@@ -46,6 +46,7 @@ Atlas.direct = (() => {
     return w;
   }
   function status(w) {
+    if (w.status === 'annulled') return 'Wahl 2021 für ungültig erklärt · 2023 wiederholt';
     if (w.status === 'declined') return 'Gewählt · Mandat nicht angenommen';
     if (w.status === 'uncovered') {
       const extra = w.later ? ' Nachgerückt am ' + w.later.split('-').reverse().join('.') + '.' : '';

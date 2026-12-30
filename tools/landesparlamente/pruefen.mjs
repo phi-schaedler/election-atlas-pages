@@ -132,3 +132,62 @@ for (const key of ['08-2021', '08-2026', '11-2026', '11-2023', ...years.map(y =>
 assert.equal(count, 5773);
 assert.equal(checkedDistricts, 129);
 console.log('5.773 Detailgebiete und 129 historische Berliner Bezirksergebnisse geprüft.');
+
+// Pro Wahlkreis genau eine erstplatzierte Person. Die Briefwahl zählt nur ab Wahlkreisebene.
+for (const name of ['erststimmen', 'berlin-erststimmen']) await script('js/' + name + '.js');
+await load('atlas/beerst');
+Atlas.agh.validate(data.beerst);
+const sum = list => list.reduce((a,b) => a+b, 0);
+let constituencies = 0, nominees = 0, polling = 0, validFirst = 0, declined = 0;
+for (const year of [...years, 2023, 2026]) {
+  const key = '11-' + year;
+  const { records, areas, land, pollingPlaces } = Atlas.agh.result(key);
+  const number = ({1990:120, 1995:90})[year] || 78;
+  assert.equal(Object.keys(records).length, number);
+  assert.equal(sum(Object.values(land.victories)), number);
+  assert.equal(sum(Object.values(land.p)), land.valid);
+  assert.equal(Object.keys(areas).length, year < 2001 ? 23 : 12);
+  for (const [id, district] of Object.entries(areas)) {
+    const list = Object.entries(records).filter(([wk]) => wk.startsWith(id.slice(-2)));
+    assert.ok(list.length > 0);
+    assert.equal(sum(list.map(([,r]) => r.valid)), district.valid);
+  }
+  assert.equal(sum(Object.values(areas).map(r => r.valid)), land.valid);
+  for (const r of Object.values(records)) {
+    const w = r.firstPlace;
+    assert.ok(Atlas.direct.valid(w));
+    assert.equal(w.name, r.names[w.party]);
+    assert.equal(w.valid, sum(Object.values(r.p)));
+    assert.equal(w.votes, Math.max(...Object.values(r.p)));
+    assert.equal(w.votes, r.p[w.party]);
+    assert.equal(w.status === 'annulled', year === 2021);
+    if (w.status === 'declined') declined++;
+    if (year === 2026) assert.deepEqual(Object.keys(r.p).sort(), Object.keys(r.names).sort());
+    else assert.equal(Object.keys(r.names).length, 1);
+    constituencies++;
+    nominees += Object.keys(r.names).length;
+  }
+  validFirst += land.valid;
+  if (year < 2023) continue;
+  const urns = pollingPlaces(await Atlas.parliament.layer(key, 'urn', load, async () => {}));
+  assert.equal(Object.keys(urns).length, year === 2026 ? 2542 : 2257);
+  const localTotals = {};
+  for (const r of Object.values(urns)) {
+    assert.equal(r.firstPlace, records[r.parent].firstPlace);
+    const t = localTotals[r.parent] ??= {};
+    for (const [party, n] of Object.entries(r.p)) t[party] = (t[party] || 0) + n;
+    polling++;
+  }
+  assert.equal(Object.keys(localTotals).length, 78);
+  for (const [id, votes] of Object.entries(localTotals))
+    for (const [party, n] of Object.entries(votes)) assert.ok(n <= records[id].p[party]);
+}
+assert.deepEqual([constituencies, nominees, polling, validFirst, declined], [834, 1426, 4799, 16423820, 3]);
+const winner = (year, id) => Atlas.agh.result('11-' + year).records[id].firstPlace;
+assert.equal(winner(1999, '2203').name, 'Karin Hopfmann');
+assert.equal(winner(1999, '2303').name, 'Kerstin Anding');
+assert.equal(winner(2023, '0501').name, 'Bettina Meißner');
+assert.equal(winner(2026, '0501').name, 'Tommy Tabor');
+assert.equal(winner(2026, '0501').votes, 5184);
+assert.equal(Atlas.agh.result('11-2026').records['0501'].p.CDU, 5150);
+console.log('834 Erstplatzierte, 1.426 Namen und 4.799 Urnenwahlergebnisse geprüft.');

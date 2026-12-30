@@ -508,3 +508,69 @@
   color: white;
   background: #075d59;
 }
+
+/* Die Auswahl der Stimmenart und die Namenssuche gelten nur für Berlin. */
+.explore #ballots[hidden] { display: none; }
+.explore #ballots { margin-top: 3px; }
+.explore #aghFind { margin: 0; min-width: 0; }
+.explore #aghFind input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #ccd5e0;
+  color: #142942;
+  border-radius: 7px;
+  padding: 9px;
+  font: inherit;
+  font-size: 13px;
+}
+.explore #aghFind div:not(:empty) {
+  display: grid;
+  padding: 5px;
+  border: 1px solid #dfe5ec;
+  border-radius: 7px;
+  margin-top: 4px;
+  max-height: 205px;
+  overflow-y: auto;
+}
+.explore #aghFind button {
+  text-align: left;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #183758;
+  font: 500 12px/1.45 system-ui, sans-serif;
+  padding: 7px;
+}
+.explore #aghFind button:hover, .explore #aghFind button:focus-visible { background: #e7f2ff; }
+.explore .agh-parent {
+  border: 0;
+  padding: 0;
+  margin-top: 5px;
+  background: transparent;
+  font: inherit;
+  color: #1654a3;
+  text-decoration: underline;
+}
+.explore .bar .agh-candidate {
+  display: block;
+  white-space: normal;
+  font: 500 12px/1.35 system-ui, sans-serif;
+  color: #3a526a;
+  overflow-wrap: anywhere;
+  margin-top: 2px;
+}
+.explore .bar:has(.agh-candidate) b { min-width: 0; }
+.explore .bar small.agh-candidate { text-align: left; }
+.explore .bar.agh-selected {
+  background: #e9f4ff;
+  box-shadow: 0 0 0 4px #e9f4ff;
+  border-radius: 3px;
+  outline: 1px solid #597c9f;
+  outline-offset: 3px;
+}
+.explore .bar.agh-selected .agh-candidate {
+  color: #123864;
+  font-weight: 700;
+}

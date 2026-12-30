@@ -5,11 +5,47 @@
 
 [Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
+## Berliner Erststimmen
+
+[Erststimmen 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2026&stimme=erste) · [Erststimmen 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1990&stimme=erste)
+
+Unter **Wahldaten → Landesparlamentswahl → Berlin → Erststimmen** kannst du einen Wahlkreis anklicken oder nach Name, Wahlkreis und Nummer suchen. Wie bei der Bundestagswahl zeigt die Personenkarte, wer die meisten Erststimmen erhalten hat, mit Wahlvorschlag, Stimmenzahl, Anteil und Mandatsstatus. Die Suche läuft im Browser und bezieht sich auf das gewählte Jahr.
+
+- **1990 bis 2023** sind die Erstplatzierten namentlich erfasst. Das Diagramm zeigt die Stimmen aller Wahlvorschläge, ältere Einzelbewerbungen teils als Sammelposition. Für 1995, 2006 und 2011 sind drei Fälle gekennzeichnet, in denen eine gewählte Person das Mandat nicht annahm.
+- **2026** sind alle 670 Wahlkreiskandidaturen erfasst. Ein Suchtreffer markiert die zugehörige Zeile im Diagramm. In Spandau 1 (0501) enthält das endgültige Ergebnis 5.184 Stimmen für Tommy Tabor und 5.150 für Bettina Meißner.
+- Die für ungültig erklärte Wahl **2021** zeigt das historische Ergebnis mit Hinweis. Die Wiederholungswahl **2023** ist ein eigener Termin.
+- **Wahlkreise, Bezirke und Land** enthalten die Briefwahl. Im Wahlkreis ist der Nenner die Summe seiner gültigen Erststimmen. Für Bezirke und Land werden die Stimmen vor der Prozentberechnung addiert. Die Sitzverteilung steht unter „Zweitstimmen“.
+- **Urnenwahlbezirke** zeigen 2023 und 2026 nur die Stimmen aus dem Wahllokal. Die Personenkarte bezieht sich auf den übergeordneten Wahlkreis einschließlich Briefwahl. Über „Zum gesamten Wahlkreis“ öffnest du das zugehörige Gesamtergebnis.
+- **Vor Ort** zeigt am gewählten Punkt im jeweiligen Wahlkreis die erstplatzierte Person über den Zweitstimmen nach Partei. Bei historischen Wahlkreisgrenzen bis 2011 kann die Zuordnung nahe der Grenze abweichen.
+
+### Nachweise nach Wahljahr
+
+Die Stimmen stammen aus den Wahlberichten und den Wahlbezirksergebnissen des Amts für Statistik Berlin-Brandenburg bzw. seiner Vorgänger. Für 1990 wurden die Seiten 38–39 mit den Summen auf den Seiten 34–35 abgeglichen. In fünf Wahljahren stammen die Namen aus den verlinkten Mitgliederlisten der Wikipedia. Die Zuordnung erfolgt über Wahltermin, damaligen Wahlkreis und Wahlvorschlag. Die Stimmenanteile werden in allen Jahren aus den amtlichen Stimmen neu berechnet.
+
+| Karte | Wahlkreise | Gültige Erststimmen | Kandidaturen mit Namen | Amtliche Ergebnisse | Namensquelle |
+|---|---:|---:|---:|---|---|
+| [2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2026&stimme=erste) | 78 | 1.812.884 | 670 | [XLSX](https://download.statistik-berlin-brandenburg.de/933b7f91f10a6353/2fe6acfee545/DL_BE_AGHBVV2026.xlsx) | [Bericht S. 21–98](<https://download.statistik-berlin-brandenburg.de/870314b4bc23589b/4d38d373adff/SB_B07-02-03_2026j05_BE.pdf>) |
+| [2023](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2023&stimme=erste) | 78 | 1.514.567 | 78 | [XLSX](https://download.statistik-berlin-brandenburg.de/c6fffa8361dd1404/a8cc1bc593d9/DL_BE_AGHBVV2023.xlsx) | [Wahlbericht](<https://download.statistik-berlin-brandenburg.de/538210b8454f4642/99e340a74910/SB_B07-02-03_2023j05_BE.pdf>) |
+| [2021](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2021&stimme=erste) | 78 | 1.809.486 | 78 | [XLSX](https://download.statistik-berlin-brandenburg.de/641b9780548f801f/c1f241717b0f/DL_BE_AGHBVV2021.xlsx) | [Wahlbericht](<https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/sb_b07-02-03_2021j05_be_ah_bvv-2.pdf>) |
+| [2016](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2016&stimme=erste) | 78 | 1.631.119 | 78 | [XLSX](https://download.statistik-berlin-brandenburg.de/9a30c44fd09550bd/08c09bad46f6/DL_BE_EE_WB_AH2016.xlsx) | [Mitgliederliste (Wikipedia)](<https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Abgeordnetenhauses_von_Berlin_(18._Wahlperiode)>) |
+| [2011](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2011&stimme=erste) | 78 | 1.452.430 | 78 | [XLSX](https://download.statistik-berlin-brandenburg.de/d9502c352fcd146a/fbe7434dddd2/DL_BE_AB2011.xlsx) | [Bericht S. 73–74](<https://digital.zlb.de/viewer/api/v1/records/15424116_2011/files/media/SB_B7_2_3_j05_11_BE.pdf>) |
+| [2006](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2006&stimme=erste) | 78 | 1.362.292 | 78 | [XLSX](https://download.statistik-berlin-brandenburg.de/f0eff065eb995701/7b6b51288e80/DL_BE_AB2006.xlsx) | [Mitgliederliste (Wikipedia)](<https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Abgeordnetenhauses_von_Berlin_(16._Wahlperiode)>) |
+| [2001](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2001&stimme=erste) | 78 | 1.611.768 | 78 | [XLSX](https://download.statistik-berlin-brandenburg.de/908b142cb62c39f7/c0729b1457ec/DL_BE_AB2001.xlsx) | [Mitgliederliste (Wikipedia)](<https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Abgeordnetenhauses_von_Berlin_(15._Wahlperiode)>) |
+| [1999](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1999&stimme=erste) | 78 | 1.554.382 | 78 | [XLSX](https://download.statistik-berlin-brandenburg.de/df9a67896a79bebc/f62e32379f1e/DL_BE_AB1999.xlsx) | [Bericht S. 120–121](<https://www.berlin.de/ba-steglitz-zehlendorf/politik-und-verwaltung/bezirksverordnetenversammlung/archiv/mdb-landeswahlleiterbericht_ah1999.pdf>) |
+| [1995](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1995&stimme=erste) | 90 | 1.659.906 | 90 | [XLSX](https://download.statistik-berlin-brandenburg.de/c863dafb3cdb1d3d/1b1c0437df75/DL_BE_AB1995.xlsx) | [Mitgliederliste (Wikipedia)](<https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Abgeordnetenhauses_von_Berlin_(13._Wahlperiode)>) |
+| [1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1990&stimme=erste) | 120 | 2.014.986 | 120 | [PDF](https://www.berlin.de/wahlen/historie/berliner-wahlen/ergebnisberichte/landeswahlleiter_bt_1990_bea.pdf) | [Mitgliederliste (Wikipedia)](<https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Abgeordnetenhauses_von_Berlin_(12._Wahlperiode)>) |
+
+### Bereitstellung und Kontrolle
+
+Mit freigegebenen Live-Daten lädt der Atlas das Paket [beerst](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/atlas-ergebnisse?paket=beerst) über die Supabase-Funktion `atlas-ergebnisse`. Die Tabellen für Ergebnisse und Kandidaturen liegen im Schema `registry`. Ohne Freigabe oder bei einem Ausfall verwendet die Website [data/atlas/beerst.js](data/atlas/beerst.js). Beide Varianten enthalten dieselben Wahlkreisnummern. Die Geometrien und die Zuordnung der Wahllokale zu den Wahlkreisen stammen aus den bereits vorhandenen Kartenebenen.
+
+Mit `node tools/landesparlamente/pruefen.mjs` im Projektordner prüfst du die 834 Wahlkreisergebnisse, 1.426 namentlich erfasste Kandidaturen und 4.799 Ergebnisse aus Wahllokalen. Der Test vergleicht Stimmen, Personen, Mehrheiten und Summen pro Wahljahr. Er hält die Wahlkreise 2203 und 2303 von 1999 auseinander und prüft das Endergebnis in Spandau 1 von 2026.
+
 ## Abgeordnetenhaus Berlin seit 1990
 
 [Wahlkreise 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1990) · [Bezirke 1995](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1995&ebene=area) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place)
 
-Öffne **Wahldaten → Landesparlamentswahl → Berlin**. Die acht Termine von 1990 bis 2021 starten mit den Wahlkreisen. Über die Kartenebene wechselst du zu den Bezirken oder zum gesamten Land. Alle drei Ebenen enthalten die Briefwahl. Klickst du einen Wahlkreis an, siehst du die absoluten Zweitstimmen und die Anteile an den gültigen Zweitstimmen.
+Öffne **Wahldaten → Landesparlamentswahl → Berlin**. Die acht Termine von 1990 bis 2021 starten mit den Wahlkreisen. Über die Kartenebene wechselst du zu den Bezirken oder zum gesamten Land. Alle drei Ebenen enthalten die Briefwahl. Klickst du einen Wahlkreis an, siehst du die Stimmen und Anteile für die gewählte Stimmenart.
 
 Vor der Bezirksreform gab es 23 Bezirke. Seit 2001 sind es zwölf. Die Kennung 01 stand zum Beispiel früher für Mitte und umfasst seit 2001 auch Tiergarten und Wedding. „Vor Ort“ ordnet die Koordinate den Flächen für jeden Termin neu zu. Derselbe Ort kann daher in unterschiedlich großen Wahlkreisen liegen. Die Ergebnisse beziehen sich immer auf die gesamte angezeigte Fläche. Ein Vergleich allein über die Nummer ist ungeeignet.
 
@@ -247,7 +283,7 @@ Alle 40 Wahltermine zeigen das Landesergebnis. Für 18 Termine liegen zusätzlic
 | [Berlin 1995](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1995) | 90 Wahlkreise | 23 Bezirke, Land | 1.669.186 | 1.669.186 |
 | [Berlin 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1990) | 120 Wahlkreise | 23 Bezirke, Land | 2.019.198 | 2.019.198 |
 
-In Baden-Württemberg hatte jede Person 2021 eine Stimme. Sie galt für die Kandidatur und gegebenenfalls für deren Partei. 2026 zeigt die Karte die Zweitstimmen für die Landeslisten. Beide Karten enthalten die Briefwahl. In Berlin zählen für die folgenden Karten die Zweitstimmen.
+In Baden-Württemberg hatte jede Person 2021 eine Stimme. Sie galt für die Kandidatur und gegebenenfalls für deren Partei. 2026 zeigt die Karte die Zweitstimmen für die Landeslisten. Beide Karten enthalten die Briefwahl. Die Berliner Zahlen in dieser Tabelle beziehen sich auf die Zweitstimmen. Die [Erststimmen](#berliner-erststimmen) sind getrennt aufgeführt.
 
 In Berlin bezieht sich die feinste Karte 2023 und 2026 auf die Stimmabgabe im Wahllokal. Eine Briefwahlgruppe kann mehrere Urnenwahlbezirke umfassen. Für die nächsthöhere Ebene zählen alle Urnen- und Briefwahlbezirke genau einmal. Für beide Jahre wurden auch die Summen pro Partei abgeglichen. Der Anteil einer Partei bezieht sich immer auf die gültigen Stimmen der angezeigten Ebene.
 

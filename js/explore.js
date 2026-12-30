@@ -53,7 +53,7 @@
         file,
         new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          const version = ({ 'atlas/landdetails': '219ec47f9a32', 'atlas/parlamente': '0bc605fc0c71' })[file] || '20261228a';
+          const version = ({ 'atlas/beerst': 'fe6c7ba7171d', 'atlas/landdetails': '219ec47f9a32', 'atlas/parlamente': '0bc605fc0c71' })[file] || '20261228a';
           script.src = 'data/' + file + '.js?v=' + version;
           script.onload = resolve;
           script.onerror = () => {
@@ -124,6 +124,7 @@
     ...Object.fromEntries(Atlas.euBerlin.years.map((y) => ['eube' + y, true])),
     parlamente: parliamentChecks,
     landdetails: true,
+    beerst: true,
   };
   function checkParliaments(values) {
     const sum = (obj) =>
@@ -155,6 +156,7 @@
   }
   function checkDelivery(key, values) {
     if (key.startsWith('eube')) return Atlas.euBerlin.validate(key.slice(4), values);
+    if (key === 'beerst') return Atlas.agh.validate(values);
     if (key === 'landdetails') return Atlas.parliament.validate(values);
     if (key === 'parlamente') return checkParliaments(values);
     const groups = key.startsWith('ew') ? { [key]: values } : values;
@@ -197,7 +199,7 @@
   function extra(key) {
     if (!Object.hasOwn(packageTotals, key) || !live())
       return load('atlas/' + key).then(() => {
-        if ((key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) && !checkedLocal.has(data[key])) {
+        if ((key === 'beerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) && !checkedLocal.has(data[key])) {
           checkDelivery(key, data[key]);
           checkedLocal.add(data[key]);
         }
@@ -222,7 +224,7 @@
           } catch {
             actual.add('fallback');
             await load('atlas/' + key);
-            if (key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) checkDelivery(key, data[key]);
+            if (key === 'beerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) checkDelivery(key, data[key]);
           } finally {
             clearTimeout(timer);
             survey();
@@ -523,6 +525,19 @@
       }
     } else {
       $('stats').textContent = stat(r) + (r.total ? ' · ' + r.total + ' Sitze' : '');
+      if (r.firstPlace) {
+        const box = Atlas.direct.card(r.firstPlace, r.year);
+        if (r.parent) {
+          box.querySelector('.wk-heading').textContent = 'Wahlkreis ' + r.parentName + ' · mit Briefwahl';
+          box.append(button('Zum gesamten Wahlkreis', async () => {
+            const ticket = version + 1;
+            setRegionLevel('wk');
+            await refresh();
+            if (version === ticket && model?.geo[r.parent]) chooseDistrict(r.parent);
+          }, 'agh-parent'));
+        }
+        bins.append(box);
+      }
       if (r.note) bins.append(el('p', r.note, 'chartInfo'));
       for (const k of r.list) {
         const tr = el('div', null, 'bar');
@@ -530,6 +545,11 @@
         tr.append(el('b', partyLabel(k, r)), el('span', percent(width) + ' · ' + format(r.p[k])));
         if (r.seats?.[k])
           tr.firstChild.append(el('small', ' · ' + r.seats[k] + (r.seats[k] === 1 ? ' Sitz' : ' Sitze')));
+        const name = r.names?.[partyLabel(k, r)];
+        if (name) {
+          tr.dataset.party = partyLabel(k, r);
+          tr.firstChild.append(el('small', name, 'agh-candidate'));
+        }
         const track = el('span', null, 'track'),
           i = el('i');
         i.style.width = width + '%';
@@ -567,11 +587,68 @@
       labels.some(([k]) => k === current) ? current : all ? '' : totals.SPD ? 'SPD' : labels[0][0],
     );
   }
+  function chooseDistrict(id) {
+    zoomId(id);
+    showArea(id);
+  }
+  // Eingaben bleiben im Browser. Auf Smartphones ist auch die Trefferliste antippbar.
+  function candidateSearch(areas) {
+    const form = el('form');
+    form.id = 'aghFind';
+    form.setAttribute('role','search');
+    const input = el('input');
+    const hits = el('div');
+    hits.setAttribute('aria-live','polite');
+    input.type = 'search';
+    input.autocomplete = 'off';
+    input.placeholder = 'Name, Wahlkreis oder Nummer';
+    input.setAttribute('aria-label', input.placeholder);
+    const fold = s => s.toLowerCase().replaceAll('ß','ss').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g,'').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').trim();
+    const items = Object.entries(areas).flatMap(([id, r]) => {
+      const area = r.name + ' · ' + id;
+      const people = Object.entries(r.names).sort((a,b) => Number(b[0]===r.firstPlace.party) - Number(a[0]===r.firstPlace.party));
+      return people.map(([party,name],i) => ({
+        id, party, winner: i === 0, text: name + ' · ' + party + ' · ' + area,
+        key: fold(name + (i ? '' : ' ' + area)),
+      }));
+    });
+    input.oninput = () => {
+      hits.replaceChildren();
+      const q = fold(input.value);
+      if (!q) return;
+      const matches = items.filter(t => q.split(/\s+/).every(word => t.key.includes(word)));
+      if (!matches.length) hits.append(el('small','Keine Treffer in diesem Wahljahr.'));
+      for (const t of matches.slice(0,6)) hits.append(button(t.text, () => {
+        hits.replaceChildren();
+        input.value = '';
+        chooseDistrict(t.id);
+        // Bei einer Suche nach einer anderen Person direkt zum passenden Balken springen.
+        // Der feststehende Kopf soll auch auf schmalen Bildschirmen sichtbar bleiben.
+        const match = [...$('bars').children].find(bar => bar.dataset.party === t.party);
+        if (!match) return;
+        match.classList.add('agh-selected');
+        if (t.winner) return;
+        match.tabIndex = -1;
+        match.focus({ preventScroll: true });
+        const top = $('chartHead').getBoundingClientRect().bottom;
+        const bottom = $('chart').getBoundingClientRect().bottom;
+        const rect = match.getBoundingClientRect();
+        if (rect.bottom + 5 > bottom || rect.top < top)
+          $('chart').scrollTop += (rect.top + rect.bottom - top - bottom) / 2;
+      }));
+    };
+    form.onsubmit = e => { e.preventDefault(); hits.querySelector('button')?.click(); };
+    input.onkeydown = e => { if (e.key === 'Escape') hits.replaceChildren(); };
+    form.append(input, hits);
+    $('pickRow').before(form);
+  }
   function fillPick(areas, label, fn, additional = []) {
     $('pickRow').hidden = false;
     $('pickLabel').textContent = label;
     const list = Object.entries(areas)
-      .map(([id, r]) => [id, r.areaLabel || r.name + ' · ' + id])
+      .map(([id, r]) => [id, (r.areaLabel || r.name + ' · ' + id) +
+        (r.firstPlace && !r.parent ? ' · ' + r.firstPlace.name : '')])
       .sort((a, b) => sortName(a[1], b[1]));
     options($('pickArea'), [['', 'Gebiet auswählen …'], ...additional, ...list], '');
     $('pickArea').onchange = () => {
@@ -694,9 +771,16 @@
       }[code] || 'Zweitstimmen'
     );
   }
+  let first = query.get('stimme') === 'erste' && selectedLand === '11';
+  const berlinFirst = () => view === 'region' && selectedLand === '11' && first;
+  // Das Direktmandat hat immer den Wahlkreis als Bezug. In der Zweitstimmen-
+  // ansicht bleibt die feinste vorhandene Ebene die Startansicht.
+  const defaultLevel = () => berlinFirst() ? 'wk' : Atlas.parliament.options(region)[0][0];
   function setRegionLevel(requested) {
     const choices = Atlas.parliament.options(region);
-    regionLevel = choices.some(([key]) => key === requested) ? requested : choices[0][0];
+    regionLevel = choices.some(([key]) => key === requested) ? requested : defaultLevel();
+    $('ballots').hidden = selectedLand !== '11';
+    press($('ballots'), berlinFirst() ? 'first' : 'second');
     const select = $('regionLevel');
     options(select, choices, regionLevel);
     select.parentElement.hidden = choices.length === 1;
@@ -707,7 +791,9 @@
     const url = new URL(location.href);
     url.searchParams.set('land', selectedLand);
     url.searchParams.set('jahr', region.slice(3));
-    if (regionLevel === Atlas.parliament.options(region)[0][0]) url.searchParams.delete('ebene');
+    if (berlinFirst()) url.searchParams.set('stimme', 'erste');
+    else url.searchParams.delete('stimme');
+    if (regionLevel === defaultLevel()) url.searchParams.delete('ebene');
     else url.searchParams.set('ebene', regionLevel);
     history.replaceState(history.state, '', url);
   }
@@ -719,7 +805,7 @@
       keys.map((k) => [k, k.slice(3), Atlas.states[code].name]),
       region,
       (k) => {
-        const wasDefault = regionLevel === Atlas.parliament.options(region)[0][0];
+        const wasDefault = regionLevel === defaultLevel();
         region = k;
         setRegionLevel(wasDefault ? undefined : regionLevel);
         refresh(true);
@@ -727,7 +813,25 @@
     );
     setRegionLevel(requestedLevel);
   }
+  function stateRow() {
+    return normalize(berlinFirst() ? Atlas.agh.result(region).land : data.parlamente[region], selectedLand);
+  }
   function stateLegend(row) {
+    if (row.victories) {
+      legend.append(el('h2','Erststimmen in Berlin'),
+        el('p','Anteil und Zahl der gewonnenen Wahlkreise' + (row.year === '2021' ? ' · Wahl ungültig' : '')));
+      for (const party of row.list) {
+        const n = row.victories[partyLabel(party,row)] || 0;
+        if (!n) continue;
+        const line = el('div', null, 'partyKey state-party');
+        const chip = el('i');
+        chip.style.backgroundColor = main(party);
+        line.append(chip, el('span',partyLabel(party,row)), el('span',percent(value(row,party))), el('b',format(n)));
+        legend.append(line);
+      }
+      legend.append(button('Alle Erststimmen', () => $('details').click(), 'state-all'));
+      return;
+    }
     legend.append(
       el('h2', 'Landesergebnis · ' + row.total + ' Sitze'),
       el('p', percent((100 * row.voters) / row.eligible) + ' Wahlbeteiligung'),
@@ -916,6 +1020,17 @@
         stateTimeline(code);
         refresh(true);
       });
+      const ballots = el('div', null, 'switch');
+      ballots.id = 'ballots';
+      ballots.setAttribute('role','group');
+      ballots.setAttribute('aria-label','Stimmenart');
+      fields.append(ballots);
+      buttons(ballots, [['first','Erststimmen'],['second','Zweitstimmen']], first ? 'first' : 'second', (value) => {
+        if ((value === 'first') === first) return;
+        first = value === 'first';
+        setRegionLevel(first && regionLevel === 'urn' ? 'wk' : regionLevel);
+        refresh();
+      });
       select('regionLevel', 'Kartenebene', [], null, (v) => {
         setRegionLevel(v);
         refresh(true);
@@ -952,6 +1067,7 @@
     $('note').textContent = 'Daten werden geladen …';
     $('note').className = '';
     $('pickRow').hidden = true;
+    $('aghFind')?.remove();
     $('details').hidden = true;
     let geo,
       beforeGeo,
@@ -1074,36 +1190,41 @@
           choice = regionLevel;
         const existing = { '11-2023': 'be23', '12-2024': 'bblt', '14-2024': 'snlt' }[k];
         const areaKey = code === '11' ? 'bezirke' : 'kreise2024';
+        const firstVote = berlinFirst();
         const [, detail] = await Promise.all([
           extra('parlamente'),
           choice === 'area'
             ? Atlas.parliament.oldBerlin(k)
               ? Atlas.parliament.oldDistricts(load)
-              : existing ? series(existing) : extra(areaKey)
+              : existing && !firstVote ? series(existing) : extra(areaKey)
             : Atlas.parliament.layer(k, choice, load, extra),
+          firstVote && extra('beerst'),
+          firstVote && extra('landdetails'),
         ]);
         if (request !== version) return;
-        const row = normalize(data.parlamente[k], code);
+        const result = firstVote ? Atlas.agh.result(k) : null;
+        const row = normalize(firstVote ? result.land : data.parlamente[k], code);
+        const ballotName = firstVote ? ballot(k).replace('Zweitstimmen','Erststimmen') : ballot(k);
         keys = [k];
-        title = short(k);
+        title = short(k) + (firstVote ? ' · Erststimmen' : '');
         if (choice === 'urn' || choice === 'wk') {
           geo = detail.geo;
-          sets = [rows(detail.records)];
+          sets = [rows(firstVote ? (choice === 'wk' ? result.records : result.pollingPlaces(detail)) : detail.records)];
           unit = detail.unit;
-          note = row.date + ' · ' + ballot(k) + ' · ' + format(detail.count) + ' ' + unit;
+          note = data.parlamente[k].date + ' · ' + ballotName + ' · ' + format(detail.count) + ' ' + unit;
           note += choice === 'urn' ? ' ohne Briefwahl. Mit Briefwahl siehe „Wahlkreise“.' : ' mit Briefwahl.' + Atlas.parliament.accuracy(k);
         } else if (choice === 'area') {
-          if (existing) {
+          if (existing && !firstVote) {
             sets = [detail];
             geo = data[local[existing][2]];
             unit = { be23: 'Bezirke', bblt: 'Gemeinden und Ämter', snlt: 'Gemeinden' }[existing];
           } else {
-            sets = [rows(row.areas)];
+            sets = [rows(firstVote ? result.areas : row.areas)];
             const districtMap = Atlas.parliament.oldBerlin(k) ? detail : data[areaKey];
-            geo = Object.fromEntries(Object.keys(row.areas).map((id) => [id, districtMap[id]]));
+            geo = Object.fromEntries(Object.keys(sets[0]).map((id) => [id, districtMap[id]]));
             unit = code === '11' ? 'Bezirke' : 'Kreise und kreisfreie Städte';
           }
-          note = row.date + ' · ' + ballot(k) + ' · ' + format(Object.keys(geo).length) + ' ' + unit;
+          note = data.parlamente[k].date + ' · ' + ballotName + ' · ' + format(Object.keys(geo).length) + ' ' + unit;
           if (code === '11') note += ' mit Briefwahl.';
           if (Atlas.parliament.oldBerlin(k)) note += ' Bezirke vor der Reform, Kartenstand 1999.';
           if (existing === 'bblt') note += '. Briefwahl gemeinsam je Amt.';
@@ -1113,9 +1234,9 @@
           geo = { [code]: states[code] };
           unit = 'Bundesland';
           note =
-            row.date +
+            data.parlamente[k].date +
             ' · ' +
-            ballot(k) +
+            ballotName +
             ' · ' +
             (Atlas.parliament.options(k).length === 1 ? 'Nur Landesergebnis' : 'Landesergebnis');
         }
@@ -1129,6 +1250,7 @@
                 showArea(id);
               },
             );
+          if (firstVote && choice === 'wk') candidateSearch(sets[0]);
           $('details').textContent = 'Landesergebnis';
           $('details').hidden = false;
           $('details').onclick = () => card(row.name, title, row);
@@ -1304,6 +1426,11 @@
         rs = sets.map((s) => s[id]);
       wrap.append(el('b', rs.find(Boolean)?.areaLabel || rs.find(Boolean)?.name || Atlas.states[id]?.name));
       if (urnMap) wrap.append(el('div', 'Urnenwahl · ohne Briefwahl'));
+      const r0 = rs[0];
+      if (r0?.firstPlace) {
+        if (r0.parent) wrap.append(el('div', 'Im Wahlkreis ' + r0.parentName + ' mit Briefwahl'));
+        wrap.append(el('strong', Atlas.direct.label(r0.firstPlace)), el('div', Atlas.direct.status(r0.firstPlace)));
+      }
       rs.forEach((r, i) => {
         const who = win ? r?.winner : p;
         wrap.append(
@@ -1378,7 +1505,7 @@
       }
     clip();
     if (view === 'region') {
-      const row = normalize(data.parlamente[region], selectedLand);
+      const row = stateRow();
       if (single) {
         const who = win ? row.winner : p;
         const line = el('div', null, 'state-value');
@@ -1402,7 +1529,7 @@
     legend.append(
       el(
         'h2',
-        win ? 'Stärkste Partei' : aliasName(p, rs) + (mode === 'delta' ? ' · B − A' : ' · Stimmenanteil'),
+        win ? (berlinFirst() && regionLevel === 'wk' ? 'Gewonnene Wahlkreise' : 'Stärkste Partei') : aliasName(p, rs) + (mode === 'delta' ? ' · B − A' : ' · Stimmenanteil'),
       ),
     );
     legend.append(
@@ -1455,7 +1582,7 @@
     );
     if (view === 'region' && ['urn', 'wk'].includes(regionLevel)) {
       legend.append(el('div', 'Mit Briefwahl', 'land-separator'));
-      stateLegend(normalize(data.parlamente[region], selectedLand));
+      stateLegend(stateRow());
     }
   }
   // Punkt-in-Polygon mit Innenringen, Mehrfachflächen und zwischengespeicherten Rahmen.
@@ -1611,6 +1738,7 @@
       Atlas.parliament.preload(load),
       be.preload(load, extra),
       extra('landdetails').catch(() => undefined),
+      extra('beerst').catch(() => undefined),
       ...Atlas.years.map((y) => load('results/' + y)),
       ...Atlas.years
         .filter((y) => !Atlas.wk.has(y))
@@ -1753,7 +1881,13 @@
                   if (id !== version) return;
                   const area = hit(detail.geo, x, y, true);
                   if (!area) continue;
-                  const part = detail.records[area];
+                  let part = detail.records[area];
+                  if (k.startsWith('11-') && tier === 'wk') {
+                    if (data.beerst) {
+                      const winner = Atlas.agh.result(k).records[area].firstPlace;
+                      part = { ...part, year: k.slice(3), firstPlace: winner };
+                    } else missingDetails.push(short(k) + ' Erststimmen');
+                  }
                   const kind =
                     tier === 'urn'
                       ? 'Urnenwahlbezirk ohne Briefwahl'
@@ -2111,8 +2245,8 @@
     const t = locationRows[i];
     card(t.r.name, [t.label, t.kind, t.extra].filter(Boolean).join(' · '), t.r);
     if (t.r.firstPlace) {
-      $('bars').prepend(
-        Atlas.direct.card(t.r.firstPlace, t.r.year),
+      // Die gemeinsame Karte zeigt die Person bereits direkt über dem Diagramm.
+      $('bars').querySelector('.wk-person')?.after(
         el(
           'div',
           t.r.year === '1949' ? 'Stimmen nach Wahlvorschlag' : 'Zweitstimmen nach Partei',

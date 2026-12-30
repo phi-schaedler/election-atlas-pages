@@ -1,0 +1,119 @@
+'use strict';
+// Die Wahlkreisnummer ist nur zusammen mit dem Wahltermin eindeutig.
+// Ein Wahllokal ist Teil eines Wahlkreises und vergibt kein eigenes Mandat.
+Atlas.agh = (() => {
+  // Je Gebietsebene Anzahl, gültige Erststimmen, Namen und Kontrollsummen der Wahlvorschläge.
+  const checks = {
+    be90wk: [120, 2014986, 120, [824375, 649427, 175475, 128563, 93303, 73968, 61334, 4043, 3800, 452, 246]],
+    be95wk: [90, 1659906, 90, [633196, 433729, 250853, 215667, 47848, 29880, 16542, 8426, 7340, 4195, 3974, 2972, 1817, 1151, 931, 675, 371, 183, 156]],
+    be99wk: [78, 1554382, 78, [662482, 386586, 287558, 139930, 28566, 17905, 7653, 6843, 5726, 2273, 1685, 1680, 1444, 1163, 768, 714, 646, 478, 198, 84]],
+    be01wk: [78, 1611768, 78, [547345, 435135, 327528, 143364, 137626, 9885, 5414, 1663, 758, 631, 597, 526, 465, 324, 321, 186]],
+    be06wk: [78, 1362292, 78, [466001, 339143, 195501, 176153, 97235, 52086, 9060, 5307, 4627, 3211, 2817, 2514, 1961, 1798, 1764, 1067, 719, 656, 479, 193]],
+    be11wk: [78, 1452430, 78, [453768, 371201, 266511, 183452, 73333, 37467, 20842, 13074, 10527, 6680, 4879, 2420, 1860, 1337, 1220, 1213, 646, 608, 277, 220, 210, 189, 155, 96, 74, 71, 61, 39]],
+    be16wk: [78, 1631119, 78, [404350, 323354, 257046, 251736, 230331, 90719, 32325, 19825, 6833, 5243, 4425, 971, 941, 774, 604, 378, 277, 239, 229, 141, 137, 111, 68, 62]],
+    be21wk: [78, 1809486, 78, [422754, 361636, 355696, 252470, 146091, 119226, 60990, 36305, 29770, 16897, 1671, 1079, 1072, 1039, 979, 852, 698, 120, 74, 28, 21, 18]],
+    be23wk: [78, 1514567, 78, [449990, 301851, 290026, 186473, 136426, 58381, 43924, 25120, 11505, 5666, 1184, 973, 643, 629, 614, 566, 382, 111, 36, 30, 22, 15]],
+    be23urn: [2257, 839442, 0, [235346, 162942, 154206, 109520, 94445, 30807, 24528, 14364, 7677, 2736, 705, 472, 388, 341, 327, 304, 210, 67, 20, 15, 12, 10]],
+    be26wk: [78, 1812884, 670, [435893, 367377, 297100, 289441, 248721, 75704, 40638, 40410, 10236, 4804, 374, 295, 289, 252, 207, 185, 160, 126, 120, 113, 99, 83, 57, 57, 51, 48, 44]],
+    be26urn: [2542, 1070384, 0, [267809, 213419, 195125, 158462, 134793, 49055, 21243, 20761, 5546, 2805, 221, 160, 149, 127, 121, 92, 75, 74, 70, 66, 44, 39, 31, 31, 25, 22, 19]],
+  };
+  const datasets = new Map();
+  const sum = (values) => values.reduce((a, b) => a + b, 0);
+  function validate(pack) {
+    if (!pack || Object.keys(pack).length !== Object.keys(checks).length)
+      throw Error('Berliner Erststimmen unvollständig');
+    for (const [key, [count, total, names, expected]] of Object.entries(checks)) {
+      const { parties, rows, people } = pack[key];
+      if (!Array.isArray(parties) || parties.length !== expected.length ||
+          new Set(parties).size !== parties.length || parties.some(p => typeof p !== 'string' || !p.trim()) ||
+          Object.keys(rows).length !== count || Object.keys(people).length !== (names ? count : 0))
+        throw Error('Wahlvorschläge oder Gebiete fehlen');
+      const totals = expected.map(() => 0);
+      let persons = 0;
+      for (const [id, votes] of Object.entries(rows)) {
+        if (!Array.isArray(votes) || votes.length !== parties.length ||
+            !votes.every(n => Number.isSafeInteger(n) && n >= 0) || !sum(votes))
+          throw Error('Fehler in den Erststimmen');
+        votes.forEach((v, i) => { totals[i] += v; });
+        if (!names) continue;
+        const max = Math.max(...votes);
+        const first = parties[votes.indexOf(max)];
+        const record = people[id];
+        if (!record || !Object.hasOwn(record, first) || votes.filter(v => v === max).length !== 1)
+          throw Error('Wahlkreissieg nicht eindeutig');
+        for (const [party, [name, status]] of Object.entries(record)) {
+          if (typeof name !== 'string' || !name.trim() || !(votes[parties.indexOf(party)] > 0) ||
+              !(party === first ? (key === 'be21wk' ? status === 'annulled' : ['direct','declined'].includes(status))
+                : status === 'other')) throw Error('Kandidatur passt nicht zum Ergebnis');
+          persons++;
+        }
+      }
+      if (persons !== names || sum(totals) !== total || totals.some((v, i) => v !== expected[i]))
+        throw Error('Kontrollsummen der Berliner Erststimmen weichen ab');
+    }
+  }
+  // Im Wahlkreis sind die gültigen Erststimmen der Nenner. Für die Ortssuche
+  // bleibt die Parteitabelle auf Zweitstimmen, die Personenkarte hat ihren eigenen Nenner.
+  function result(key) {
+    if (datasets.has(key)) return datasets.get(key);
+    const year = key.slice(3);
+    const code = 'be' + year.slice(-2);
+    const wk = Atlas.extra.beerst[code + 'wk'];
+    const urn = Atlas.extra.beerst[code + 'urn'];
+    const base = Atlas.extra.parlamente[key];
+    const official = Atlas.extra.landdetails[code + 'wk'].rows;
+    const records = {}, areas = {};
+    const land = { name: base.name, eligible: base.eligible, voters: base.voters, valid: 0, p: {},
+      victories: {}, year, note: 'Erststimmen aller Wahlkreise einschließlich Briefwahl. Die Sitzverteilung richtet sich nach den Zweitstimmen.' };
+    function row(pack, id, allowed = null) {
+      const v = pack.rows[id];
+      if (!v) throw Error('Wahlgebiet fehlt im Erststimmenergebnis');
+      const p = {};
+      pack.parties.forEach((party, i) => {
+        if (v[i] || (allowed && Object.hasOwn(allowed, party))) p[party] = v[i];
+      });
+      return { year, p, valid: sum(v) };
+    }
+    function accumulate(target, r) {
+      target.valid += r.valid;
+      for (const [p, n] of Object.entries(r.p)) {
+        // Einzelbewerbungen gehören nur im jeweiligen Wahlkreis zu einer Person.
+        const group = p.startsWith('EB ') ? 'Einzelbewerbungen' : p;
+        target.p[group] = (target.p[group] || 0) + n;
+      }
+    }
+    for (const [id, [_, name]] of Object.entries(official)) {
+      const r = row(wk, id);
+      const nominees = wk.people[id];
+      const party = Object.keys(nominees).find(p => nominees[p][1] !== 'other');
+      const [person, status] = nominees[party];
+      const winner = { name: person, party, status, votes: r.p[party], valid: r.valid };
+      if (!Atlas.direct.valid(winner)) throw Error('Angaben zur Person unvollständig');
+      land.victories[party] = (land.victories[party] || 0) + 1;
+      const names = Object.fromEntries(Object.entries(nominees).map(([p, a]) => [p, a[0]]));
+      records[id] = Object.assign(r, { name, names, firstPlace: winner, areaLabel: 'Wahlkreis ' + id + ' · ' + name,
+        note: 'Erststimmen einschließlich Briefwahl.' + Atlas.parliament.accuracy(key) });
+      const district = '110000' + id.slice(0, 2);
+      const label = name.replace(/ \d+$/, '');
+      const area = areas[district] ??= { name: label, valid: 0, p: {}, year,
+        note: 'Summe der Erststimmen aller Wahlkreise im Bezirk einschließlich Briefwahl.' };
+      accumulate(area, r);
+      accumulate(land, r);
+    }
+    function pollingPlaces(detail) {
+      const out = {};
+      for (const [id, local] of Object.entries(detail.records)) {
+        const parent = records[local.wk];
+        if (!parent) throw Error('Wahlkreis des Wahllokals fehlt');
+        out[id] = { ...row(urn, id, parent.p), name: local.name, areaLabel: local.areaLabel,
+          parent: local.wk, parentName: parent.name, names: parent.names, firstPlace: parent.firstPlace,
+          note: 'Diagramm nur für dieses Wahllokal, ohne Briefwahl. Das Direktmandat wird im gesamten Wahlkreis vergeben.' };
+      }
+      return out;
+    }
+    const value = { records, areas, land, pollingPlaces };
+    datasets.set(key, value);
+    return value;
+  }
+  return { validate, result };
+})();
