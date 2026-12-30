@@ -56,7 +56,13 @@ Atlas.prepareRows = function (rows, areas, year, states, comparison, years, comb
       }
     }
   }
-  if (states && Object.keys(sums).length !== 16) throw Error('Landessummen unvollständig');
+  // Drei unabhängige Kandidaten gewannen 1949. Die Sammelspalte ist kein Personenwert.
+  if (!states && year === '1949') {
+    for (const [nr, row] of Object.entries(sums)) {
+      if (['002', '168', '180'].includes(nr)) row.unabhaengig = true;
+    }
+  }
+  if (states && Object.keys(sums).length !== Atlas.laender(year)) throw Error('Landessummen unvollständig');
   return sums;
 };
 // Vergleiche mit Zeitabstand nutzen zwei geprüfte Originalserien der vorhandenen API.

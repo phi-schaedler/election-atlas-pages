@@ -11,9 +11,8 @@ Atlas.direct = (() => {
       typeof w.party === 'string' &&
       w.party.trim() &&
       Number.isSafeInteger(w.valid) &&
-      Number.isSafeInteger(w.votes) &&
-      w.votes > 0 &&
-      w.valid >= w.votes &&
+      ((w.party === 'Parteilose' && w.votes === null && w.grouped === true) ||
+        (Number.isSafeInteger(w.votes) && w.votes > 0 && w.valid >= w.votes)) &&
       ['direct', 'declined', 'uncovered'].includes(w.status) &&
       (w.later == null || (w.status === 'uncovered' && /^\d{4}-\d{2}-\d{2}$/.test(w.later)))
     );
@@ -26,12 +25,22 @@ Atlas.direct = (() => {
       const record = Atlas.firstPlaces?.[year]?.[Number(nr) - 1];
       if (!record) return null;
       const [name, party, votes, status = 'direct', later = null] = record;
-      w = { name, party, votes, status, later, valid: row.valid };
+      w = {
+        name,
+        party,
+        votes,
+        status,
+        later,
+        valid: row.valid,
+        grouped: party === 'Parteilose' && votes === null,
+      };
     }
-    if (!valid(w) || w.valid !== row.valid || w.votes !== row.p[w.party]) return null;
+    if (!valid(w) || w.valid !== row.valid) return null;
+    if (w.grouped) return +year === 1949 && ['002', '168', '180'].includes(nr) ? w : null;
+    if (w.votes !== row.p[w.party]) return null;
     if (
       Object.entries(row.p).some(([p, v]) => p !== w.party && v >= w.votes) ||
-      Object.values(row.other || {}).some((v) => v >= w.votes)
+      (!(+year === 1949 && nr === '169') && Object.values(row.other || {}).some((v) => v >= w.votes))
     )
       return null;
     return w;
@@ -44,8 +53,8 @@ Atlas.direct = (() => {
     }
     return 'Über den Wahlkreis gewählt';
   }
-  const share = (w) => format.format((100 * w.votes) / w.valid) + ' %';
-  const label = (w) => w.name + ' · ' + displayParty(w.party);
+  const share = (w) => (w.grouped ? '–' : format.format((100 * w.votes) / w.valid) + ' %');
+  const label = (w) => w.name + ' · ' + (w.grouped ? 'parteilos' : displayParty(w.party));
   function node(tag, cls, txt) {
     const n = document.createElement(tag);
     n.className = cls;
@@ -58,12 +67,14 @@ Atlas.direct = (() => {
     box.className = 'wk-person';
     box.style.setProperty('--wk-party', main(w.party));
     box.append(
-      node('div', 'wk-heading', 'Meiste Erststimmen · ' + year),
+      node('div', 'wk-heading', (+year === 1949 ? 'Direkt gewählt · ' : 'Meiste Erststimmen · ') + year),
       node('strong', 'wk-name', w.name),
       node(
         'div',
         'wk-result',
-        displayParty(w.party) + ' · ' + fmtVotes.format(w.votes) + ' Stimmen · ' + share(w),
+        w.grouped
+          ? 'Parteilos · Die Ergebnistabelle fasst unabhängige Stimmen zusammen.'
+          : displayParty(w.party) + ' · ' + fmtVotes.format(w.votes) + ' Stimmen · ' + share(w),
       ),
       node('div', 'wk-mandate' + (w.status === 'direct' ? '' : ' wk-special'), status(w)),
     );

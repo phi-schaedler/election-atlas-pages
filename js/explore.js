@@ -273,7 +273,7 @@
   );
   if (view === 'place')
     credits.addAttribution(
-      'ZEIT ONLINE 1990/94 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+      'ZEIT ONLINE 1949–1994 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
     );
   if (view === 'eu')
     credits.addAttribution(
@@ -434,11 +434,13 @@
         voters: 0,
         invalid: 0,
       });
-      t.valid += r.second.valid;
-      t.invalid += r.second.invalid;
+      const ballot = r[Atlas.stimme(y)];
+      t.valid += ballot.valid;
+      t.invalid += ballot.invalid;
       t.eligible += r.eligible;
       t.voters += r.voters;
-      for (const [raw, v] of Object.entries(r.second.p)) t.p[raw] = (t.p[raw] || 0) + v;
+      for (const [raw, v] of Object.entries({ ...ballot.p, ...(y === '1949' ? ballot.other : {}) }))
+        t.p[raw] = (t.p[raw] || 0) + v;
     }
     // Einige historische Tabellen enthalten Nullspalten für alle Länder.
     for (const t of Object.values(sums)) for (const p in t.p) if (!t.p[p]) delete t.p[p];
@@ -1127,6 +1129,12 @@
             : 'Zwölf Bezirke mit Briefwahl. Europastimmen bzw. Zweitstimmen. Unterschiedliche Wahlberechtigung beachten.';
         if (keys.some((k) => k.startsWith('eu') && +k.slice(2) < 1990))
           note += ' Vor 1990 zehn westdeutsche Länder ohne Berlin.';
+        if (keys.some((k) => k.startsWith('bt') && +k.slice(2) < 1990)) {
+          if (keys.includes('bt1949'))
+            note =
+              '1949 eine Stimme je Person. Spätere Bundestagswahlen mit Zweitstimmen. B − A in Prozentpunkten.';
+          note += ' Vor 1990 ohne Berlin und ostdeutsche Länder. Das Saarland wählte erstmals 1957.';
+        }
         if (keys.includes('bt1990')) note += ' GRÜNE und B90/Gr sind 1990 getrennte Listen.';
       }
       model = { geo, beforeGeo, sets, keys, title, unit };
@@ -1545,7 +1553,7 @@
       el('h2', 'Welche Gebiete gehören zum Ort?'),
       el(
         'p',
-        'Bundestag ab 1990 · Europa ab 1979. Landesparlamentswahlen in allen 16 Ländern. Regionale Details in Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen und Sachsen-Anhalt. Wähle einen Ort für die Zeitreihe.',
+        'Bundestag ab 1949 · Europa ab 1979. Landesparlamentswahlen in allen 16 Ländern. Regionale Details in Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen und Sachsen-Anhalt. Wähle einen Ort für die Zeitreihe.',
       ),
     );
   }
@@ -1575,7 +1583,9 @@
       be.preload(load, extra),
       extra('landdetails').catch(() => undefined),
       ...Atlas.years.map((y) => load('results/' + y)),
-      ...Atlas.years.filter((y) => !Atlas.wk.has(y)).map((y) => load('boundaries/' + y)),
+      ...Atlas.years
+        .filter((y) => !Atlas.wk.has(y))
+        .map((y) => load('boundaries/' + (+y < 1990 ? 'zeit-' + Atlas.west.basis(y) : y))),
       ...euYears.filter((y) => +y >= 1999).flatMap((y) => [extra('ew' + y), extra('kreise' + y)]),
       ...[
         'europa',
@@ -1665,7 +1675,7 @@
             state,
             bundes(year)[state],
             states[state],
-            'Zweitstimmen',
+            year === '1949' ? 'Eine Stimme' : 'Zweitstimmen',
           );
         for (const year of [...euYears].reverse())
           add(
@@ -1823,20 +1833,35 @@
             missingDetails.push('Gemeinden ' + y);
           }
         for (const year of [...Atlas.years].reverse()) {
+          // ZEIT-Umrisse können heutige Landesgrenzen schneiden.
+          if (state && +state > Atlas.laender(year)) continue;
           const geo = byYear[year];
           if (!geo) continue;
           const nr = hit(geo, x, y, true);
           if (!nr) continue;
-          const r = Atlas.results[year][nr],
-            t = normalize(r.second, r.land);
+          const r = Atlas.results[year][nr];
+          const single = year === '1949',
+            votes = r[Atlas.stimme(year)];
+          const t = normalize(single ? { ...votes, p: { ...votes.p, ...votes.other } } : votes, r.land);
+          const firstPlace = Atlas.direct.lookup(year, nr, single ? r.single : r.first);
+          if (single) {
+            t.winner = firstPlace?.party || t.winner;
+            t.note = 'Eine Stimme je Person. „Parteilose“ fasst unabhängige Stimmen zusammen.';
+          }
           add(
             'Bundestag',
             'Bundestag ' + year,
             'Wahlkreis ' + nr,
             nr,
-            { ...t, name: r.name, firstPlace: Atlas.direct.lookup(year, nr, r.first), year },
+            { ...t, name: r.name, firstPlace, year },
             geo[nr],
-            Atlas.wk.has(year) ? 'Zweitstimmen · Detailgrenzen' : 'Zweitstimmen',
+            single
+              ? 'Stimmen · rekonstruierte Grenzen'
+              : +year < 1990
+                ? 'Zweitstimmen · rekonstruierte Grenzen'
+                : Atlas.wk.has(year)
+                  ? 'Zweitstimmen · Detailgrenzen'
+                  : 'Zweitstimmen',
           );
         }
         for (const year of [...euYears].reverse()) {
@@ -1910,9 +1935,15 @@
         ' Europawahlen. Die Werte gelten für das genannte Gebiet am ausgewählten Punkt.';
       if (missingDetails.length)
         $('note').textContent += ' Detailgrenzen fehlen für ' + missingDetails.sort().join(', ') + '.';
-      if (bt < Atlas.years.length)
+      const expected = Atlas.years.filter((y) => !state || +state <= Atlas.laender(y)).length;
+      if (expected < Atlas.years.length)
         $('note').textContent +=
-          ' Bei ' + (Atlas.years.length - bt) + ' Bundestagswahlen ist kein Wahlkreis eindeutig zugeordnet.';
+          state === '10' ? ' Das Saarland wählte ab 1957.' : ' Erste Bundestagswahl hier 1990.';
+      if (bt < expected)
+        $('note').textContent +=
+          ' Bei ' + (expected - bt) + ' Bundestagswahlen fehlt die eindeutige Zuordnung.';
+      if (!asLand && expected > 10)
+        $('note').textContent += ' Die Grenzen vor 1998 sind rekonstruiert. Die Zuordnung ist eine Näherung.';
       if (
         !asLand &&
         locationRows.some(
@@ -1956,15 +1987,21 @@
       label.append(el('b', t.label), el('small', t.kind + ' · ' + t.r.name));
       if (t.r.firstPlace) {
         const w = t.r.firstPlace;
-        const line = el('small', 'Erststimmen · ' + Atlas.direct.label(w), 'wk-place');
+        const line = el(
+          'small',
+          (t.r.year === '1949' ? 'Direkt gewählt · ' : 'Erststimmen · ') + Atlas.direct.label(w),
+          'wk-place',
+        );
         line.style.setProperty('--wk-party', main(w.party));
         label.append(line);
       }
       if (t.r.note && !t.r.areaLabel) label.append(el('small', 'Hinweis zur Auszählung im Ergebnis'));
       const k = $('party').value || t.r.winner;
       const share = el('strong', partyLabel(k, t.r));
-      share.append(el('small', percent(value(t.r, k))));
-      if (t.r.firstPlace) share.append(el('small', 'Zweitstimmen'));
+      share.append(
+        el('small', t.r.firstPlace?.grouped && !$('party').value ? 'parteilos' : percent(value(t.r, k))),
+      );
+      if (t.r.firstPlace) share.append(el('small', t.r.year === '1949' ? 'Stimmen' : 'Zweitstimmen'));
       b.append(label, share);
       legend.append(b);
     }
@@ -2036,7 +2073,11 @@
     if (t.r.firstPlace) {
       $('bars').prepend(
         Atlas.direct.card(t.r.firstPlace, t.r.year),
-        el('div', 'Zweitstimmen nach Partei', 'wk-other-vote'),
+        el(
+          'div',
+          t.r.year === '1949' ? 'Stimmen nach Wahlvorschlag' : 'Zweitstimmen nach Partei',
+          'wk-other-vote',
+        ),
       );
     }
   }

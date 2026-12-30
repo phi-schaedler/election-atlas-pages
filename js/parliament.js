@@ -30,8 +30,7 @@ Atlas.openSeats = function (years) {
     const picture = svg(card, 'svg', {
       viewBox: '0 0 412 218',
       role: 'img',
-      'aria-label':
-        'Bundestagswahl ' + year + ', ' + total + ' Mandate. Zahlen stehen unter dem Diagramm.',
+      'aria-label': 'Bundestagswahl ' + year + ', ' + total + ' Mandate. Zahlen stehen unter dem Diagramm.',
     });
     const radii = Array.from({ length: 12 }, (_, i) => 83 + i * 10.4);
     const sum = radii.reduce((s, n) => s + n, 0);
@@ -99,7 +98,14 @@ Atlas.openSeats = function (years) {
       g.onmouseleave = off;
     });
     highlight();
-    el(card, 'p', 'Absolute Mehrheit ab ' + (Math.floor(total / 2) + 1) + ' Sitzen', 'majority');
+    if (+year < 1990)
+      el(
+        card,
+        'p',
+        'Sitze einschließlich der Berliner Abgeordneten mit eingeschränktem Stimmrecht.',
+        'majority',
+      );
+    else el(card, 'p', 'Absolute Mehrheit ab ' + (Math.floor(total / 2) + 1) + ' Sitzen', 'majority');
     const link = el(card, 'a', 'Bundeswahlleitung · Ergebnis ' + year + ' ↗');
     link.href = info.url;
     link.target = '_blank';

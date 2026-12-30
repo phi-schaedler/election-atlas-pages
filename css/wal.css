@@ -440,3 +440,25 @@
 .explore .examples {
   margin-bottom: 5px;
 }
+
+/* Rund sieben Jahrzehnte auf der Zeitleiste. Scrollen betrifft nur die Jahresleiste. */
+.wal-map #timeline { width: min(1010px, calc(100% - 24px)); }
+.wal-map #ticks {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9fb7be transparent;
+  touch-action: pan-x;
+}
+.wal-map #ticks button {
+  flex: 1 0 40px;
+  min-width: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.wal-map #ticks button:focus-visible { outline-offset: -2px; }
+.wal-map #ballots[hidden],.wal-map #berlin[hidden] {display:none!important;}
+@media (max-width:760px) {
+  .wal-map #timeline {width:calc(100% - 14px);}
+  .wal-map #ticks button {min-width:43px;}
+}

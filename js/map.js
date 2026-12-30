@@ -75,7 +75,12 @@
   const municipal = () => preferredLevel === 'gemeinden' && canGem() && gemeinde?.era === era();
   const geoYear = () =>
     municipal() ? 'gem-' + gemeinde.era + '-' + gemeinde.kind : states() ? 'states' : active();
-  const voteTitle = () => (ballot === 'second' ? 'Zweitstimmen' : 'Erststimmen');
+  const single = () => !isCompare() && names[year] === '1949';
+  const voteTitle = () =>
+    single()
+      ? 'Stimmen'
+      : (isCompare() && names.old === '1949' ? 'Stimme 1949 / ' : '') +
+        (ballot === 'second' ? 'Zweitstimmen' : 'Erststimmen');
   let names = { old: pair.split('-')[0], new: pair.split('-')[1], prior: pair.split('-')[0] };
   const title = () => (isCompare() ? names.old + ' und ' + names.new : names[year]);
   const get = (set, nr) => results[set === 'states' || set.startsWith('gem-') ? active() : set]?.[nr];
@@ -89,6 +94,7 @@
   }
   // Erst exakte Stimmen vergleichen, erst danach zur Anzeige runden.
   function top(b) {
+    if (b.unabhaengig) return 'Parteilos';
     const max = Math.max(...Object.values(b.p));
     const lead = Object.keys(b.p).filter((k) => b.p[k] === max);
     return lead.length === 1 ? lead[0] : 'Gleichstand';
@@ -148,7 +154,7 @@
     areas.eachLayer((l) => {
       if (keyFor(l.feature.id).land === '11') limits.extend(l.getBounds());
     });
-    fit(limits);
+    if (limits.isValid()) fit(limits);
   };
   function keyFor(nr) {
     return vintage.startsWith('gem-')
@@ -163,6 +169,7 @@
   // Prozentpunkte aus ungerundeten Stimmen. Sammelposten zählen nicht als Partei.
   function lead(row) {
     const ordered = Object.values(row.p).sort((a, b) => b - a);
+    if ((row.other.Parteilose || 0) > ordered[1]) return null;
     return ordered.length < 2 || !row.valid ? null : ((ordered[0] - ordered[1]) * 100) / row.valid;
   }
   function shade(p, i, n) {
@@ -233,7 +240,7 @@
     return '';
   }
   // Der linke Vergleichswert liegt auf neueren Grenzen und hat keine eigene Person.
-  const showNames = () => ballot === 'first' && !states() && !municipal();
+  const showNames = () => (single() || ballot === 'first') && !states() && !municipal();
   const person = (nr) =>
     showNames() ? Atlas.direct.lookup(names[active()], nr, rawResults[active()]?.[nr]) : null;
   function tooltip(nr) {
@@ -251,7 +258,7 @@
             p = partyMode() ? top(r) : party;
           let value =
             names[k] + (k === 'prior' && w ? ' (umgerechnet)' : '') + ' · ' + p + ' ' + percent(share(r, p));
-          if (mode === 'lead') value += ' · Vorsprung ' + signed(lead(r));
+          if (mode === 'lead') value += ' · Vorsprung ' + (lead(r) == null ? '–' : signed(lead(r)));
           if (mode === 'national') value += ' · zum Bund ' + signed(deviation(k, nr));
           return value;
         }),
@@ -281,6 +288,7 @@
     const geo = vintage === 'old' ? stored.historicGeo : stored.recentGeo;
     const isLand = vintage === 'states';
     ids = Object.keys(municipal() ? gemeinde.meta : isLand ? Atlas.states : stored[vintage]).sort();
+    if (isLand) ids = ids.filter((id) => results[active()][id] && (!isCompare() || results.prior[id]));
     // Westerheim weist 2021 nur einen ungetrennten Datensatz aus.
     if (municipal() && gemeinde.kind === 'urn' && era() !== '2025') ids = ids.filter((k) => k !== '08425134');
     const item = municipal() ? 'Gemeinde' : isLand ? 'Bundesland' : 'Wahlkreis';
@@ -455,6 +463,11 @@
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/ß/g, 'ss');
+  // Manche KERG-Dateien schreiben z. B. MUENCHEN und KOELN.
+  // Nur beim Suchen eine zweite Schreibweise zulassen, den Originalnamen erhalten.
+  const variant = (s) => searchKey(s).replace(/([aou])e/g, '$1');
+  const matchesKey = (name, query) =>
+    searchKey(name).includes(searchKey(query)) || variant(name).includes(variant(query));
   function gemMatches(q) {
     const query = searchKey(q.split(' · ')[0].trim());
     if (!query) return [];
@@ -502,12 +515,7 @@
     } else
       rows = code
         ? [code[1].padStart(vintage === 'states' ? 2 : 3, '0')].filter((n) => paths.has(n))
-        : ids.filter(
-            (n) =>
-              q &&
-              (searchKey(keyFor(n).name).includes(searchKey(q)) ||
-                searchKey(person(n)?.name || '').includes(searchKey(q))),
-          );
+        : ids.filter((n) => q && (matchesKey(keyFor(n).name, q) || matchesKey(person(n)?.name || '', q)));
     if (!code && rows.length > 1 && showNames()) {
       const exact = rows.filter((n) => searchKey(person(n)?.name || '') === searchKey(q));
       if (exact.length === 1) rows = exact;
@@ -582,7 +590,10 @@
         : states()
           ? normalize('old', stored.old, names.old)
           : normalize('prior', stored.new, names.old);
-    if (next !== vintage) {
+    const countChanged =
+      next === 'states' && ids.length !== Object.keys(isCompare() ? results.prior : results[active()]).length;
+    const newCoverage = next !== vintage || countChanged;
+    if (newCoverage) {
       picked = null;
       $('chart').hidden = true;
       vintage = next;
@@ -597,6 +608,12 @@
       for (const b of $(id).children) b.setAttribute('aria-pressed', String(b.dataset.val === value));
     }
     $('pairRow').hidden = !isCompare();
+    $('berlin').hidden = +(isCompare() ? names.old : names[year]) < 1990;
+    $('ballots').hidden = single();
+    $('ballots').setAttribute(
+      'aria-label',
+      isCompare() && names.old === '1949' ? 'Stimmenart der späteren Wahl' : 'Stimmenart',
+    );
     $('timeline').hidden = isCompare();
     window.walView(isCompare() ? 'pair' : 'bt');
     $('compare').setAttribute('aria-checked', String(slider));
@@ -614,14 +631,23 @@
     let note = Atlas.dates[names[year]];
     if (isCompare()) {
       note = forcedStates()
-        ? 'Nur Bundesländer · keine vergleichbaren Wahlkreisgrenzen'
+        ? ids.length + ' gemeinsame Länder · keine umgerechneten Wahlkreisdaten'
         : states()
           ? '16 Bundesländer · Originalstimmen je Land summiert'
           : 'Wahlkreisgrenzen ' + names.new + ' · Vorwahl umgerechnet';
       if (names.old === '1990' && !partyMode()) note += ' · 1990 inkl. B90/Gr bei GRÜNE';
       if (pair.includes('2021')) note += ' · inkl. Teilwiederholung in Berlin';
       if (pair.includes('2005')) note += ' · inkl. Nachwahl Dresden I';
-    } else if (states()) note = note.split(' · ')[0] + ' · 16 Bundesländer';
+      if (names.old === '1949') note += ' · 1949 eine Stimme, Auswahl gilt für ' + names.new;
+    } else if (states()) note = note.split(' · ')[0] + ' · ' + ids.length + ' Bundesländer';
+    if (single()) note += ' · Eine Stimme pro Person';
+    if (+(isCompare() ? names.old : names[year]) < 1990) {
+      note += ' · Ohne Berlin und ostdeutsche Länder';
+      if (+(isCompare() ? names.old : names[year]) < 1957) note += ' und Saarland';
+    }
+    if (!isCompare() && ['1980', '1983'].includes(names[year]) && ballot === 'second')
+      note +=
+        ' · WK 247: ' + (names[year] === '1980' ? '80 Stimmen' : 'eine Stimme') + ' weniger als Wählende';
     if (municipal()) {
       const n = gemeinde.kind === 'urn';
       note = isCompare()
@@ -665,13 +691,31 @@
       el.setAttribute('aria-label', 'Bundestagswahl ' + years[i]);
     });
     $('ticks').setAttribute('aria-label', 'Wahljahr auswählen');
+    if (!isCompare()) centerYear();
     refreshSearch();
     if (source) status(source, sourceState);
     options();
     legend();
     paint();
     if (picked) chart(picked);
-    if (initial) reset();
+    if (
+      initial ||
+      // Wer etwa von Berlin auf 1987 umschaltet, soll keine leere Karte sehen.
+      (newCoverage &&
+        picked === null &&
+        !municipal() &&
+        !Array.from(paths.values()).some((layer) => map.getBounds().intersects(layer.getBounds())))
+    )
+      reset();
+  }
+  // Nur die Leiste selbst verschieben, damit die Karte auf dem Handy stehen bleibt.
+  function centerYear() {
+    const rail = $('ticks'),
+      b = ticks[years.indexOf(names[year])];
+    if (!b || !rail.clientWidth) return;
+    const dx = b.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+    if (dx < 2 || dx + b.offsetWidth > rail.clientWidth - 2)
+      rail.scrollLeft += dx + (b.offsetWidth - rail.clientWidth) / 2;
   }
   function bindGroup(id, fn) {
     for (const b of $(id).children) b.onclick = () => fn(b.dataset.val);
@@ -821,7 +865,7 @@
       rawResults[key] = Object.fromEntries(
         Object.entries(stored[key]).map(([n, d]) => [
           n,
-          { ...d[ballot], voters: d.voters, eligible: d.eligible },
+          { ...d[Atlas.stimme(names[key], ballot)], voters: d.voters, eligible: d.eligible },
         ]),
       );
     }
@@ -877,6 +921,7 @@
     clearTimeout(timer);
     timer = setTimeout(() => {
       map.invalidateSize();
+      if (!isCompare()) centerYear();
       if (!picked && map.getZoom() < 7) fit(areas.getBounds());
       clip();
     }, 100);

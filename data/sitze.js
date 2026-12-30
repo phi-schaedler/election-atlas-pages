@@ -122,5 +122,129 @@ Atlas.seats = {
       "Die Linke": 64,
       "SSW": 1
     }
+  },
+  "1949": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1949.html",
+    "total": 410,
+    "seats": {
+      "SPD": 136,
+      "CDU": 117,
+      "FDP": 53,
+      "CSU": 24,
+      "KPD": 15,
+      "Parteilose": 3,
+      "BP": 17,
+      "DP": 17,
+      "Zentrum": 10,
+      "WAV": 12,
+      "DKP/DRP": 5,
+      "SSW": 1
+    }
+  },
+  "1953": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1953.html",
+    "total": 509,
+    "seats": {
+      "CDU": 197,
+      "SPD": 162,
+      "FDP": 53,
+      "CSU": 52,
+      "GB/BHE": 27,
+      "DP": 15,
+      "Zentrum": 3
+    }
+  },
+  "1957": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1957.html",
+    "total": 519,
+    "seats": {
+      "CDU": 222,
+      "SPD": 181,
+      "CSU": 55,
+      "FDP": 44,
+      "DP": 17
+    }
+  },
+  "1961": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1961.html",
+    "total": 521,
+    "seats": {
+      "SPD": 203,
+      "CDU": 201,
+      "FDP": 67,
+      "CSU": 50
+    }
+  },
+  "1965": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1965.html",
+    "total": 518,
+    "seats": {
+      "SPD": 217,
+      "CDU": 202,
+      "CSU": 49,
+      "FDP": 50
+    }
+  },
+  "1969": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1969.html",
+    "total": 518,
+    "seats": {
+      "SPD": 237,
+      "CDU": 201,
+      "CSU": 49,
+      "FDP": 31
+    }
+  },
+  "1972": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1972.html",
+    "total": 518,
+    "seats": {
+      "SPD": 242,
+      "CDU": 186,
+      "CSU": 48,
+      "FDP": 42
+    }
+  },
+  "1976": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1976.html",
+    "total": 518,
+    "seats": {
+      "SPD": 224,
+      "CDU": 201,
+      "CSU": 53,
+      "FDP": 40
+    }
+  },
+  "1980": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1980.html",
+    "total": 519,
+    "seats": {
+      "SPD": 228,
+      "CDU": 185,
+      "CSU": 52,
+      "FDP": 54
+    }
+  },
+  "1983": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1983.html",
+    "total": 520,
+    "seats": {
+      "SPD": 202,
+      "CDU": 202,
+      "CSU": 53,
+      "FDP": 35,
+      "GRÜNE": 28
+    }
+  },
+  "1987": {
+    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/1987.html",
+    "total": 519,
+    "seats": {
+      "SPD": 193,
+      "CDU": 185,
+      "CSU": 49,
+      "FDP": 48,
+      "GRÜNE": 44
+    }
   }
 };

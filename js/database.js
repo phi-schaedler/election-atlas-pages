@@ -16,20 +16,18 @@ Atlas.fetchPair = async function (pair, ballot, signal, stored) {
       if (Object.keys(data[key]).length !== ids.length) throw Error('Gebiete unvollständig');
       for (const nr of ids) {
         const b = data[key][nr];
+        const year = pair.split('-')[key === 'new' ? 1 : 0];
+        const shortage = Atlas.west?.fehlbetrag(year, nr, ballot) || 0;
+        if (year === '1949' && data.oldBallot !== 'single') throw Error('1949 hat nur eine Stimme');
         if (
           !b ||
           !Object.keys(b.p).length ||
-          ![
-            b.voters,
-            b.eligible,
-            b.valid,
-            b.invalid,
-            ...Object.values(b.p),
-            ...Object.values(b.other),
-          ].every((x) => Number.isSafeInteger(x) && x >= 0) ||
+          ![b.voters, b.eligible, b.valid, b.invalid, ...Object.values(b.p), ...Object.values(b.other)].every(
+            (x) => Number.isSafeInteger(x) && x >= 0,
+          ) ||
           b.eligible < b.voters ||
           b.valid <= 0 ||
-          b.valid + b.invalid !== b.voters ||
+          b.valid + b.invalid + shortage !== b.voters ||
           safeSum(b.p) + safeSum(b.other) !== b.valid
         )
           throw Error('Stimmenprüfung fehlgeschlagen ' + key + ' ' + nr);

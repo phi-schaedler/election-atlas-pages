@@ -113,7 +113,11 @@
     heading.textContent = `${properties.wahlkreis_nr} · ${properties.wahlkreis_name}`;
     root.appendChild(heading);
 
-    if (selection.ballot === 'first' && selection.kind === 'BT' && Atlas.direct.valid(properties.winner)) {
+    if (
+      ['single', 'first'].includes(selection.ballot) &&
+      selection.kind === 'BT' &&
+      Atlas.direct.valid(properties.winner)
+    ) {
       root.append(Atlas.direct.card(properties.winner, selection.day.slice(0, 4)));
       const subheading = document.createElement('strong');
       subheading.textContent = 'Ausgewählte Partei';
@@ -166,7 +170,7 @@
   const ballots = {
     second: 'Zweitstimmen',
     first: 'Erststimmen',
-    single: 'Stimmen',
+    single: 'Eine Stimme je Person',
     list: 'Listenstimmen',
   };
   const levels = {
@@ -316,7 +320,7 @@
       (ballots[selection.ballot] || selection.ballot) +
       ' · ' +
       selection.day.split('-').reverse().join('.') +
-      (['bt90', 'bt94'].includes(selection.dataset) ? ' · Grenzen rekonstruiert von ZEIT ONLINE' : '');
+      (selection.kind === 'BT' && selection.day < '1998' ? ' · Grenzen rekonstruiert von ZEIT ONLINE' : '');
     const data = {
       party,
       caption: party + ' · ' + caption + ' · ' + selection.boundary + ' · Runde ' + selection.round_no,
@@ -400,7 +404,7 @@
         ' von ' +
         shares.length +
         ' Gebieten mit Ergebnissen.' +
-        (['bt90', 'bt94'].includes(selection.dataset) ? ' Grenzen rekonstruiert von ZEIT ONLINE.' : '') +
+        (selection.kind === 'BT' && selection.day < '1998' ? ' Grenzen rekonstruiert von ZEIT ONLINE.' : '') +
         (absent ? ' Ohne Geometrie: ' + absent + '.' : ''),
     );
   }

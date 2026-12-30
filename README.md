@@ -1,7 +1,7 @@
 # Wal-Atlas – Europa, Bundestag und Landesparlamentswahlen
 
 **Studienprojekt Webmapping 2 · Berliner Hochschule für Technik · Philipp Schädler**  
-**Bundestagskarte vom 29.12.2026** · Deutschland · 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 · 328 Wahlkreise von 1990 bis 1998, danach 299
+**Bundestagskarte vom 30.12.2026** · Alle 21 Bundestagswahlen 1949–2025 · 5.791 Wahlkreisergebnisse auf dem jeweiligen Gebietsstand
 
 [Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
@@ -90,6 +90,45 @@ Wähle unter **Wahldaten → Bundestagswahl → 2025 → Gemeinden** die Erst- o
 Die Tabellen `registry.bt25_kommunen` (AGS, Name, Geometrie, beide Zuordnungen), `registry.bt25_auszaehlung` (Stimmen je Modus und Gebiet) und `registry.bt25_parteien` (Reihenfolge der Parteien) sind über Supabase angebunden. Ein Gruppenschlüssel ist ein repräsentativer AGS. Bei Auswertungen jedes Ergebnis nur einmal pro Modus und Gebiet zählen. Die Verknüpfung mit allen Einzelgeometrien würde gemeinsame Stimmen mehrfach zählen.
 
 Die Funktion [election-atlas](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas?action=gemeinden25&kind=total&ballot=second) liefert mit `action=gemeinden25`, `kind=total|urn` und `ballot=first|second` stets die bundesweite Auswertung. Nach Einwilligung vergleicht die Bundestagskarte alle gelieferten Zahlen mit dem geprüften lokalen Datenstand. Bei Abweichungen, Netzfehlern oder fehlender Einwilligung bleibt die lokale Fassung verfügbar. Die Gemeindezuordnung unter „Vor Ort“ erfolgt im Browser. Die Daten in `data/gemeinden25/` werden bedarfsweise nachgeladen. Das sind abgeleitete Auswertungen des Studienprojekts.
+
+## Die ersten elf Bundestagswahlen 1949–1987
+
+[Erste Bundestagswahl](https://phi-schaedler.github.io/election-atlas-pages/karte.html?jahr=1949) · [Erststimmen 1987](https://phi-schaedler.github.io/election-atlas-pages/karte.html?jahr=1987&stimme=erste) · [Übergang 1987–1990](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1&jahr=1990)
+
+Die Zeitleiste der Bundestagskarte beginnt 1949. Auf kleinen Bildschirmen lässt sie sich seitlich verschieben. Ein Klick in einen Wahlkreis zeigt das Ergebnis. Im Modus „Erststimmen“ und für 1949 steht die direkt gewählte Person im Ergebnisfenster. Über „Sitze“ lässt sich die Verteilung der Mandate öffnen.
+
+- **1949** hatte jede Person eine Stimme. Die einzige Stimmenart heißt im Register `single`. Beim Vergleich mit 1949 steuert der Schalter für Erst- oder Zweitstimme die spätere Wahl.
+- **Wahlgebiet** – Die Wahlen bis 1987 umfassten das damalige Bundesgebiet ohne Berlin. Das Saarland nahm ab 1957 teil. Die KERG-Tabelle von 1949 fasst die damaligen Länder im Südwesten zum heutigen Baden-Württemberg zusammen. So entstehen für 1949 und 1953 neun, danach bis 1987 zehn vergleichbare Landesergebnisse.
+- **Vergleiche** – Zwischen den Bundestagswahlen werden für diese Jahre nur die an beiden Terminen vertretenen Länder verglichen. Die Landesflächen geben die heutige Einteilung vereinfacht wieder. Im Vergleich verschiedener Wahltypen sind fehlende Werte grau. In „Vor Ort“ entfallen Jahrgänge außerhalb des damaligen Wahlgebiets.
+- **Quelle der Stimmen** – Die folgenden Links öffnen die amtlichen CSV-Dateien der Bundeswahlleiterin, © Der Bundeswahlleiter, Wiesbaden 2016. Die Auswertung nutzt je Jahr die endgültigen Ergebnisse, summiert absolute Stimmen und berechnet die Anteile im Atlas. Spalten einer Partei können für nur eine Stimmenart vorhanden sein.
+
+| Wahl und CSV | Wahlkreise | Gültige Stimmen 1949 bzw. Erststimmen | Gültige Zweitstimmen | Kartenbasis |
+| --- | ---: | ---: | ---: | ---: |
+| [1949](https://www.bundeswahlleiterin.de/dam/jcr/d1ffdb9b-3d79-45a3-8e25-6a867c34d202/btw49_kerg.csv) | 242 | 23.732.398 | – | 1949 |
+| [1953](https://www.bundeswahlleiterin.de/dam/jcr/44e3b6bb-dfd4-4474-a9e5-7d57b507339e/btw53_kerg.csv) | 242 | 27.519.760 | 27.551.272 | 1949 |
+| [1957](https://www.bundeswahlleiterin.de/dam/jcr/6410974f-692e-466c-9fcb-98b1428cc73f/btw57_kerg.csv) | 247 | 30.156.214 | 29.905.428 | 1949 |
+| [1961](https://www.bundeswahlleiterin.de/dam/jcr/31655810-7fd3-46bd-827c-98e0fd39661f/btw61_kerg.csv) | 247 | 32.004.466 | 31.550.901 | 1949 |
+| [1965](https://www.bundeswahlleiterin.de/dam/jcr/326bd367-22d9-4a81-9800-1e159460a6f0/btw65_kerg.csv) | 248 | 32.437.049 | 32.620.442 | 1965 |
+| [1969](https://www.bundeswahlleiterin.de/dam/jcr/a372364b-236e-430f-855c-8014ea17700f/btw69_kerg.csv) | 248 | 32.713.516 | 32.966.024 | 1965 |
+| [1972](https://www.bundeswahlleiterin.de/dam/jcr/9b3b215a-2f4e-42b5-9abe-1f8b73e6717a/btw72_kerg.csv) | 248 | 37.303.779 | 37.459.750 | 1965 |
+| [1976](https://www.bundeswahlleiterin.de/dam/jcr/eb10180e-d751-4827-8e12-94818bd0992c/btw76_kerg.csv) | 248 | 37.695.644 | 37.822.500 | 1976 |
+| [1980](https://www.bundeswahlleiterin.de/dam/jcr/90f1ceae-e9b2-49f8-8146-e52a3e2fbbc7/btw80_kerg.csv) | 248 | 37.806.531 | 37.938.981 | 1980 |
+| [1983](https://www.bundeswahlleiterin.de/dam/jcr/6834994d-65a0-416a-a36b-4a7f1ae5f6b7/btw83_kerg.csv) | 248 | 38.845.353 | 38.940.687 | 1980 |
+| [1987](https://www.bundeswahlleiterin.de/dam/jcr/d55d02cb-7057-4973-904f-4f255e0f2ee6/btw87_kerg.csv) | 248 | 37.742.813 | 37.867.319 | 1980 |
+
+### Was sich aus den historischen Grenzen ablesen lässt
+
+© [ZEIT ONLINE, historische Wahlkreisdaten](https://github.com/ZeitOnline/bundestagswahl-historische-wahlkreis-daten/tree/a786c09c90e6ac5a10c47ac3cfaa711e836234d7/shapes_historical), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Die bearbeiteten Wahlkreisgeometrien stehen ebenfalls unter CC BY-SA 4.0. Der Atlas übernimmt die [zeitliche Zuordnung von ZEIT ONLINE](https://github.com/ZeitOnline/bundestagswahl-historische-wahlkreis-daten/blob/a786c09c90e6ac5a10c47ac3cfaa711e836234d7/main.R). Für elf Wahlen gibt es vier Rekonstruktionen. Einzelne Grenzänderungen innerhalb dieser Zeiträume sind darin nicht abgebildet. Bei grenznahen Adressen kann „Vor Ort“ daher vom tatsächlichen damaligen Wahlkreis abweichen.
+
+Die Umrisse sind auf sieben Nachkommastellen gerundet und für die Webkarte komprimiert. Die Rekonstruktion 1949 führt die Kennung 017 in Hamburg doppelt. Der Atlas ordnet die Fläche um das Rathaus der fehlenden 015 (Hamburg I) zu. Für 1949 und 1953 entfallen die fünf saarländischen Flächen. Namen, Wahlkreisnummern und Stimmen beziehen sich auf das jeweilige Wahljahr. Aus gleichen Nummern oder äußerlich gleichen Flächen wird keine Umrechnung von Stimmen abgeleitet.
+
+### Direktgewählte und Kontrollen
+
+Zu den 3.077 Wahlkreisergebnissen seit 1990 kommen 2.714 historische mit Personenbezug. Grundlage sind die [MdB-Stammdaten des Deutschen Bundestags](https://www.bundestag.de/services/opendata). Drei Gewählte nahmen ihr Mandat nicht an, [Holger Börner 1976 in Kassel](https://www.lagis-hessen.de/de/subjects/browse/current/219/section/8/sn/edb) und [Franz Josef Strauß 1980 und 1983 in Weilheim](https://de.wikipedia.org/wiki/Bundestagswahlkreis_Weilheim). Im Jahr 1949 gewannen in den Wahlkreisen 002, 168 und 180 parteilose Kandidaten. Der Sammelwert „Parteilose“ liefert keine persönliche Stimmenzahl. Auch in Göppingen (169) muss der Sammelwert von einem einzelnen Wahlvorschlag unterschieden werden.
+
+Der Import prüft die Stimmen der einzelnen Wahlvorschläge, Wahlberechtigte, Wählende sowie gültige und ungültige Stimmen gegen die amtlichen Landes- und Bundeszeilen. In Sankt Wendel (247) sind die dokumentierten Differenzen zwischen Wählenden und gezählten Zweitstimmen von 80 im Jahr [1980](https://www.bundeswahlleiterin.de/bundestagswahlen/1980.html) und einer im Jahr [1983](https://www.bundeswahlleiterin.de/bundestagswahlen/1983.html) erhalten.
+
+Die Daten stehen in Supabase im Schema `registry` und als lokaler Datenstand unter `data/results`, `data/boundaries`, `data/mandate-west.js` und `data/sitze.js` bereit. Zur Kontrolle aus dem Projektordner mit Node.js den Befehl `node tools/bundestag/historisch.mjs` ausführen. Er lädt die lokalen Kartendaten und prüft je Jahr die Geometriezuordnung, die direkt Gewählten, die Summen pro Wahlkreis, Land und Bund sowie die Sitzzahlen. Die [Kontrollwerte](./tools/bundestag/kontrolle.json) enthalten die zugehörigen Quellen.
 
 ## Erststimmensieger und Wahlkreismandate 1990–2025
 
@@ -296,7 +335,7 @@ Für eine weitere Landes- oder Kommunalwahl zuerst den genauen Wahltermin, die S
 
 ## Bundestagswahlen
 
-Die bisherige Hauptkarte zeigt die Ergebnisse von zehn Bundestagswahlen auf zwei räumlichen Ebenen. Wo hat eine Partei die meisten Stimmen erhalten? Wie hat sich ihr Anteil in einem Bundesland verändert? Wie verteilen sich die Mandate im gewählten Bundestag?
+Die Hauptkarte zeigt die Ergebnisse aller 21 Bundestagswahlen auf Wahlkreis- und Landesebene. Für die jüngsten Wahlen gibt es zusätzlich den Gemeindepiloten. Wo hat eine Partei die meisten Stimmen erhalten? Wie hat sich ihr Anteil in einem Bundesland verändert? Wie verteilen sich die Mandate im gewählten Bundestag?
 
 Die Karte verwendet aggregierte Wahlergebnisse. Die Sitzgrafik zeigt die bundesweite Verteilung der Mandate nach der Wahl. Spätere Fraktionswechsel, Nachrücker und aktuelle Umfragen sind darin nicht enthalten.
 
@@ -304,9 +343,9 @@ Die Karte verwendet aggregierte Wahlergebnisse. Die Sitzgrafik zeigt die bundesw
 
 | Bereich | Umgesetzt | Derzeitige Grenze |
 | --- | --- | --- |
-| Einzelwahlen | Bundestagswahlen 1990, 1994, 1998, 2002, 2005, 2009, 2013, 2017, 2021 und 2025 mit Erst- und Zweitstimmen | Auflösung bis zum Bundestagswahlkreis |
-| Zeitvergleich | Alle 45 Kombinationen der zehn Wahlen auf Landesebene, sechs benachbarte Paare zusätzlich auf Wahlkreisebene | Wahlkreise nur mit umgerechneter Vorwahl |
-| Sitzverteilung | Ein farbiger Punkt je Mandat, interaktive Parteienliste und absolute Mehrheit für eine oder zwei Wahlen | Bundesergebnis je Wahl |
+| Einzelwahlen | Bundestagswahlen 1949–2025, ab 1953 mit Erst- und Zweitstimmen | Historische Grenzen sind rekonstruiert |
+| Zeitvergleich | Alle 210 Kombinationen der 21 Wahlen auf gemeinsamer Landesebene, sechs benachbarte Paare zusätzlich auf Wahlkreisebene | Wahlkreise nur mit umgerechneter Vorwahl |
+| Sitzverteilung | Ein farbiger Punkt je Mandat, interaktive Parteienliste und ab 1990 absolute Mehrheit | Bundesergebnis je Wahl |
 | Datenbank | PostgreSQL und PostGIS bei Supabase, Zugriff über die Edge Function election-atlas | Kein öffentliches Schreib- oder Importformular |
 | Hauptkarte | Lokaler Datenstand und optionale Aktualisierung zur Laufzeit | Neue Wahljahre erfordern auch eine Anpassung der Hauptkarte |
 | Register | Dynamische Auswahl aus dem veröffentlichten Datenkatalog | Benötigt eine Freigabe für Supabase und eine Verbindung |
@@ -328,13 +367,24 @@ Die Karte verwendet aggregierte Wahlergebnisse. Die Sitzgrafik zeigt die bundesw
 
 Die Hauptkarte startet bei den Zweitstimmen 2025 auf Wahlkreisebene. In der Einzelansicht öffnet ein Klick auf die Zeitleiste das gewählte Jahr. Die Pfeile verschieben das Jahr um eine Wahl. Im Vergleichsrechner wählst du den Zeitraum über **Von** und **Bis**. Zum Zurückkehren zur Einzelwahl den Regler ausschalten und **Stärkste Partei** oder **Stimmenanteil** wählen.
 
-Für die sechs aufeinanderfolgenden Paare ab 2002 stehen umgerechnete Wahlkreisdaten zur Verfügung. Hier haben Wahlkreise Vorrang. Bei den übrigen 39 Paaren wechselt die Karte automatisch zu Bundesländern. Die zuletzt selbst gewählte Ebene bleibt beim Wechsel zu einem geeigneten Paar erhalten. Die Länderwerte verwenden die Originalergebnisse des jeweiligen Jahres. Pro Land werden die Parteistimmen addiert und durch die Summe der gültigen Stimmen geteilt. So erhalten unterschiedlich große Wahlkreise das richtige Gewicht.
+Für die sechs aufeinanderfolgenden Paare ab 2002 stehen umgerechnete Wahlkreisdaten zur Verfügung. Hier haben Wahlkreise Vorrang. Bei den übrigen 204 Paaren wechselt die Karte automatisch zu Bundesländern. Die zuletzt selbst gewählte Ebene bleibt beim Wechsel zu einem geeigneten Paar erhalten. Die Länderwerte verwenden die Originalergebnisse des jeweiligen Jahres. Pro Land werden die Parteistimmen addiert und durch die Summe der gültigen Stimmen geteilt. So erhalten unterschiedlich große Wahlkreise das richtige Gewicht.
 
 
 ## Wahl- und Gebietsstände der Bundestagskarte
 
 | Wahl | Datenstand im Projekt | Einzelkarte | Als Vorwahl |
 | --- | --- | --- | --- |
+| 14.08.1949 | Endgültiges Ergebnis | 242 Wahlkreise, ZEIT-Basis 1949 | Landesebene |
+| 06.09.1953 | Endgültiges Ergebnis | 242 Wahlkreise, ZEIT-Basis 1949 | Landesebene |
+| 15.09.1957 | Endgültiges Ergebnis | 247 Wahlkreise, ZEIT-Basis 1949 | Landesebene |
+| 17.09.1961 | Endgültiges Ergebnis | 247 Wahlkreise, ZEIT-Basis 1949 | Landesebene |
+| 19.09.1965 | Endgültiges Ergebnis | 248 Wahlkreise, ZEIT-Basis 1965 | Landesebene |
+| 28.09.1969 | Endgültiges Ergebnis | 248 Wahlkreise, ZEIT-Basis 1965 | Landesebene |
+| 19.11.1972 | Endgültiges Ergebnis | 248 Wahlkreise, ZEIT-Basis 1965 | Landesebene |
+| 03.10.1976 | Endgültiges Ergebnis | 248 Wahlkreise, ZEIT-Basis 1976 | Landesebene |
+| 05.10.1980 | Endgültiges Ergebnis | 248 Wahlkreise, ZEIT-Basis 1980 | Landesebene |
+| 06.03.1983 | Endgültiges Ergebnis | 248 Wahlkreise, ZEIT-Basis 1980 | Landesebene |
+| 25.01.1987 | Endgültiges Ergebnis | 248 Wahlkreise, ZEIT-Basis 1980 | Landesebene |
 | 02.12.1990 | Endgültiges Ergebnis | 328 rekonstruierte Wahlkreise | Vergleich mit 1994 auf Landesebene |
 | 16.10.1994 | Endgültiges Ergebnis | 328 rekonstruierte Wahlkreise | Vergleich mit 1998 auf Landesebene |
 | 27.09.1998 | Endgültiges Ergebnis | 328 Wahlkreise | Vergleich mit 2002 auf Landesebene |
@@ -346,7 +396,7 @@ Für die sechs aufeinanderfolgenden Paare ab 2002 stehen umgerechnete Wahlkreisd
 | 26.09.2021 | Einschließlich Teilwiederholung in Berlin vom 11.02.2024, Stand 23.02.2024 | Grenzen 2021 | Umgerechnet auf 2025 |
 | 23.02.2025 | Endgültig, Stand 14.03.2025 | Grenzen 2025 | Noch kein Folgejahr |
 
-Die Hauptkarte enthält zehn Wahljahre. Das Register zeigt 1990 und 1994 nach Freigabe der Originale in Supabase. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
+Die Hauptkarte enthält 21 Wahljahre. Das Register bietet alle Jahre nach der Freigabe für Supabase an. Die Berliner Teilwiederholung ist Bestandteil des korrigierten Ergebnisses von 2021.
 
 ### 1990 und 1994
 
@@ -362,7 +412,7 @@ Die Wahlkreisgrenzen beider Jahrgänge sind Rekonstruktionen von ZEIT ONLINE. Al
 
 **Parteien im Zeitvergleich**
 
-Die Einzelansichten tragen bis einschließlich 2002 die Kurzbezeichnung **PDS**. Ab der Wahl 2005 steht **Die Linke** einheitlich ohne Schlusspunkt. Bei einem Vergleich über diesen Wechsel hinweg verbindet die Beschriftung **PDS → Die Linke** beide Zeitreihen. Das ist eine analytische Zuordnung für den Atlas. Alle Varianten verwenden Lila (`#8C46A5`) als Grundfarbe. Die Quellen, Datenbankwerte und Anfragen behalten die jeweilige Originalschreibweise. Auch F.D.P. und FDP erscheinen einheitlich als FDP. Eine ausgewiesene Null kann einen fehlenden Antritt bedeuten. Leere Felder bleiben fehlende Werte.
+Die Einzelansichten tragen von 1990 bis einschließlich 2002 die Kurzbezeichnung **PDS**. Ab der Wahl 2005 steht **Die Linke** einheitlich ohne Schlusspunkt. Bei einem Vergleich über diesen Wechsel hinweg verbindet die Beschriftung **PDS → Die Linke** beide Zeitreihen. Das ist eine analytische Zuordnung für den Atlas. Alle Varianten verwenden Lila (`#8C46A5`) als Grundfarbe. Die Quellen, Datenbankwerte und Anfragen behalten die jeweilige Originalschreibweise. Auch F.D.P. und FDP erscheinen einheitlich als FDP. Eine ausgewiesene Null kann einen fehlenden Antritt bedeuten. Leere Felder bleiben fehlende Werte.
 
 ### Wie die Farben entstehen
 
@@ -414,6 +464,17 @@ Die Bundeswahlleiterin veröffentlicht die Verteilung der Sitze in den Ergebnisg
 
 | Amtliche Quelle | Mandate | Absolute Mehrheit ab |
 | --- | ---: | ---: |
+| [1949](https://www.bundeswahlleiterin.de/bundestagswahlen/1949.html) | 410 | – |
+| [1953](https://www.bundeswahlleiterin.de/bundestagswahlen/1953.html) | 509 | – |
+| [1957](https://www.bundeswahlleiterin.de/bundestagswahlen/1957.html) | 519 | – |
+| [1961](https://www.bundeswahlleiterin.de/bundestagswahlen/1961.html) | 521 | – |
+| [1965](https://www.bundeswahlleiterin.de/bundestagswahlen/1965.html) | 518 | – |
+| [1969](https://www.bundeswahlleiterin.de/bundestagswahlen/1969.html) | 518 | – |
+| [1972](https://www.bundeswahlleiterin.de/bundestagswahlen/1972.html) | 518 | – |
+| [1976](https://www.bundeswahlleiterin.de/bundestagswahlen/1976.html) | 518 | – |
+| [1980](https://www.bundeswahlleiterin.de/bundestagswahlen/1980.html) | 519 | – |
+| [1983](https://www.bundeswahlleiterin.de/bundestagswahlen/1983.html) | 520 | – |
+| [1987](https://www.bundeswahlleiterin.de/bundestagswahlen/1987.html) | 519 | – |
 | [1990](https://www.bundeswahlleiterin.de/bundestagswahlen/1990.html) | 662 | 332 |
 | [1994](https://www.bundeswahlleiterin.de/bundestagswahlen/1994.html) | 672 | 337 |
 | [1998](https://www.bundeswahlleiterin.de/bundestagswahlen/1998.html) | 669 | 335 |
@@ -425,9 +486,9 @@ Die Bundeswahlleiterin veröffentlicht die Verteilung der Sitze in den Ergebnisg
 | [2021](https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse.html) | 735 | 368 |
 | [2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html) | 630 | 316 |
 
-Die Halbkreise sind schematisch angeordnet. Jeder Punkt steht für ein Mandat. Die Mehrheit entspricht der halben Sitzzahl, abgerundet und um eins erhöht. Die Sitzverteilung bleibt bei einem Wechsel der Stimmenart und der Kartenebene gleich. Sie wird direkt aus den amtlichen Angaben übernommen. Gewonnene Wahlkreise allein reichen für ihre Berechnung nicht aus.
+Die Halbkreise sind schematisch angeordnet. Jeder Punkt steht für ein Mandat. Bis 1987 zählen die Berliner Abgeordneten mit eingeschränktem Stimmrecht mit. Für diese Wahlen verzichtet die Grafik auf eine Mehrheitsschwelle. Ab 1990 entspricht die Mehrheit der halben Sitzzahl, abgerundet und um eins erhöht. Die Sitzverteilung bleibt bei einem Wechsel der Stimmenart und der Kartenebene gleich. Sie wird direkt aus den amtlichen Angaben übernommen. Gewonnene Wahlkreise allein reichen für ihre Berechnung nicht aus.
 
-**Aktualisieren** – Das separate Wartungsskript `sitze.py` liest die in den amtlichen Ergebnisgrafiken eingebetteten Daten aus. Es prüft die Zahl der Mandate pro Jahr und ersetzt `data/sitze.js` erst nach erfolgreicher Prüfung aller zehn Wahlen. Führe dazu im Hauptordner der entpackten Seite `python3 ../sitze.py` aus, wenn das Skript eine Ebene höher liegt. Für eine neue Wahl müssen die Zuordnung der Quelle und die Kontrollsumme im Skript ergänzt werden. Änderungen am Aufbau der Quellseiten können eine Anpassung des Skripts erfordern. Für 2025 gibt es auch [amtliche Open Data mit Sitzberechnung im XML-Format](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html).
+**Aktualisieren** – Das frühere Wartungsskript `sitze.py` liest die in den amtlichen Ergebnisgrafiken eingebetteten Daten aus. Es prüft die Zahl der Mandate pro Jahr und ersetzt `data/sitze.js` nach der Prüfung der zehn Wahlen seit 1990. Vor einem Update müssen auch die elf historischen Datensätze erhalten und geprüft werden. Für eine neue Wahl müssen die Zuordnung der Quelle und die Kontrollsumme im Skript ergänzt werden. Änderungen am Aufbau der Quellseiten können eine Anpassung des Skripts erfordern. Für 2025 gibt es auch [amtliche Open Data mit Sitzberechnung im XML-Format](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html).
 
 Der Browser lädt die Sitzdaten direkt mit der Website. Beim Öffnen des Diagramms wird keine Verbindung zur Bundeswahlleiterin aufgebaut. Der Quellenlink führt auf ausdrücklichen Klick zur jeweiligen Ergebnisseite.
 
@@ -483,7 +544,7 @@ Basisadresse der [Edge Function mit Wahlkatalog](https://gxhhcxmxnhlkgolvprpk.su
 | `elections` | keine weiteren | Veröffentlichte Wahl- und Gebietskombinationen |
 | `parties` | `layer` | Parteien der ausgewählten Kombination |
 | `results` | `layer`, `party` | Gebietsumrisse und ausgewählte Ergebnisse als GeoJSON |
-| `originals` | `ballot`, `pair=1990-1994`, `1994-1998` oder `1998-2002` | Zwei Originalserien, getrennt nach Wahljahr. Die Länderwerte berechnet der Browser. |
+| `originals` | `ballot`, benachbarte Paare von `pair=1949-1953` bis `1998-2002` | Zwei Originalserien, getrennt nach Wahljahr. 1949 hat immer `oldBallot=single`. Die Länderwerte berechnet der Browser. |
 | `atlas` | `ballot`, `pair` | Zahlen für historische Wahl, umgerechnete Vorwahl und spätere Wahl |
 
 Der Wert von `layer` kommt aus der Katalog-ID und wird per URLSearchParams kodiert. Beispiel für die [Zweitstimmen 2021 → 2025](https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas?action=atlas&ballot=second&pair=2021-2025). Der Direktaufruf eines API-Links stellt eine Verbindung zu Supabase her.

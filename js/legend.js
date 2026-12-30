@@ -69,6 +69,11 @@ Atlas.legend = function ({
       scale.ramps = ramps;
     }
     heading('Stärkste Partei · ' + ids.length + ' ' + level);
+    if (names[active()] === '1949' && vintage !== 'states')
+      note(
+        'Drei parteilose Kandidaten gewannen. Ihre Stimmen sind nur als Sammelwert ausgewiesen.' +
+          (mode === 'lead' ? ' Grau markiert einen nicht bestimmbaren Vorsprung.' : ''),
+      );
     note(
       (slider ? names.prior + ' → ' + names.new + ' · ' : '') +
         'Gebiete mit den meisten ' +
@@ -77,8 +82,9 @@ Atlas.legend = function ({
     );
     for (const name of parties) {
       const tie = name === 'Gleichstand';
-      const row = asText(tie ? 'div' : 'button', '', 'entry');
-      if (!tie) row.onclick = () => chooseParty(name);
+      const independent = name === 'Parteilos';
+      const row = asText(tie || independent ? 'div' : 'button', '', 'entry');
+      if (!tie && !independent) row.onclick = () => chooseParty(name);
       if (mode === 'lead' && !tie) {
         const samples = asText('span', '', 'lead-ramp');
         for (const color of scale.ramps.get(name)) {

@@ -5,6 +5,17 @@ const Atlas = {
   europaLive: true,
   api: 'https://gxhhcxmxnhlkgolvprpk.supabase.co/functions/v1/election-atlas',
   dates: {
+    1949: '14.08.1949 · 242 Wahlkreise · ZEIT ONLINE 1949 (Näherung)',
+    1953: '06.09.1953 · 242 Wahlkreise · ZEIT ONLINE 1949 (Näherung)',
+    1957: '15.09.1957 · 247 Wahlkreise · ZEIT ONLINE 1949 (Näherung)',
+    1961: '17.09.1961 · 247 Wahlkreise · ZEIT ONLINE 1949 (Näherung)',
+    1965: '19.09.1965 · 248 Wahlkreise · ZEIT ONLINE 1965 (Näherung)',
+    1969: '28.09.1969 · 248 Wahlkreise · ZEIT ONLINE 1965 (Näherung)',
+    1972: '19.11.1972 · 248 Wahlkreise · ZEIT ONLINE 1965 (Näherung)',
+    1976: '03.10.1976 · 248 Wahlkreise · ZEIT ONLINE 1976 (Näherung)',
+    1980: '05.10.1980 · 248 Wahlkreise · ZEIT ONLINE 1980 (Näherung)',
+    1983: '06.03.1983 · 248 Wahlkreise · ZEIT ONLINE 1980 (Näherung)',
+    1987: '25.01.1987 · 248 Wahlkreise · ZEIT ONLINE 1980 (Näherung)',
     1990: '02.12.1990 · Grenzen rekonstruiert von ZEIT ONLINE',
     1994: '16.10.1994 · Grenzen rekonstruiert von ZEIT ONLINE',
     1998: '27.09.1998 · endgültiges Ergebnis auf den Grenzen von 1998',
@@ -17,6 +28,17 @@ const Atlas = {
     2005: '18.09.2005 · einschließlich Nachwahl in Dresden I am 02.10.2005',
   },
   expected: {
+    1949: 242,
+    1953: 242,
+    1957: 247,
+    1961: 247,
+    1965: 248,
+    1969: 248,
+    1972: 248,
+    1976: 248,
+    1980: 248,
+    1983: 248,
+    1987: 248,
     1990: 328,
     1994: 328,
     1998: 328,
@@ -28,10 +50,29 @@ const Atlas = {
     2021: 299,
     2025: 299,
   },
-  statePairs: new Set(['1990-1994', '1994-1998', '1998-2002']),
+  statePairs: new Set([
+    '1949-1953',
+    '1953-1957',
+    '1957-1961',
+    '1961-1965',
+    '1965-1969',
+    '1969-1972',
+    '1972-1976',
+    '1976-1980',
+    '1980-1983',
+    '1983-1987',
+    '1987-1990',
+    '1990-1994',
+    '1994-1998',
+    '1998-2002',
+  ]),
   results: {},
   prior: {},
   boundaries: {},
 };
 Atlas.years = Object.keys(Atlas.dates).sort();
 Atlas.pairs = Atlas.years.slice(1).map((end, i) => Atlas.years[i] + '-' + end);
+
+// Die einzige Stimme von 1949 wird auch im Vergleich nur einmal gezählt.
+Atlas.stimme = (year, selected = 'second') => (String(year) === '1949' ? 'single' : selected);
+Atlas.laender = (year) => (+year < 1957 ? 9 : +year < 1990 ? 10 : 16);

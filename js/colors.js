@@ -1,6 +1,14 @@
 'use strict';
 // Color Code Main gemäß Projektliste. PDS und Die Linke teilen den Farbton #8C46A5.
 const mainColors = new Map([
+  ['PARTEILOS', '#687A86'],
+  ['PARTEILOSE', '#687A86'],
+  ['DP', '#20776F'],
+  ['ZENTRUM', '#94512F'],
+  ['GB/BHE', '#A68141'],
+  ['WAV', '#558F88'],
+  ['DKP/DRP', '#78422B'],
+  ['KPD', '#9B112B'],
   ['SPD', '#E3000F'],
   ['CDU', '#000000'],
   ['CSU', '#595959'],
