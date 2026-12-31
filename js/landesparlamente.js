@@ -2,6 +2,13 @@
 // Wahlkreise und Urnenwahlbezirke. Die Ortsauswahl wird nur im Browser aufgelöst.
 Atlas.parliament = (() => {
   const files = {
+    bb90wk: ['land-bb90wk-7551f79df1'],
+    bb94wk: ['land-bb94wk-e2d7085486'],
+    bb99wk: ['land-bb99wk-4a41817d00'],
+    bb09wk: ['land-bb09wk-4bcfde8fcb'],
+    bb14wk: ['land-bb14wk-89b98ad8e2'],
+    bb19wk: ['land-bb19wk-3d1904e1e7'],
+    bb24wk: ['land-bb24wk-ecda38866a'],
     be90wk: ['land-be90wk-0fff7fc123'],
     be95wk: ['land-be95wk-7f69c6f57b'],
     be99wk: ['land-be99wk-b97d330f77'],
@@ -18,6 +25,14 @@ Atlas.parliament = (() => {
   };
   // Anzahl der Gebiete, gültige Stimmen und Kontrollsummen in der Reihenfolge der Parteien.
   const checks = {
+    bb90wk: [44, 1273906, [487134, 374572, 170804, 84501, 81725, 36238, 14631, 12552, 4362, 2721, 1823, 1666, 1177]],
+    bb94wk: [44, 1072019, [580422, 200700, 200628, 31033, 23541, 12140, 10405, 4240, 3199, 2425, 1932, 1354]],
+    bb99wk: [44, 1102360, [433521, 292634, 257309, 58247, 21410, 20472, 8137, 7008, 3622]],
+    bb04wk: [44, 1168909, [372942, 326801, 227062, 71041, 42091, 38890, 30843, 11875, 11006, 10470, 9993, 5990, 4114, 3707, 2084]],
+    bb09wk: [44, 1388722, [458840, 377112, 274825, 100123, 78550, 35544, 23296, 15903, 7905, 6896, 4452, 3132, 2144]],
+    bb14wk: [44, 987321, [315202, 226835, 183178, 120077, 60767, 26317, 21605, 14595, 14376, 2345, 2024]],
+    bb19wk: [44, 1265106, [331238, 297484, 196988, 136364, 135558, 63851, 51660, 32959, 8712, 7237, 3055]],
+    bb24wk: [44, 1501619, [463800, 438904, 202421, 181716, 62057, 44706, 38573, 30041, 13584, 12475, 6633, 3878, 1810, 1021]],
     be90wk: [120, 2019198, [815382, 614075, 184820, 143080, 100839, 87891, 62041, 5160, 4539, 1371]],
     be95wk: [90, 1669186, [625005, 393245, 244196, 219990, 45462, 42391, 28356, 15025, 13100, 9483, 7716, 6527, 6172, 4965, 4309, 1944, 1185, 82, 33]],
     be99wk: [78, 1563576, [637311, 349731, 276869, 155322, 41814, 34280, 17559, 16732, 13038, 7583, 3390, 3084, 2980, 1745, 1409, 531, 198]],
@@ -76,6 +91,14 @@ Atlas.parliament = (() => {
     ],
   };
   const datasets = {
+    '12-1990': { wk: 'bb90wk' },
+    '12-1994': { wk: 'bb94wk' },
+    '12-1999': { wk: 'bb99wk' },
+    '12-2004': { wk: 'bb04wk' },
+    '12-2009': { wk: 'bb09wk' },
+    '12-2014': { wk: 'bb14wk' },
+    '12-2019': { wk: 'bb19wk' },
+    '12-2024': { wk: 'bb24wk' },
     '11-1990': { wk: 'be90wk' },
     '11-1995': { wk: 'be95wk' },
     '11-1999': { wk: 'be99wk' },
@@ -176,7 +199,7 @@ Atlas.parliament = (() => {
     // Nach Abgleich der Gemeindelisten und beider Grenzdateien ist der Zuschnitt identisch.
     // Grenzen nur einmal laden, die Stimmen bleiben nach Wahljahr getrennt.
     // Die Berliner Wiederholungswahl 2023 nutzt den Gebietsstand der Hauptwahl 2021.
-    const boundaryKey = { bw21wk: 'bw26wk', be21wk: 'be23wk' }[key] || key;
+    const boundaryKey = { bb04wk: 'bb09wk', bw21wk: 'bw26wk', be21wk: 'be23wk' }[key] || key;
     const [geo] = await Promise.all([geometry(boundaryKey, load), extra('landdetails')]);
     const pack = Atlas.extra.landdetails;
     const { parties, rows } = pack[key];
@@ -209,6 +232,11 @@ Atlas.parliament = (() => {
   const oldBerlin = (k) => ['11-1990', '11-1995', '11-1999'].includes(k);
   const oldDistricts = (load) => geometry('be99bz', load);
   function accuracy(k) {
+    if (k.startsWith('12-')) {
+      if (k === '12-1990') return ' Historische Grenzen rekonstruiert. Stadtteilungen schematisch, keine genaue Adresszuordnung.';
+      if (k < '12-2004') return ' Grenzen aus Gemeinden und Wahlkarten rekonstruiert. Zuordnung im Stadtgebiet und an Grenzen unsicher.';
+      return ' Grenzen aus Gemeinden und Stadtteilen rekonstruiert. Zuordnung am Rand angenähert.';
+    }
     if (!k.startsWith('11-')) return '';
     if (k === '11-1990' || k === '11-1995')
       return ' Grenzen aus historischen Karten angenähert. Zuordnung am Rand unsicher.';

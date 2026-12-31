@@ -34,10 +34,10 @@
     <script defer src="data/atlas-kontrolle.js?v=205d70fd293d"></script>
     <script defer src="js/adressen.js?v=e8eec5de84dd"></script>
     <script defer src="js/ort.js?v=0d76514b1a0f"></script>
-    <script defer src="js/berlin-erststimmen.js?v=d6aa38eb5d01"></script>
-    <script defer src="js/landesparlamente.js?v=f5127d37b36d"></script>
+    <script defer src="js/berlin-erststimmen.js?v=e7987aa84d21"></script>
+    <script defer src="js/landesparlamente.js?v=f0c9e8ead248"></script>
     <script defer src="js/eu-berlin.js?v=0cc9160b1196"></script>
-    <script defer src="js/explore.js?v=6a5ff4acf548"></script>
+    <script defer src="js/explore.js?v=06829382e11d"></script>
     <link rel="stylesheet" href="css/explore.css?v=66be49dffd71" />
     <link rel="icon" href="assets/orca.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/wal.css?v=43f1b0b73ca7" />
@@ -167,6 +167,13 @@
         Für Berlin sind alle Wahlen zum Abgeordnetenhaus seit 1990 abrufbar. Das Ergebnis von 2021 ist als
         <a href="https://www.berlin.de/gerichte/sonstige-gerichte/verfassungsgerichtshof/pressemitteilungen/2022/pressemitteilung.1265423.php">für ungültig erklärt</a> gekennzeichnet. Die vollständige Wiederholungswahl ist unter 2023 zu finden.
         „Landesergebnis“ zeigt alle Parteien. Die Sitzleiste zeigt die Sitze nach der Wahl.</p>
+      <p><strong>Brandenburg</strong> zeigt alle acht Landtagswahlen von 1990 bis 2024 mit je 44 Wahlkreisen.
+        Wechsle zwischen Erst- und Zweitstimmen. Unter „Erststimmen“ findest du für jedes Jahr die
+        Wahlkreissieger und 2024 alle Kandidierenden per Namenssuche. Für 2024 kannst du bei den
+        Zweitstimmen zusätzlich „Gemeinden und Ämter“ wählen.</p>
+      <p>Die Stimmen enthalten die Briefwahl. Die Karten sind aus Verwaltungsgrenzen und Wahlkarten
+        rekonstruiert. Vor 2004 können Ortszuordnungen abweichen. Die Grenzen innerhalb der Städte sind
+        1990 schematisch. Bei unklarer Zuordnung zeigt „Vor Ort“ beide möglichen Stadtwahlkreise. Maßgeblich für ein Ergebnis sind Jahr und Wahlkreisnummer.</p>
       <p>Von 1990 bis 2021 beginnt die Berliner Karte mit den Wahlkreisen. Die Zweitstimmen
         enthalten die Briefwahl. Wähle „Bezirke“ für die 23 alten Bezirke bis 1999 und die zwölf
         Bezirke ab 2001. Die Nummern und Grenzen der Wahlkreise wechseln von Wahl zu Wahl.</p>
@@ -242,10 +249,16 @@
       <p>
         Die Linien zeigen die Grenzen verschiedener Gebietstypen. Jede Zeile bezieht sich auf das
         gesamte genannte Gebiet. Mit „Bundesland“ wechseln alle Zeilen auf die Landesebene. Bei den
-        Landesparlamentswahlen stehen für Berlin alle Wahlen seit 1990 und für die übrigen Länder jeweils die beiden jüngsten Termine zur Verfügung.
+        Landesparlamentswahlen stehen für Berlin und Brandenburg alle Wahlen seit 1990 und für die übrigen Länder jeweils die beiden jüngsten Termine zur Verfügung.
         Kommunalwahlen sind noch nicht enthalten.
       </p>
       <h2>Quellen und Bearbeitung</h2>
+      <p id="bb-quellen">Brandenburg · <a href="https://www.statistik-berlin-brandenburg.de/wahlen-brandenburg-wahlbezirksergebnisse/">Wahlbezirksergebnisse des Amts für Statistik Berlin-Brandenburg</a>,
+        <a href="https://wahlen.brandenburg.de/wahlen/de/landtagswahl/ergebnisse/">amtliche Wahlberichte</a> und
+        <a href="https://bravors.brandenburg.de/sixcms/media.php/76/Amtsblatt%2033S_24.pdf">Kandidaturen 2024</a>.
+        Grenzen aus © GeoBasis-DE/LGB, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a> (Daten geändert),
+        <a href="https://opendata.potsdam.de/explore/assets/stadtteile/">Stadtteilen der Landeshauptstadt Potsdam</a> und Wahlkarten.
+        <a href="https://github.com/phi-schaedler/election-atlas-pages#landtagswahlen-in-brandenburg">Quellen und Genauigkeit je Wahljahr</a>.</p>
       <p><a href="https://www.berlin.de/wahlen/historie/berliner-wahlen/artikel.778846.php">Berliner Landeswahlleitung, Ergebnisberichte seit 1990</a>.
         Für die Jahre 1990 bis 2011 wurden die Wahlkreiskarten aus diesen Berichten digitalisiert.
         Die Scans von 1990 und 1995 wurden mit den Bezirksgrenzen von 1999 abgeglichen.

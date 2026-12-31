@@ -53,7 +53,7 @@
         file,
         new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          const version = ({ 'atlas/beerst': 'fe6c7ba7171d', 'atlas/landdetails': '219ec47f9a32', 'atlas/parlamente': '0bc605fc0c71' })[file] || '20261228a';
+          const version = ({ 'atlas/bberst': 'eefaee1ee3ab', 'atlas/beerst': 'fe6c7ba7171d', 'atlas/landdetails': '397d07a3bee7', 'atlas/parlamente': 'f09b70461a63' })[file] || '20261228a';
           script.src = 'data/' + file + '.js?v=' + version;
           script.onload = resolve;
           script.onerror = () => {
@@ -78,6 +78,12 @@
   };
   survey();
   const parliamentChecks = {
+    '12-1990': [1273906, 88, 0],
+    '12-1994': [1072019, 88, 0],
+    '12-1999': [1102360, 89, 0],
+    '12-2004': [1168909, 88, 0],
+    '12-2009': [1388722, 88, 0],
+    '12-2014': [987321, 88, 0],
     '11-1990': [2019198, 241, 23],
     '11-1995': [1669186, 206, 23],
     '11-1999': [1563576, 169, 23],
@@ -125,6 +131,7 @@
     parlamente: parliamentChecks,
     landdetails: true,
     beerst: true,
+    bberst: true,
   };
   function checkParliaments(values) {
     const sum = (obj) =>
@@ -156,7 +163,7 @@
   }
   function checkDelivery(key, values) {
     if (key.startsWith('eube')) return Atlas.euBerlin.validate(key.slice(4), values);
-    if (key === 'beerst') return Atlas.agh.validate(values);
+    if (key === 'beerst' || key === 'bberst') return Atlas.agh.validate(values, key === 'bberst');
     if (key === 'landdetails') return Atlas.parliament.validate(values);
     if (key === 'parlamente') return checkParliaments(values);
     const groups = key.startsWith('ew') ? { [key]: values } : values;
@@ -199,7 +206,7 @@
   function extra(key) {
     if (!Object.hasOwn(packageTotals, key) || !live())
       return load('atlas/' + key).then(() => {
-        if ((key === 'beerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) && !checkedLocal.has(data[key])) {
+        if ((key === 'beerst' || key === 'bberst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) && !checkedLocal.has(data[key])) {
           checkDelivery(key, data[key]);
           checkedLocal.add(data[key]);
         }
@@ -213,7 +220,7 @@
           try {
             const url = new URL('./atlas-ergebnisse', Atlas.api);
             url.searchParams.set('paket', key);
-            if (key === 'landdetails' || key === 'parlamente') url.searchParams.set('v', 'berlin1990');
+            if (key === 'landdetails' || key === 'parlamente') url.searchParams.set('v', 'bb1990');
             const response = await fetch(url, { credentials: 'omit', signal: controller.signal });
             if (!response.ok) throw Error('Dienst nicht erreichbar');
             const payload = await response.json();
@@ -224,7 +231,7 @@
           } catch {
             actual.add('fallback');
             await load('atlas/' + key);
-            if (key === 'beerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) checkDelivery(key, data[key]);
+            if (key === 'beerst' || key === 'bberst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) checkDelivery(key, data[key]);
           } finally {
             clearTimeout(timer);
             survey();
@@ -293,6 +300,10 @@
   if (view === 'place' || view === 'region')
     credits.addAttribution(
       '© <a href="https://www.statistik-bw.de/service/karten-und-atlanten/wahlkreiskarten/">Statistisches Landesamt Baden-Württemberg, Stuttgart 2020 und Fellbach 2025</a>',
+    );
+  if (view === 'region' || view === 'place')
+    credits.addAttribution(
+      '© <a href="https://geobasis-bb.de/lgb/de/geodaten/weitere-digitale-produkte/digitale-verwaltungsgrenzen/">GeoBasis-DE/LGB</a>, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a> (Daten geändert) · <a href="https://opendata.potsdam.de/explore/assets/stadtteile/">Potsdam</a>',
     );
   if (view === 'region' || view === 'place')
     credits.addAttribution(
@@ -610,7 +621,7 @@
       const people = Object.entries(r.names).sort((a,b) => Number(b[0]===r.firstPlace.party) - Number(a[0]===r.firstPlace.party));
       return people.map(([party,name],i) => ({
         id, party, winner: i === 0, text: name + ' · ' + party + ' · ' + area,
-        key: fold(name + (i ? '' : ' ' + area)),
+        key: fold(name + (i ? '' : ' ' + area + ' ' + Number(id))),
       }));
     });
     input.oninput = () => {
@@ -771,16 +782,19 @@
       }[code] || 'Zweitstimmen'
     );
   }
-  let first = query.get('stimme') === 'erste' && selectedLand === '11';
-  const berlinFirst = () => view === 'region' && selectedLand === '11' && first;
+  const hasFirst = () => ['11', '12'].includes(selectedLand);
+  let first = query.get('stimme') === 'erste' && hasFirst();
+  const regionalFirst = () => view === 'region' && hasFirst() && first;
   // Das Direktmandat hat immer den Wahlkreis als Bezug. In der Zweitstimmen-
   // ansicht bleibt die feinste vorhandene Ebene die Startansicht.
-  const defaultLevel = () => berlinFirst() ? 'wk' : Atlas.parliament.options(region)[0][0];
+  const defaultLevel = () => regionalFirst() ? 'wk' : Atlas.parliament.options(region)[0][0];
   function setRegionLevel(requested) {
-    const choices = Atlas.parliament.options(region);
+    // Die 194 Gemeinde- und Amtswerte 2024 sind ein eigenes Zweitstimmenpaket.
+    const choices = Atlas.parliament.options(region).filter(([level]) =>
+      !(regionalFirst() && selectedLand === '12' && level === 'area'));
     regionLevel = choices.some(([key]) => key === requested) ? requested : defaultLevel();
-    $('ballots').hidden = selectedLand !== '11';
-    press($('ballots'), berlinFirst() ? 'first' : 'second');
+    $('ballots').hidden = !hasFirst();
+    press($('ballots'), regionalFirst() ? 'first' : 'second');
     const select = $('regionLevel');
     options(select, choices, regionLevel);
     select.parentElement.hidden = choices.length === 1;
@@ -791,7 +805,7 @@
     const url = new URL(location.href);
     url.searchParams.set('land', selectedLand);
     url.searchParams.set('jahr', region.slice(3));
-    if (berlinFirst()) url.searchParams.set('stimme', 'erste');
+    if (regionalFirst()) url.searchParams.set('stimme', 'erste');
     else url.searchParams.delete('stimme');
     if (regionLevel === defaultLevel()) url.searchParams.delete('ebene');
     else url.searchParams.set('ebene', regionLevel);
@@ -814,11 +828,11 @@
     setRegionLevel(requestedLevel);
   }
   function stateRow() {
-    return normalize(berlinFirst() ? Atlas.agh.result(region).land : data.parlamente[region], selectedLand);
+    return normalize(regionalFirst() ? Atlas.agh.result(region).land : data.parlamente[region], selectedLand);
   }
   function stateLegend(row) {
     if (row.victories) {
-      legend.append(el('h2','Erststimmen in Berlin'),
+      legend.append(el('h2','Erststimmen in ' + Atlas.states[selectedLand].name),
         el('p','Anteil und Zahl der gewonnenen Wahlkreise' + (row.year === '2021' ? ' · Wahl ungültig' : '')));
       for (const party of row.list) {
         const n = row.victories[partyLabel(party,row)] || 0;
@@ -1190,7 +1204,7 @@
           choice = regionLevel;
         const existing = { '11-2023': 'be23', '12-2024': 'bblt', '14-2024': 'snlt' }[k];
         const areaKey = code === '11' ? 'bezirke' : 'kreise2024';
-        const firstVote = berlinFirst();
+        const firstVote = regionalFirst();
         const [, detail] = await Promise.all([
           extra('parlamente'),
           choice === 'area'
@@ -1198,7 +1212,7 @@
               ? Atlas.parliament.oldDistricts(load)
               : existing && !firstVote ? series(existing) : extra(areaKey)
             : Atlas.parliament.layer(k, choice, load, extra),
-          firstVote && extra('beerst'),
+          firstVote && extra(code === '12' ? 'bberst' : 'beerst'),
           firstVote && extra('landdetails'),
         ]);
         if (request !== version) return;
@@ -1529,7 +1543,7 @@
     legend.append(
       el(
         'h2',
-        win ? (berlinFirst() && regionLevel === 'wk' ? 'Gewonnene Wahlkreise' : 'Stärkste Partei') : aliasName(p, rs) + (mode === 'delta' ? ' · B − A' : ' · Stimmenanteil'),
+        win ? (regionalFirst() && regionLevel === 'wk' ? 'Gewonnene Wahlkreise' : 'Stärkste Partei') : aliasName(p, rs) + (mode === 'delta' ? ' · B − A' : ' · Stimmenanteil'),
       ),
     );
     legend.append(
@@ -1739,6 +1753,7 @@
       be.preload(load, extra),
       extra('landdetails').catch(() => undefined),
       extra('beerst').catch(() => undefined),
+      extra('bberst').catch(() => undefined),
       ...Atlas.years.map((y) => load('results/' + y)),
       ...Atlas.years
         .filter((y) => !Atlas.wk.has(y))
@@ -1795,6 +1810,7 @@
         for (const [k, tier] of [
           ['11-2026', 'urn'],
           ['08-2026', 'wk'],
+          ['12-2024', 'wk'],
         ]) {
           try {
             const detail = await Atlas.parliament.layer(k, tier, load, extra);
@@ -1879,28 +1895,33 @@
                 try {
                   const detail = await Atlas.parliament.layer(k, tier, load, extra);
                   if (id !== version) return;
-                  const area = hit(detail.geo, x, y, true);
-                  if (!area) continue;
-                  let part = detail.records[area];
-                  if (k.startsWith('11-') && tier === 'wk') {
-                    if (data.beerst) {
+                  const located = hit(detail.geo, x, y, true);
+                  if (!located) continue;
+                  // Für die erste Landtagswahl sind die alten Wohnbezirksgrenzen der vier
+                  // geteilten Städte nicht verlässlich adressgenau rekonstruierbar.
+                  // WK 32 umfasste zusätzlich das Umland. Dort bleibt der Treffer eindeutig.
+                  let possible = [located];
+                  if (k === '12-1990') {
+                    const pairs = [['17','18'], ['22','23'], ['36','37']];
+                    possible = pairs.find(pair => pair.includes(located)) || possible;
+                    if (located === '33' || (located === '32' && (ags === '12053000' || (!ags && localAreas.bb === '12053000'))))
+                      possible = ['32','33'];
+                  }
+                  const withFirst = ['11','12'].includes(state) && tier === 'wk';
+                  const haveFirst = state === '12' ? data.bberst : data.beerst;
+                  if (withFirst && !haveFirst) missingDetails.push(short(k) + ' Erststimmen');
+                  for (const area of possible) {
+                    let part = detail.records[area];
+                    if (withFirst && haveFirst) {
                       const winner = Atlas.agh.result(k).records[area].firstPlace;
                       part = { ...part, year: k.slice(3), firstPlace: winner };
-                    } else missingDetails.push(short(k) + ' Erststimmen');
+                    }
+                    const warning = possible.length > 1 ? ' · Stadtteilung unklar, beide Wahlkreise angezeigt'
+                      : Atlas.parliament.accuracy(k) ? ' · Lage angenähert' : '';
+                    const kind = tier === 'urn' ? 'Urnenwahlbezirk ohne Briefwahl'
+                      : 'Wahlkreis ' + area + ' mit Briefwahl' + warning;
+                    add('Landesparlamentswahlen', short(k), kind, area, normalize(part), detail.geo[area], ballot(k));
                   }
-                  const kind =
-                    tier === 'urn'
-                      ? 'Urnenwahlbezirk ohne Briefwahl'
-                      : 'Wahlkreis ' + area + ' mit Briefwahl' + (Atlas.parliament.accuracy(k) ? ' · Lage angenähert' : '');
-                  add(
-                    'Landesparlamentswahlen',
-                    short(k),
-                    kind,
-                    area,
-                    normalize(part),
-                    detail.geo[area],
-                    ballot(k),
-                  );
                   found = true;
                 } catch {
                   missingDetails.push(short(k) + (tier === 'urn' ? ' Urnenwahlbezirke' : ' Wahlkreise'));

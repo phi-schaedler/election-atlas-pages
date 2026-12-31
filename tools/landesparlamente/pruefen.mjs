@@ -191,3 +191,59 @@ assert.equal(winner(2026, '0501').name, 'Tommy Tabor');
 assert.equal(winner(2026, '0501').votes, 5184);
 assert.equal(Atlas.agh.result('11-2026').records['0501'].p.CDU, 5150);
 console.log('834 Erstplatzierte, 1.426 Namen und 4.799 Urnenwahlergebnisse geprüft.');
+
+// Brandenburg. Beide Stimmenarten beziehen sich auf dieselbe Geometrie im jeweiligen Jahr.
+await load('atlas/bberst');
+Atlas.agh.validate(data.bberst, true);
+const bbYears = [1990, 1994, 1999, 2004, 2009, 2014, 2019, 2024];
+const bbValid = [1263231, 1067758, 1093904, 1159506, 1379851, 983776, 1262613, 1492655];
+const bbSecond = [1273906, 1072019, 1102360, 1168909, 1388722, 987321, 1265106, 1501619];
+let bbNames = 0, bbWins = 0;
+for (const [i, year] of bbYears.entries()) {
+  const key = '12-' + year;
+  const state = data.parlamente[key];
+  const first = Atlas.agh.result(key);
+  const { geo, records } = await Atlas.parliament.layer(key, 'wk', load, async () => {});
+  assert.equal(Atlas.parliament.options(key)[0][0], 'wk');
+  assert.equal(Object.keys(geo).length, 44);
+  assert.deepEqual(Object.keys(geo).sort(), Object.keys(records).sort());
+  assert.deepEqual(Object.keys(geo).sort(), Object.keys(first.records).sort());
+  assert.equal(sum(Object.values(state.seats)), year === 1999 ? 89 : 88);
+  assert.equal(sum(Object.values(first.land.victories)), 44);
+  assert.equal(first.land.valid, bbValid[i]);
+  assert.equal(sum(Object.values(first.land.p)), bbValid[i]);
+  assert.equal(sum(Object.values(records).map(r => r.valid)), bbSecond[i]);
+  assert.equal(state.valid, bbSecond[i]);
+  for (const [party, votes] of Object.entries(state.p))
+    assert.equal(sum(Object.values(records).map(r => r.p[party] || 0)), votes, key + ' ' + party);
+  for (const [area, r] of Object.entries(first.records)) {
+    assert.equal(r.name, records[area].name);
+    assert.ok(geo[area].coordinates.length > 0);
+    const w = r.firstPlace;
+    assert.ok(Atlas.direct.valid(w));
+    assert.equal(w.name, r.names[w.party]);
+    assert.equal(w.status, 'direct');
+    assert.equal(w.votes, Math.max(...Object.values(r.p)));
+    assert.equal(w.votes, r.p[w.party]);
+    assert.equal(w.valid, sum(Object.values(r.p)));
+    if (year === 2024) assert.deepEqual(Object.keys(r.p).sort(), Object.keys(r.names).sort());
+    else assert.equal(Object.keys(r.names).length, 1);
+    bbNames += Object.keys(r.names).length;
+    bbWins++;
+  }
+  for (const [place, x, y, id] of [
+    ['Berlin', 13.405, 52.52, null],
+    ['Prignitz', 11.75, 53.075, '01'],
+    ['Eberswalde', 13.82, 52.83, year === 1990 ? '14' : year < 2004 ? '15' : '13'],
+    ['Königs Wusterhausen', 13.628, 52.30, year === 1990 ? '31' : year < 2004 ? '28' : '27'],
+  ]) {
+    const ids = Object.keys(geo).filter(k => covers(geo[k], x, y));
+    assert.deepEqual(ids, id === null ? [] : [id], key + ' ' + place);
+  }
+  console.log(key, first.land.valid, state.valid);
+}
+assert.deepEqual([bbWins, bbNames], [352, 656]);
+assert.equal(Atlas.agh.result('12-1990').records['42'].firstPlace.name, 'Marga Beck');
+assert.equal(Atlas.agh.result('12-2024').records['01'].firstPlace.votes, 9860);
+assert.equal(Atlas.agh.result('12-2024').records['01'].names.CDU, 'Gordon Hoffmann');
+console.log('Brandenburg geprüft. 352 Wahlkreise mit je zwei Stimmenarten, 656 namentliche Kandidaturen.');
