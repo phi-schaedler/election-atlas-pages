@@ -5,6 +5,45 @@
 
 [Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
+## Landtagswahlen in Mecklenburg-Vorpommern
+
+[Wahlkreiskarte 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=13&jahr=2026&stimme=erste) · [Direktmandate 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=13&jahr=1990&stimme=erste) · [Landesergebnis 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=13&jahr=1990&stimme=zweite)
+
+Öffne **Wahldaten → Landesparlamentswahl → Mecklenburg-Vorpommern** und wähle unten das Jahr. Die Karte umfasst alle neun Wahlen seit 1990. Unter „Erststimmen“ findest du die direkt Gewählten nach Namen, Wahlkreis oder Nummer. Ab 2011 kannst du auch nach den übrigen Direktkandidierenden suchen. Unter „Zweitstimmen“ siehst du die Parteien und die Sitzverteilung. 2021 und 2026 gibt es zusätzlich die acht Kreise und kreisfreien Städte. „Vor Ort“ ordnet den Punkt für jedes Jahr gesondert zu.
+
+### Zahlen und Quellen
+
+Die Tabelle zeigt gültige Stimmen einschließlich Briefwahl. Ab 1994 ergeben sich die Landessummen aus je 36 amtlichen Wahlkreistabellen. Die Spalte „Namen“ zählt namentlich erfasste Kandidaturen je Wahl. Ein Klick auf das Datum öffnet die Ergebnissammlung der Landeswahlleitung.
+
+| Wahl | Wahlkreise | Erststimmen | Zweitstimmen | Namen | Sitze |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [20.09.2026](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2026/Ergebnisse/) | 36 | 1.012.660 | 1.015.323 | 263 | 71 |
+| [26.09.2021](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2021/Ergebnisse/) | 36 | 910.169 | 913.863 | 312 | 79 |
+| [04.09.2016](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2016/Ergebnisse/) | 36 | 803.148 | 806.419 | 263 | 71 |
+| [04.09.2011](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2011/Ergebnisse/) | 36 | 680.684 | 681.375 | 241 | 71 |
+| [17.09.2006](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2006/Ergebnisse/) | 36 | 816.088 | 818.061 | 36 | 71 |
+| [22.09.2002](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2002/Ergebnisse/) | 36 | 965.636 | 970.031 | 36 | 71 |
+| [27.09.1998](https://www.laiv-mv.de/Wahlen/Landtagswahlen/1998/Ergebnisse/) | 36 | 1.073.996 | 1.084.611 | 36 | 71 |
+| [16.10.1994](https://www.laiv-mv.de/Wahlen/Landtagswahlen/1994/Ergebnisse/) | 36 | 975.055 | 977.867 | 36 | 71 |
+| [14.10.1990](https://www.laiv-mv.de/Wahlen/Landtagswahlen/1990/Ergebnisse/) | 33 | nur Siegeranteile | 895.999 im Land | 33 | 66 |
+
+**1990** liefert das [Archiv des Landtags](https://www.landtag-mv.de/abgeordnete-und-fraktionen/abgeordnete/ehemalige-abgeordnete/1-wahlperiode) die 33 gewählten Personen. Die gerundeten Anteile stammen aus der [Mitgliederliste der ersten Wahlperiode](https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Landtages_Mecklenburg-Vorpommern_(1._Wahlperiode)). Es zählt der Wahlvorschlag am Wahltag, zum Beispiel die SPD bei Wolfgang Schulz in Rostock II. Die CDU gewann 29 Direktmandate, die SPD vier. Eine vollständige Stimmenmatrix mit Briefwahl je Wahlkreis konnte ich in den öffentlichen Tabellen für dieses Jahr nicht belegen. Deshalb gibt es keine hochgerechneten Stimmzahlen und keine Anteilskarte auf Wahlkreisebene. Die [Bundeswahlleiterin, Tabelle 3.8, S. 66](https://www.bundeswahlleiterin.de/dam/jcr/a333e523-0717-42ad-a772-d5ad7e7e97cc/ltw_erg_gesamt.pdf) belegt die Zweitstimmen im damaligen Landesgebiet. Die [Rückrechnung auf den Gebietsstand 1994](https://www.laiv-mv.de/static/LAIV/Wahlen/Dateien/Dokumente/Landtagswahlen/Ergebnisseite/LW%201990%20Erst-Zweitstimmen.pdf) bleibt getrennt.
+
+**1994 bis 2026** enthalten 288 Wahlkreisergebnisse für beide Stimmenarten und 1.223 namentliche Kandidaturen. Die Ergebnisse von 2011 schließen die Nachwahl am 18. September in Wahlkreis 33, Rügen I, ein. Bei der Landessumme werden unabhängige Kandidaturen zusammengefasst. Ein Name bezeichnet eine Kandidatur in diesem Wahljahr. Er dient nicht als Personenkennzeichen über mehrere Wahlen hinweg.
+
+### Grenzen und Ortsgenauigkeit
+
+- **Ab 2011** dienen die Wahlatlanten der Landeswahlleitung als Grundlage. Die vereinfachten Karten für [2011](https://wahlen.mvnet.de/dateien/atlanten/ergebnisse.2011/landtagswahl.html), [2016](https://wahlen.mvnet.de/dateien/atlanten/ergebnisse.2016/landtagswahl.html), [2021](https://wahlen.mvnet.de/dateien/ergebnisse.2021/landtagswahl.html) und [2026](https://wahlen.mvnet.de/dateien/ergebnisse.2026/landtagswahl.html) wurden einzeln an die Landesgrenze angepasst und nach WGS84 transformiert. Die Karte dient der Orientierung. An Grenzen sind Abweichungen möglich.
+- **1994 bis 2006** sind Näherungen auf Basis der Wahlkarte 2011. 2006 nutzt diese direkt. Für 1994, 1998 und 2002 wurde die damalige Teilung im Raum Müritz näherungsweise rekonstruiert. Für 1994 und 1998 wird auch Neubrandenburg schematisch anders geteilt. Hinweise zur Neugliederung stehen in den [Landtagsunterlagen](https://www.dokumentation.landtag-mv.de/parldok/dokument/19236/gesetz_zur_aenderung_des_landeswahlgesetzes_und_des_volksabstimmungsgesetzes.pdf). Einzelne Zuordnungen können vom damaligen Zuschnitt abweichen.
+- **1990** wurden die damaligen Kreise nach der [Wahlkreiseinteilung](https://de.wikipedia.org/wiki/Liste_der_Landtagswahlkreise_in_Mecklenburg-Vorpommern_1990) zugeordnet. Bei geteilten Kreisen und Städten helfen heutige Gemeindeflächen und spätere Wahlkarten nur näherungsweise. Der Landesumriss in der Zweitstimmenansicht entspricht dem heutigen Gebiet. Für historische Ergebnisse sind Wahljahr, Nummer und Wahlkreisname maßgeblich.
+- Kartenbasis © BKG 2026. [VG-Hist](https://gdz.bkg.bund.de/index.php/default/verwaltungsgebiete-historisch-vg-hist.html) unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) und [VG250, Stand 31.12.2024](https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_1231/2024/) unter [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). Grenzen neu kombiniert, vereinfacht und transformiert.
+
+### Abruf und Prüfung
+
+Die Supabase-Funktion `atlas-ergebnisse` liefert `parlamente` und `landdetails` mit `v=mv1990`. Das Paket `mverst` enthält die Erststimmen und Namen ab 1994. Die Direktmandate 1990 stehen separat unter `parlamente["13-1990"].directOnly`. Die Datenbank hält sie als Teilgebiete ohne künstliche Stimmenzahlen. Ohne Freigabe externer Dienste liest die Karte dieselben Pakete aus `data/atlas/`. Suchbegriffe und Koordinaten bleiben auf dem Gerät.
+
+`node tools/landesparlamente/pruefen.mjs` prüft die Stimmen- und Parteisummen, die Zuordnung aller Direktmandate, die Kartenschlüssel und ausgewählte Kontrollpunkte. Die Abfragen für die früheren Website-Versionen bleiben verfügbar.
+
 ## Landtagswahlen in Brandenburg
 
 [Erststimmen 2024](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=12&jahr=2024&stimme=erste) · [Zweitstimmen 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=12&jahr=1990) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place)
@@ -46,7 +85,7 @@ Kartengrundlagen sind die [digitalen Verwaltungsgrenzen](https://geobasis-bb.de/
 
 Die Landesergebnisse liegen in `registry.ea_parlament` und `registry.ea_parlament_partei`. Je Termin stehen zwei Datensätze in `registry.ea_parlament_ebene`. So bezeichnet `bb24wk` die Zweitstimmen 2024 und `bb24wk1` die Erststimmen. Die 704 Ergebniszeilen liegen in `registry.ea_parlament_gebiet`, die 656 namentlichen Kandidaturen in `registry.ea_parlament_kandidatur`. Die Geometrien lädt die Karte als Dateien aus `data/atlas/`.
 
-Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=bb1990` sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
+Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=mv1990` sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
 
 Mit `node tools/landesparlamente/pruefen.mjs` prüfst du für jede Wahl die Wahlkreisschlüssel beider Stimmenarten, die Kontrollsummen, die Sitzanzahl, die namentlichen Kandidaturen, das jeweils höchste Ergebnis und geografische Kontrollpunkte.
 
@@ -276,7 +315,7 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 
 | Hauptbereich | Bedienung |
 | --- | --- |
-| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste zeigt in Berlin und Brandenburg alle Termine seit 1990, in den übrigen Ländern die beiden jüngsten Wahlen. |
+| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste zeigt in Berlin, Brandenburg und Mecklenburg-Vorpommern alle Termine seit 1990, in den übrigen Ländern die beiden jüngsten Wahlen. |
 | Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht Wahlen wie Europa und Bundestag auf gemeinsamer Ebene. Für die Berliner Europawahlen zeigt der Schieber auf Wunsch die jeweiligen Wahlbezirke. Beide Ansichten lassen die Zeitleiste weg. |
 | Vor Ort | Suche einen Ort, eine PLZ, eine Adresse mit Hausnummer und Ort oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
 
@@ -311,7 +350,7 @@ Die Auswahl umfasst alle 16 Länder einschließlich Abgeordnetenhaus und Bürger
 
 In Berlin zeigt die Zeitleiste zehn Termine. Die [für ungültig erklärte Wahl vom 26.09.2021](https://www.berlin.de/gerichte/sonstige-gerichte/verfassungsgerichtshof/pressemitteilungen/2022/pressemitteilung.1265423.php) bleibt als historisches Ergebnis abrufbar. Die vollständige Wiederholungswahl vom 12.02.2023 hat einen eigenen Eintrag. Die Sitzleiste bildet die Sitzverteilung aus dem Wahlergebnis ab. Für Hamburg und Bremen sind bis zu fünf Stimmen möglich, in Bayern zählen Erst- und Zweitstimmen zusammen. Deshalb verwenden wir für die Wahlbeteiligung ausschließlich die Zahl der Wählenden und der Wahlberechtigten.
 
-Alle 46 Wahltermine zeigen das Landesergebnis. Für 25 Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg, Berlin oder Brandenburg bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
+Alle 53 Wahltermine zeigen das Landesergebnis. Für 32 Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg, Berlin oder Brandenburg bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
 
 | Wahl | Startansicht | Weitere Ebenen | Gültige Stimmen in der Startansicht | Gültige Stimmen im Land |
 | --- | --- | --- | ---: | ---: |
@@ -334,7 +373,7 @@ In Berlin bezieht sich die feinste Karte 2023 und 2026 auf die Stimmabgabe im Wa
 
 Im Bereich [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) zeigt „Wahlgebiete“ die verfügbaren Landesparlamentswahlen zuerst. Fehlt für ein Jahr eine feinere Zuordnung, wird ausschließlich der als solcher gekennzeichnete Landeswert angeboten. Ein Orts- oder PLZ-Treffer steht für einen Referenzpunkt. Bei geteilten Städten wie Stuttgart am besten eine genaue Adresse suchen. Die Auswahl „Bundesland“ zeigt für jedes Jahr den Landeswert.
 
-Mecklenburg-Vorpommern und Sachsen-Anhalt zeigen 2021 und 2026 acht bzw. 14 Kreise und kreisfreie Städte mit vereinfachten Grenzen von 2024. Brandenburg 2024 zeigt zusätzlich 194 Gemeinden und Ämter, Sachsen 2024 zeigt 418 Gemeinden. Bei einer einzelnen Landesfläche wird der Anteil auf einer festen Skala von 0 bis 50 % eingefärbt. Für höhere Werte gilt der kräftigste Ton.
+Mecklenburg-Vorpommern und Sachsen-Anhalt zeigen bei den Zweitstimmen 2021 und 2026 acht bzw. 14 Kreise und kreisfreie Städte mit vereinfachten Grenzen von 2024. Brandenburg 2024 zeigt zusätzlich 194 Gemeinden und Ämter, Sachsen 2024 zeigt 418 Gemeinden. Bei einer einzelnen Landesfläche wird der Anteil auf einer festen Skala von 0 bis 50 % eingefärbt. Für höhere Werte gilt der kräftigste Ton.
 
 **Quellen und Prüfungen**
 
@@ -352,10 +391,10 @@ Mecklenburg-Vorpommern und Sachsen-Anhalt zeigen 2021 und 2026 acht bzw. 14 Krei
 - [Amt für Statistik Berlin-Brandenburg 2026 / Wahlgebiete für die Wahl zum 20. Abgeordnetenhaus von Berlin 2026](https://daten.berlin.de/datensaetze/wahlgebiete-fur-die-wahl-zum-20-abgeordnetenhaus-von-berlin-2026-wfs-bc61142d), [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/). Der WFS-Layer `agh2026_uwb` liefert zwei Teilflächen für 08511 in Neukölln. Beide bilden einen einzigen Ergebnisbereich.
 - Für die Wiederholungswahl wurden die [amtlichen Urnenwahlbezirke 2021](https://daten.berlin.de/datensaetze/geometrien-wahlbezirke-bundestagswahl-abgeordnetenhaus-berlin-2021) des Amts für Statistik Berlin-Brandenburg (CC BY) genutzt. Alle 2.257 Schlüssel und die Zuordnungen zu Wahlkreis und Briefwahlbezirk stimmen mit der Ergebnistabelle 2023 überein.
 - Grenzen aus ETRS89/UTM 32N bzw. 33N wurden an gemeinsamen Kanten vereinheitlicht, für die Anzeige vereinfacht und in WGS84 umgerechnet. Die Berliner Wahlkreiskarten 2016, 2021, 2023 und 2026 basieren auf den Urnenwahlbezirken. Die Wiederholungswahl nutzt den Gebietsstand von 2021. Die Geometrien in `data/atlas/land-*.js` sind als TWKB mit sieben Nachkommastellen gespeichert.
-- `atlas-ergebnisse?paket=landdetails&v=bb1990` liefert alle 22 Detaildatensätze gemeinsam aus `registry.ea_parlament_ebene` und `registry.ea_parlament_gebiet`. Die Felder je Gebiet sind Wahlkreisverweis, Name und Stimmen in Reihenfolge von `parties`. Die Rückfallkopie liegt in `data/atlas/landdetails.js`. Die Zuordnung des Suchpunkts geschieht im Browser. Mit `node tools/landesparlamente/pruefen.mjs` lassen sich die Stimmen und Kartenschlüssel der 6.125 Detailgebiete sowie die 129 neuen historischen Berliner Bezirkssummen lokal prüfen.
+- `atlas-ergebnisse?paket=landdetails&v=mv1990` liefert alle 30 Detaildatensätze gemeinsam aus `registry.ea_parlament_ebene` und `registry.ea_parlament_gebiet`. Die Felder je Gebiet sind Wahlkreisverweis, Name und Stimmen in Reihenfolge von `parties`. Die Rückfallkopie liegt in `data/atlas/landdetails.js`. Die Zuordnung des Suchpunkts geschieht im Browser. Mit `node tools/landesparlamente/pruefen.mjs` lassen sich die Stimmen und Kartenschlüssel der 6.413 Detailgebiete sowie die 129 neuen historischen Berliner Bezirkssummen lokal prüfen.
 - Landeswahlleitung Mecklenburg-Vorpommern, [2021](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2021/Ergebnisse/) und [2026](https://www.laiv-mv.de/Wahlen/Landtagswahlen/2026/Ergebnisse/). Absolute Zweitstimmen aus l_gemeinden.csv mit Briefwahlgruppen nach Kreisschlüssel summiert.
 - Statistisches Landesamt Sachsen-Anhalt, [2021](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt21/erg/csv/lt21dat1.csv) und [2026](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/downloads.html). KRS-Gesamtergebnisse ohne doppelte Zählung der Urnen- und Briefwahl.
-- Bei aktivierter Datenbank lädt die Karte das gemeinsame Paket `atlas-ergebnisse?paket=parlamente&v=bb1990` aus `registry.ea_parlament` und `registry.ea_parlament_partei`. Die neuen Teilgebiete werden je Partei gegen das Landesergebnis geprüft. Ohne Freigabe und bei Lieferfehlern dient `data/atlas/parlamente.js` als lokale Kopie. Die bereits vorhandenen Detailkarten nutzen weiterhin das Regionalpaket.
+- Bei aktivierter Datenbank lädt die Karte das gemeinsame Paket `atlas-ergebnisse?paket=parlamente&v=mv1990` aus `registry.ea_parlament` und `registry.ea_parlament_partei`. Die neuen Teilgebiete werden je Partei gegen das Landesergebnis geprüft. Ohne Freigabe und bei Lieferfehlern dient `data/atlas/parlamente.js` als lokale Kopie. Die bereits vorhandenen Detailkarten nutzen weiterhin das Regionalpaket.
 
 ### Berliner Ergebnisse und historische Grenzen
 

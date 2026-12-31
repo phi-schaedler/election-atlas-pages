@@ -247,3 +247,54 @@ assert.equal(Atlas.agh.result('12-1990').records['42'].firstPlace.name, 'Marga B
 assert.equal(Atlas.agh.result('12-2024').records['01'].firstPlace.votes, 9860);
 assert.equal(Atlas.agh.result('12-2024').records['01'].names.CDU, 'Gordon Hoffmann');
 console.log('Brandenburg geprüft. 352 Wahlkreise mit je zwei Stimmenarten, 656 namentliche Kandidaturen.');
+
+// Mecklenburg-Vorpommern. Mandate ohne vollständige Stimmenmatrix bleiben getrennt.
+await load('atlas/mverst');
+Atlas.agh.validate(data.mverst, false, true);
+const mvYears = [1994,1998,2002,2006,2011,2016,2021,2026];
+const mvFirst = [975055,1073996,965636,816088,680684,803148,910169,1012660];
+const mvSecond = [977867,1084611,970031,818061,681375,806419,913863,1015323];
+let mvNames = 0;
+for (const [i, year] of mvYears.entries()) {
+  const k = '13-' + year;
+  const {geo, records} = await Atlas.parliament.layer(k,'wk',load, async () => {});
+  const first = Atlas.agh.result(k);
+  assert.equal(Atlas.parliament.options(k)[0][0], 'wk');
+  assert.equal(Object.keys(geo).length,36);
+  assert.deepEqual(Object.keys(geo).sort(),Object.keys(records).sort());
+  assert.deepEqual(Object.keys(geo).sort(),Object.keys(first.records).sort());
+  assert.equal(first.land.valid,mvFirst[i]);
+  assert.equal(sum(Object.values(first.land.p)),mvFirst[i]);
+  assert.equal(sum(Object.values(first.land.victories)),36);
+  assert.equal(sum(Object.values(records).map(r=>r.valid)),mvSecond[i]);
+  assert.equal(data.parlamente[k].valid,mvSecond[i]);
+  for (const [party,votes] of Object.entries(data.parlamente[k].p))
+    assert.equal(sum(Object.values(records).map(r=>r.p[party]||0)),votes);
+  for (const [area,r] of Object.entries(first.records)) {
+    assert.equal(r.name,records[area].name);
+    const w=r.firstPlace;
+    assert.ok(Atlas.direct.valid(w));
+    assert.equal(w.name,r.names[w.party]);
+    assert.equal(w.votes,Math.max(...Object.values(r.p)));
+    assert.equal(w.valid,sum(Object.values(r.p)));
+    if (year>=2011) assert.deepEqual(Object.keys(r.p).sort(),Object.keys(r.names).sort());
+    mvNames+=Object.keys(r.names).length;
+  }
+  for (const [x,y,id] of [[13.38,54.095,'01'],[11.465,53.891,'10'],[13.405,52.52,null]]) {
+    assert.deepEqual(Object.keys(geo).filter(k=>covers(geo[k],x,y)),id ? [id] : [],k);
+  }
+}
+assert.equal(mvNames,1223);
+const mv90=await Atlas.parliament.layer('13-1990','wk',load,async()=>{});
+assert.equal(data.parlamente['13-1990'].valid,895999);
+assert.equal(Object.keys(mv90.geo).length,33);
+assert.deepEqual(Object.keys(mv90.records).sort(),Object.keys(mv90.geo).sort());
+assert.equal(Object.values(mv90.records).filter(r=>r.winner==='CDU').length,29);
+assert.equal(Object.values(mv90.records).filter(r=>r.winner==='SPD').length,4);
+for (const r of Object.values(mv90.records)) {
+  assert.ok(r.winningShare > 0 && r.winningShare <= 100 && r.firstPlace.name);
+  assert.equal(Object.keys(r.p).length,0);
+}
+assert.equal(mv90.records['14'].winner,'SPD');
+assert.equal(mv90.records['14'].winningShare,30.5);
+console.log('Mecklenburg-Vorpommern geprüft. 288 Wahlkreisergebnisse mit beiden Stimmen und 33 Direktmandate von 1990.');
