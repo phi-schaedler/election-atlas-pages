@@ -34,10 +34,10 @@
     <script defer src="data/atlas-kontrolle.js?v=205d70fd293d"></script>
     <script defer src="js/adressen.js?v=e8eec5de84dd"></script>
     <script defer src="js/ort.js?v=0d76514b1a0f"></script>
-    <script defer src="js/berlin-erststimmen.js?v=2ed4e4698b78"></script>
-    <script defer src="js/landesparlamente.js?v=e7f8e249c9d5"></script>
+    <script defer src="js/berlin-erststimmen.js?v=732416dfe9c2"></script>
+    <script defer src="js/landesparlamente.js?v=517251afcbb0"></script>
     <script defer src="js/eu-berlin.js?v=0cc9160b1196"></script>
-    <script defer src="js/explore.js?v=09ba1227e85e"></script>
+    <script defer src="js/explore.js?v=6b41655dbd71"></script>
     <link rel="stylesheet" href="css/explore.css?v=66be49dffd71" />
     <link rel="icon" href="assets/orca.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/wal.css?v=43f1b0b73ca7" />
@@ -167,6 +167,14 @@
         Für Berlin sind alle Wahlen zum Abgeordnetenhaus seit 1990 abrufbar. Das Ergebnis von 2021 ist als
         <a href="https://www.berlin.de/gerichte/sonstige-gerichte/verfassungsgerichtshof/pressemitteilungen/2022/pressemitteilung.1265423.php">für ungültig erklärt</a> gekennzeichnet. Die vollständige Wiederholungswahl ist unter 2023 zu finden.
         „Landesergebnis“ zeigt alle Parteien. Die Sitzleiste zeigt die Sitze nach der Wahl.</p>
+      <p><strong>Sachsen</strong> · Wähle auf der Zeitleiste eine der acht Landtagswahlen seit 1990.
+        Ab 2004 zeigt die Karte jeweils 60 Wahlkreise. Unter „Erststimmen“ findest du die Direktstimmen
+        und die gewählten Personen, unter „Zweitstimmen“ die Listenstimmen und Sitze.
+        Für 1990, 1994 und 1999 zeigt die Karte das Land. Über das Wahlkreisfeld öffnest du die
+        einzelnen Ergebnisse. 1994 fehlen in elf Wahlkreisen die Direktstimmen.</p>
+      <p>Für 2019 gibt es zusätzlich beide Stimmenarten in 419 Gemeinden. Bei zusammen ausgezählten
+        Briefstimmen steht im Ergebnis, wo sie gezählt wurden. Die Direktstimmen einer geteilten Stadt
+        sind nach Wahlvorschlägen summiert. Ein Direktmandat gibt es nur im Wahlkreis.</p>
       <p><strong>Mecklenburg-Vorpommern</strong> zeigt alle neun Wahlen seit 1990. Ab 1994 kannst du
         in 36 Wahlkreisen zwischen Erst- und Zweitstimmen wechseln. Die Suche findet die direkt
         Gewählten, ab 2011 alle Direktkandidierenden. Die Ergebnisse von 2011 enthalten die Nachwahl in Rügen I.</p>
@@ -256,10 +264,16 @@
       <p>
         Die Linien zeigen die Grenzen verschiedener Gebietstypen. Jede Zeile bezieht sich auf das
         gesamte genannte Gebiet. Mit „Bundesland“ wechseln alle Zeilen auf die Landesebene. Bei den
-        Landesparlamentswahlen stehen für Berlin, Brandenburg und Mecklenburg-Vorpommern alle Wahlen seit 1990 und für die übrigen Länder jeweils die beiden jüngsten Termine zur Verfügung.
+        Landesparlamentswahlen stehen für Berlin, Brandenburg, Mecklenburg-Vorpommern und Sachsen alle Wahlen seit 1990 und für die übrigen Länder jeweils die beiden jüngsten Termine zur Verfügung.
         Kommunalwahlen sind noch nicht enthalten.
       </p>
       <h2>Quellen und Bearbeitung</h2>
+      <p id="sn-quellen">Sachsen · <a href="https://www.landtag.sachsen.de/de/mitgestalten/wahlen/wahlergebnisse-9124.cshtml">Sächsischer Landtag</a>,
+        <a href="https://www.wahlen.sachsen.de/landtagswahl-2019-informationen-und-downloads.html">Statistisches Landesamt des Freistaates Sachsen, Kamenz</a>
+        und GERDA (Heddesheimer, Hilbig, Sichart und Wiedemann, CC BY 4.0).
+        Historische Tabellen des Gemeinsamen Statistischen Amtes und des Statistischen Landesamtes.
+        Wahlkarten bearbeitet und vereinfacht, Verwaltungsgrenzen © GeoSN 2019 und 2023.
+        <a href="https://github.com/phi-schaedler/election-atlas-pages#landtagswahlen-in-sachsen">Einzelquellen und Aufbereitung je Wahl</a>.</p>
       <p id="mv-quellen">Mecklenburg-Vorpommern · <a href="https://www.laiv-mv.de/Wahlen/Landtagswahlen/">Landeswahlleitung</a>
         und <a href="https://www.landtag-mv.de/abgeordnete-und-fraktionen/abgeordnete/ehemalige-abgeordnete/1-wahlperiode">Landtag, 1. Wahlperiode</a>.
         1990 stammen die gerundeten Anteile aus der <a href="https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Landtages_Mecklenburg-Vorpommern_(1._Wahlperiode)">Mitgliederliste bei Wikipedia</a>.
@@ -351,7 +365,7 @@
       mit Briefwahl. Bei gemeinsamer Auszählung gilt der Wert für alle aufgeführten Orte zusammen.
       Gemeindegrenzen nach VG250 vom 31.12.2021 und 31.12.2024, vereinfacht und für Obergeckler angepasst.
       © Die Bundeswahlleiterin (im Auftrag der Herausgebergemeinschaft), Wiesbaden 2024 und 2025.
-      „Vor Ort“ zeigt bei Bundestagswahlkreisen und Berliner Abgeordnetenhauswahlkreisen zusätzlich die Person mit den meisten Erststimmen.
+      „Vor Ort“ zeigt bei Bundestagswahlkreisen und in den Wahlkreisen von Berlin, Brandenburg, Mecklenburg-Vorpommern und Sachsen (ab 2004) zusätzlich die Person mit den meisten Erststimmen.
       Die Parteianteile rechts beziehen sich auf die Zweitstimmen. Klicke auf eine Zeile für den
       Mandatsstatus. <a href="./karte.html#quellen">Namen und Zuordnung der Mandate</a></p>
       <ul>

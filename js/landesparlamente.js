@@ -2,6 +2,12 @@
 // Wahlkreise und Urnenwahlbezirke. Die Ortsauswahl wird nur im Browser aufgelöst.
 Atlas.parliament = (() => {
   const files = {
+    sn04wk: ["land-sn04wk-cbe489c761"],
+    sn09wk: ["land-sn09wk-04a0b920ed"],
+    sn14wk: ["land-sn14wk-0270e7d7d0"],
+    sn19gem: ["land-sn19gem-9a1fde3333"],
+    sn19wk: ["land-sn19wk-e1ecdfa4fd"],
+    sn24wk: ["land-sn24wk-d5baf12bb1"],
     mv02wk: ['land-mv02wk-320bb4ffec'],
     mv11wk: ['land-mv11wk-08777d3212'],
     mv16wk: ['land-mv16wk-a6e30144ee'],
@@ -32,6 +38,11 @@ Atlas.parliament = (() => {
   };
   // Anzahl der Gebiete, gültige Stimmen und Kontrollsummen in der Reihenfolge der Parteien.
   const checks = {
+    sn04wk: [60, 2080135, [855203, 490488, 204438, 190909, 122605, 106771, 34068, 19377, 13880, 11299, 11201, 11133, 8763]],
+    sn09wk: [60, 1797349, [722983, 370359, 187261, 178867, 114963, 100834, 36932, 34651, 24287, 7571, 4401, 4093, 3346, 3036, 2230, 1535]],
+    sn14wk: [60, 1637499, [645414, 309581, 202396, 159611, 93857, 81051, 61840, 26434, 18611, 18157, 11588, 3340, 3149, 2470]],
+    sn19wk: [60, 2166457, [695560, 595671, 224354, 187015, 167289, 97438, 72897, 33618, 33476, 12947, 11652, 7806, 6632, 6000, 4305, 3948, 2268, 1951, 1630]],
+    sn24wk: [60, 2347973, [749114, 719279, 277568, 172021, 119980, 104891, 53027, 52100, 23606, 20995, 19752, 6772, 6718, 6474, 4486, 4370, 3283, 1955, 1582]],
     mv02wk: [36, 970031, [394118, 304125, 159065, 45676, 25402, 16483, 7718, 6517, 2930, 2442, 2129, 1585, 1312, 529]],
     mv06wk: [36, 818061, [247312, 235350, 137253, 78440, 59845, 27642, 9463, 5602, 4281, 3547, 3131, 1957, 1882, 951, 774, 631]],
     mv11wk: [36, 681375, [242251, 156969, 125528, 59004, 40642, 18943, 12727, 10538, 7782, 1669, 1493, 1133, 868, 651, 598, 579]],
@@ -106,6 +117,11 @@ Atlas.parliament = (() => {
     ],
   };
   const datasets = {
+    '14-2004': { wk: 'sn04wk' },
+    '14-2009': { wk: 'sn09wk' },
+    '14-2014': { wk: 'sn14wk' },
+    '14-2019': { wk: 'sn19wk' },
+    '14-2024': { wk: 'sn24wk' },
     '13-1990': { wk: 'mv90wk' },
     '13-1994': { wk: 'mv94wk' },
     '13-1998': { wk: 'mv98wk' },
@@ -138,6 +154,7 @@ Atlas.parliament = (() => {
   };
   const names = { urn: 'Urnenwahlbezirke', wk: 'Wahlkreise', land: 'Landesergebnis' };
   const labels = {
+    '14-2019': 'Gemeinden',
     ...Object.fromEntries(Object.keys(datasets).filter((k) => k.startsWith('11-')).map((k) => [k, 'Bezirke'])),
     '12-2024': 'Gemeinden und Ämter',
     '14-2024': 'Gemeinden',
@@ -202,7 +219,7 @@ Atlas.parliament = (() => {
         Promise.all(files[key].map((file) => load('atlas/' + file)))
           .then(() => {
             const shapes = boundary[key];
-            const count = key === 'be99bz' ? 23 : key === 'mv90wk' ? 33 : checks[key][0];
+            const count = key === 'sn19gem' ? 419 : key === 'be99bz' ? 23 : key === 'mv90wk' ? 33 : checks[key][0];
             if (Object.keys(shapes).length !== count) throw Error('Grenzen fehlen');
             return shapes;
           })
@@ -273,7 +290,10 @@ Atlas.parliament = (() => {
   // Der Gebietsstand vor 2001 umfasst 23 Bezirke. Die heutigen IDs sind anders belegt.
   const oldBerlin = (k) => ['11-1990', '11-1995', '11-1999'].includes(k);
   const oldDistricts = (load) => geometry('be99bz', load);
+  const saxony2019 = load => geometry('sn19gem', load);
   function accuracy(k) {
+    if (k.startsWith('14-') && k >= '14-2004')
+      return ' Grenzen aus der amtlichen Wahlkarte vereinfacht. Zuordnung am Rand angenähert.';
     if (k.startsWith('13-')) {
       if (k === '13-1990') return ' Grenzen rekonstruiert, geteilte Städte und Kreise schematisch. Keine adressgenaue Zuordnung.';
       if (k < '13-2011') return ' Grenzen auf Grundlage der Wahlkarte 2011 angenähert. Historische Zuordnung am Wohnort unsicher.';
@@ -290,5 +310,5 @@ Atlas.parliament = (() => {
     if (k <= '11-2011') return ' Historische Kartengrenzen, Zuordnung am Rand näherungsweise.';
     return '';
   }
-  return { add, validate, options, layer, preload, oldBerlin, oldDistricts, accuracy };
+  return { add, validate, options, layer, preload, oldBerlin, oldDistricts, saxony2019, accuracy };
 })();

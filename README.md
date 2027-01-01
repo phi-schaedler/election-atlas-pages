@@ -5,6 +5,39 @@
 
 [Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
+## Landtagswahlen in Sachsen
+
+[Wahlkreise 2024](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=14&jahr=2024) · [Gemeinden 2019](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=14&jahr=2019&ebene=area) · [Wahlkreisarchiv 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=14&jahr=1990)
+
+Unter **Wahldaten → Landesparlamentswahl → Sachsen** wechselt die Zeitleiste zwischen acht Wahlen. Die letzte Wahl im Zeitraum bis Ende 2026 war am 1. September 2024. Die Erststimme heißt in Sachsen Direktstimme, die Zweitstimme Listenstimme. Die Prozente beziehen sich jeweils auf die gültigen Stimmen der ausgewählten Art. Die Sitzverteilung erscheint bei den Listenstimmen.
+
+| Wahltag | Direktstimmen nach Wahlkreis | Listenstimmen nach Wahlkreis | Darstellung |
+|---|---:|---:|---|
+| 14.10.1990 | 80 | 80 | Auswahlfeld und Diagramm |
+| 11.09.1994 | 49 | 60 | Auswahlfeld und Diagramm |
+| 19.09.1999 | 60 | 60 | Auswahlfeld und Diagramm |
+| 19.09.2004 | 60 | 60 | Wahlkreiskarte |
+| 30.08.2009 | 60 | 60 | Wahlkreiskarte |
+| 31.08.2014 | 60 | 60 | Wahlkreiskarte |
+| 01.09.2019 | 60 | 60 | Wahlkreiskarte und 419 Gemeinden |
+| 01.09.2024 | 60 | 60 | Wahlkreiskarte und bisherige 418 Gemeindeergebnisse der Listenstimmen |
+
+**Historische Ergebnisse.** Die Karte zeigt 1990, 1994 und 1999 die heutige Landesfläche. Die Wahlkreise erreichst du über das Auswahlfeld. Verlässlich referenzierte Grenzverläufe fehlen für diese drei Termine. „Vor Ort“ zeigt dort das Landesergebnis. Für 1994 fehlen die Direktstimmen der Wahlkreise 12–15, 24, 29–31, 51, 52 und 58. Der Atlas zeigt dort ausschließlich die Listenstimmen. Die Summe der 49 verfügbaren Direktstimmenergebnisse wird nicht als Landeswert verwendet. Die LL-PDS von 1990 und die PDS bis 2004 laufen im Atlas unter der gemeinsamen Vergleichsbezeichnung Die Linke.
+
+**Ab 2004** zeigt die Karte zuerst die Wahlkreise. Bei den Direktstimmen lassen sich die 300 gewählten Personen über ihre Namen suchen. „Vor Ort“ zeigt den Wahlkreis des gewählten Punkts und, soweit vorhanden, zusätzlich das Gemeindeergebnis. Die Wahlkreiseinteilung ändert sich. Die gleiche Nummer kann bei zwei Wahlen unterschiedliche Gebiete bezeichnen.
+
+**Gemeinden 2019.** 434 Gemeinde- und Teilgemeindezeilen wurden anhand der achtstelligen Gemeindeschlüssel zu 419 Orten zusammengeführt. Bei Chemnitz, Dresden, Leipzig und Zwickau werden die jeweiligen Wahlvorschläge der Teilgebiete summiert. Ein stadtweiter Direktstimmenanteil bezeichnet dort keine einzelne Kandidatur. Bei 199 Gemeinden enthält die amtliche Tabelle einen Hinweis auf die gemeinsame Briefwahl. Die Stimmen bleiben bei der auszählenden Gemeinde. Für einen abgebenden Ort fehlen diese Stimmen im Gemeindewert, für einen aufnehmenden Ort können weitere Gemeinden enthalten sein. Eine rechnerische Verteilung auf Wohnorte findet nicht statt.
+
+### Quellen und Aufbereitung für Sachsen
+
+- [Sächsischer Landtag, Wahltage und Sitzverteilung](https://www.landtag.sachsen.de/de/mitgestalten/wahlen/wahlergebnisse-9124.cshtml). Für die erste Wahlperiode gelten 160 Sitze. Die Landesstimmen wurden mit der [Übersicht der Bundeswahlleiterin](https://www.bundeswahlleiterin.de/dam/jcr/a333e523-0717-42ad-a772-d5ad7e7e97cc/ltw_erg_gesamt.pdf) abgeglichen.
+- [Historische Ausgangsdaten 1990–1999](https://github.com/awiedem/german_election_data/tree/bc215390636b9fa41211e91c06edf6dd815d8d1c/data/state_elections/raw/Landtagswahlen_Wahlkreis/Sachsen) im Archiv von GERDA, Heddesheimer, Hilbig, Sichart und Wiedemann, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Auszug, Übertragung aus Tabellen, Vereinheitlichung der Parteinamen und Kontrollrechnungen für den Atlas. 1990 stammen die Zahlen aus dem Bericht des Gemeinsamen Statistischen Amtes, Tabelle 2.2.5. Die Zeilen für die Volkskammerwahl bleiben unberücksichtigt. [Wahlergebnisse.info](https://wahlergebnisse.info/2701.php) liefert ergänzend die Wahlkreisnamen und acht Listenstimmenreihen. Weitere Stimmen wurden anhand der amtlichen Spalten und gültigen Summen geprüft. 1994 stammen die Direktstimmen aus dem Teilarchiv der Wahlkreisseiten, die vollständigen Listenstimmen aus den Vergleichsspalten der amtlichen Datei von 1999.
+- Statistisches Landesamt des Freistaates Sachsen, Kamenz, endgültige Ergebnisse B VII 2-2 mit Karten für [2004](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/SNHeft_derivate_00005760/B_VII_2-2_5j04_SN.pdf), [2009](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/SNHeft_derivate_00005761/B_VII_2-2_5j09_SN.pdf) und [2014](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/SNHeft_derivate_00005762/B_VII_2_2_5j_14_SN.pdf). Verwendet wurden die Wahlkreistabellen und die Übersichten der direkt Gewählten. Ab 2014 liegen die Stimmen maschinenlesbar vor, siehe [2014](https://www.wahlen.sachsen.de/download/Bundestag/LW14_Ergebnisse_ORIGINALE.xlsx), [2019](https://www.wahlen.sachsen.de/download/Landtag/LW19_endgErgebnisse_Stand27092019.xlsx) und [2024](https://www.wahlen.sachsen.de/download/Landtag/statistik-sachsen_LW24_endgErgebniss.xlsx).
+- Gewählte Direktbewerber [2019](https://www.wahlen.sachsen.de/download/Landtag/LW19_gewaehlte_Direktbewerber.pdf) und [2024](https://www.wahlen.sachsen.de/download/Landtag/statistik-sachsen_LW24_gewaehlte_Direktbewerber.pdf). Amtliche Wahlkarten [2019](https://www.wahlen.sachsen.de/download/Landtag/B_VII_2_WahlgebietA0-5j_19_SN.pdf) und [2024](https://www.wahlen.sachsen.de/download/Landtag/statistik_sachsen_landtag2024_wahlgebiet_karte.pdf), Verwaltungsgrenzen © GeoSN 2019 und 2023, [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0).
+- Die Vektorflächen der Karten wurden mit der Landesgrenze und den Gemeindeumrissen der VG250 von 2019 abgeglichen (© GeoBasis-DE / BKG, [Datenquellen](https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/Datenquellen_vg250.pdf)), georeferenziert, an gemeinsamen Kanten bereinigt, vereinfacht und für das Web umgerechnet. 2019 wurden die Teilflächen einmal je Wahlkreis und einmal je Gemeinde vereinigt. Die Zuordnung in Grenznähe ist eine Näherung. Die Karten eignen sich nicht zur Bestimmung des zuständigen Wahllokals.
+
+Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=sn1990`. Das Paket `snerst` enthält die Direktstimmen und die Namen ab 2004. Die früheren Tabellen stehen im Feld `archive` des jeweiligen Landesergebnisses, die Gemeinden 2019 im Feld `areas`. Die Website hält geprüfte lokale Kopien vor. Die Geometrien und die Suche laufen im Browser. Mit `node tools/landesparlamente/pruefen.mjs` werden die Zuordnung der Gebietsnummern, die Stimmensummen, ausgewählte Kartenpunkte und die direkt Gewählten überprüft.
+
 ## Landtagswahlen in Mecklenburg-Vorpommern
 
 [Wahlkreiskarte 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=13&jahr=2026&stimme=erste) · [Direktmandate 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=13&jahr=1990&stimme=erste) · [Landesergebnis 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=13&jahr=1990&stimme=zweite)
@@ -40,7 +73,7 @@ Die Tabelle zeigt gültige Stimmen einschließlich Briefwahl. Ab 1994 ergeben si
 
 ### Abruf und Prüfung
 
-Die Supabase-Funktion `atlas-ergebnisse` liefert `parlamente` und `landdetails` mit `v=mv1990`. Das Paket `mverst` enthält die Erststimmen und Namen ab 1994. Die Direktmandate 1990 stehen separat unter `parlamente["13-1990"].directOnly`. Die Datenbank hält sie als Teilgebiete ohne künstliche Stimmenzahlen. Ohne Freigabe externer Dienste liest die Karte dieselben Pakete aus `data/atlas/`. Suchbegriffe und Koordinaten bleiben auf dem Gerät.
+Die Supabase-Funktion `atlas-ergebnisse` liefert `parlamente` und `landdetails` mit `v=sn1990` (weiterhin auch mit `v=mv1990`). Das Paket `mverst` enthält die Erststimmen und Namen ab 1994. Die Direktmandate 1990 stehen separat unter `parlamente["13-1990"].directOnly`. Die Datenbank hält sie als Teilgebiete ohne künstliche Stimmenzahlen. Ohne Freigabe externer Dienste liest die Karte dieselben Pakete aus `data/atlas/`. Suchbegriffe und Koordinaten bleiben auf dem Gerät.
 
 `node tools/landesparlamente/pruefen.mjs` prüft die Stimmen- und Parteisummen, die Zuordnung aller Direktmandate, die Kartenschlüssel und ausgewählte Kontrollpunkte. Die Abfragen für die früheren Website-Versionen bleiben verfügbar.
 
@@ -85,7 +118,7 @@ Kartengrundlagen sind die [digitalen Verwaltungsgrenzen](https://geobasis-bb.de/
 
 Die Landesergebnisse liegen in `registry.ea_parlament` und `registry.ea_parlament_partei`. Je Termin stehen zwei Datensätze in `registry.ea_parlament_ebene`. So bezeichnet `bb24wk` die Zweitstimmen 2024 und `bb24wk1` die Erststimmen. Die 704 Ergebniszeilen liegen in `registry.ea_parlament_gebiet`, die 656 namentlichen Kandidaturen in `registry.ea_parlament_kandidatur`. Die Geometrien lädt die Karte als Dateien aus `data/atlas/`.
 
-Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=mv1990` sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
+Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=sn1990` (weiterhin auch mit `v=mv1990`) sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
 
 Mit `node tools/landesparlamente/pruefen.mjs` prüfst du für jede Wahl die Wahlkreisschlüssel beider Stimmenarten, die Kontrollsummen, die Sitzanzahl, die namentlichen Kandidaturen, das jeweils höchste Ergebnis und geografische Kontrollpunkte.
 

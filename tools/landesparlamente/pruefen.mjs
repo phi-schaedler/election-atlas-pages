@@ -298,3 +298,71 @@ for (const r of Object.values(mv90.records)) {
 assert.equal(mv90.records['14'].winner,'SPD');
 assert.equal(mv90.records['14'].winningShare,30.5);
 console.log('Mecklenburg-Vorpommern geprüft. 288 Wahlkreisergebnisse mit beiden Stimmen und 33 Direktmandate von 1990.');
+// Sachsen. Die ersten drei Termine haben Wahlkreistabellen ohne Kartengrenzen.
+await load('atlas/snerst');
+Atlas.agh.validate(data.snerst, false, false, true);
+for (const [year,firstTotal,secondTotal] of [
+  [1990,2603388,2633422], [1994,1652827,2063782], [1999,2140314,2164072],
+  [2004,2052877,2080135], [2009,1786670,1797349], [2014,1630435,1637499],
+  [2019,2159850,2166457], [2024,2338810,2347973]
+]) {
+  const k = '14-' + year;
+  const state = data.parlamente[k];
+  assert.equal(state.valid, secondTotal);
+  let direct, list;
+  const complete = year !== 1994;
+  if (year < 2004) {
+    assert.equal(Atlas.parliament.options(k)[0][0], 'land');
+    const all = Object.values(state.archive);
+    assert.equal(all.length, year === 1990 ? 80 : 60);
+    direct = all.flatMap(row => row.first ? [row.first] : []);
+    list = all.map(row => row.second);
+    if (!complete) {
+      // Nur die 49 belegten Wahlkreise, kein hochgerechnetes Landesergebnis.
+      assert.equal(state.first, undefined);
+      assert.equal(direct.length,49);
+      assert.ok(!state.archive['12'].first);
+    }
+  } else {
+    assert.equal(Atlas.parliament.options(k)[0][0], 'wk');
+    const {geo,records} = await Atlas.parliament.layer(k,'wk',load,async()=>{});
+    const result = Atlas.agh.result(k);
+    assert.equal(Object.keys(geo).length,60);
+    assert.deepEqual(Object.keys(geo).sort(),Object.keys(records).sort());
+    assert.deepEqual(Object.keys(geo).sort(),Object.keys(result.records).sort());
+    list = Object.values(records);
+    direct = Object.values(result.records);
+    for (const row of direct) {
+      assert.ok(Atlas.direct.valid(row.firstPlace));
+      assert.equal(row.firstPlace.votes,Math.max(...Object.values(row.p)));
+    }
+    for (const [x,y] of [[13.738,51.05],[12.375,51.340],[12.925,50.833]])
+      assert.equal(Object.values(geo).filter(g=>covers(g,x,y)).length,1);
+    if (year === 2019) {
+      const maps = await Atlas.parliament.saxony2019(load);
+      assert.equal(Object.keys(maps).length,419);
+      assert.deepEqual(Object.keys(maps).sort(),Object.keys(state.areas).sort());
+      assert.ok(covers(maps['14612000'],13.738,51.05));
+      assert.match(state.areas['14521080'].note,/Zschorlau/);
+      assert.equal(Object.values(state.areas).filter(a=>a.note).length,199);
+      for (const [all,parts] of [[state,state.areas],[result.land,result.areas]]) {
+        assert.equal(sum(Object.values(parts).map(row=>row.valid)),all.valid);
+        for (const [party,votes] of Object.entries(all.p))
+          assert.equal(sum(Object.values(parts).map(row=>row.p[party]||0)),votes);
+      }
+    }
+  }
+  for (const r of [...direct,...list]) assert.equal(r.valid,sum(Object.values(r.p)));
+  assert.equal(sum(direct.map(t=>t.valid)),firstTotal);
+  assert.equal(sum(list.map(t=>t.valid)),secondTotal);
+  for (const [party,votes] of Object.entries(state.p))
+    assert.equal(sum(list.map(row=>row.p[party]||0)),votes);
+  if (complete) {
+    const land = Atlas.agh.result(k).land;
+    assert.equal(land.valid,firstTotal);
+    assert.equal(sum(Object.values(land.victories)),direct.length);
+    for (const [party,votes] of Object.entries(land.p))
+      assert.equal(sum(direct.map(row=>row.p[party]||0)),votes);
+  }
+}
+console.log('Sachsen geprüft. 500 Listen- und 489 Direktstimmenergebnisse, 300 Wahlkreissieger und 419 Gemeinden.');

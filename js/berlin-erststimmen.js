@@ -3,6 +3,13 @@
 // Ein Wahllokal ist Teil eines Wahlkreises und vergibt kein eigenes Mandat.
 Atlas.agh = (() => {
   // Je Gebietsebene Anzahl, gültige Erststimmen, Namen und Kontrollsummen der Wahlvorschläge.
+  const snChecks = {
+    sn04wk: [60, 2052877, 60, [854219, 502700, 233593, 166358, 124658, 100765, 19791, 18058, 6762, 5678, 4179, 4128, 2774, 1585, 1496, 1438, 1331, 881, 869, 550, 474, 298, 292]],
+    sn09wk: [60, 1786670, 60, [696539, 398899, 218926, 206646, 137623, 100105, 8202, 5549, 4128, 1782, 1672, 1333, 1153, 790, 711, 574, 495, 420, 324, 289, 283, 227]],
+    sn14wk: [60, 1630435, 60, [646729, 341798, 215689, 105024, 102614, 83717, 66330, 32389, 25946, 5874, 3008, 418, 316, 252, 141, 113, 77]],
+    sn19wk: [60, 2159850, 60, [703006, 613585, 265871, 192489, 166920, 100639, 98353, 12557, 2190, 1508, 1390, 708, 229, 159, 110, 81, 55]],
+    sn24wk: [60, 2338810, 60, [805257, 794223, 149124, 148361, 144425, 119033, 113062, 33650, 12693, 6988, 2606, 2152, 1818, 972, 752, 702, 648, 564, 382, 321, 310, 268, 250, 249]],
+  };
   const mvChecks = {
     mv02wk: [36, 965636, 36, [388054, 316511, 173330, 51851, 16986, 9543, 3916, 2877, 951, 551, 534, 532]],
     mv06wk: [36, 816088, 36, [252888, 245370, 146772, 70423, 57008, 26991, 4000, 3620, 2653, 2459, 2438, 800, 666]],
@@ -39,8 +46,8 @@ Atlas.agh = (() => {
   };
   const datasets = new Map();
   const sum = (values) => values.reduce((a, b) => a + b, 0);
-  function validate(pack, brandenburg = false, mv = false) {
-    const checks = mv ? mvChecks : brandenburg ? brandenburgChecks : berlinChecks;
+  function validate(pack, brandenburg = false, mv = false, sn = false) {
+    const checks = sn ? snChecks : mv ? mvChecks : brandenburg ? brandenburgChecks : berlinChecks;
     if (!pack || Object.keys(pack).length !== Object.keys(checks).length)
       throw Error('Erststimmen unvollständig');
     for (const [key, [count, total, names, expected]] of Object.entries(checks)) {
@@ -80,8 +87,22 @@ Atlas.agh = (() => {
     const year = key.slice(3);
     const mv = key.startsWith('13-');
     const bb = key.startsWith('12-');
-    const code = (mv ? 'mv' : bb ? 'bb' : 'be') + year.slice(-2);
-    const dataset = mv ? Atlas.extra.mverst : bb ? Atlas.extra.bberst : Atlas.extra.beerst;
+    const sn = key.startsWith('14-');
+    if (sn && year < '2004') {
+      const state = Atlas.extra.parlamente[key];
+      if (!state.first) throw Error('Kein vollständiges Direktstimmenergebnis');
+      const victories = {};
+      for (const { first } of Object.values(state.archive)) {
+        const party = Object.keys(first.p).sort((a,b) => first.p[b] - first.p[a])[0];
+        victories[party] = (victories[party] || 0) + 1;
+      }
+      const result = { land: { ...state.first, eligible: state.eligible, voters: state.voters,
+        name: state.name, year, victories } };
+      datasets.set(key, result);
+      return result;
+    }
+    const code = (sn ? 'sn' : mv ? 'mv' : bb ? 'bb' : 'be') + year.slice(-2);
+    const dataset = sn ? Atlas.extra.snerst : mv ? Atlas.extra.mverst : bb ? Atlas.extra.bberst : Atlas.extra.beerst;
     const wk = dataset[code + 'wk'];
     const urn = dataset[code + 'urn'];
     const base = Atlas.extra.parlamente[key];
@@ -119,12 +140,19 @@ Atlas.agh = (() => {
         note: 'Erststimmen einschließlich Briefwahl.' + Atlas.parliament.accuracy(key) });
       accumulate(land, r);
       // Brandenburg und Mecklenburg-Vorpommern haben keine den Berliner Bezirken entsprechende Aggregation.
-      if (bb || mv) continue;
+      if (bb || mv || sn) continue;
       const district = '110000' + id.slice(0, 2);
       const label = name.replace(/ \d+$/, '');
       const area = areas[district] ??= { name: label, valid: 0, p: {}, year,
         note: 'Summe der Erststimmen aller Wahlkreise im Bezirk einschließlich Briefwahl.' };
       accumulate(area, r);
+    }
+    if (key === '14-2019') {
+      // Bei geteilten Städten gehören die Kandidaturen zu unterschiedlichen Wahlkreisen.
+      for (const [id, r] of Object.entries(base.areas)) {
+        areas[id] = { ...r.first, name: r.name, year, note: [r.note,
+          'Direktstimmen je Wahlvorschlag im Gemeindegebiet. Das Mandat wird im Wahlkreis vergeben.'].filter(Boolean).join(' ') };
+      }
     }
     function pollingPlaces(detail) {
       const out = {};
