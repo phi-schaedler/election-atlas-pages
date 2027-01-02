@@ -5,6 +5,39 @@
 
 [Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
+## Landtagswahlen in Thüringen
+
+[Wahlkreise 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=16&jahr=1990) · [Erststimmen 2024](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=16&jahr=2024&stimme=erste) · [Landesstimmen 2024](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=16&jahr=2024)
+
+Die Zeitreihe enthält acht Wahlen mit je 44 Wahlkreisen. Die Erststimme heißt in Thüringen Wahlkreisstimme, die Zweitstimme Landesstimme. Die Karte zeigt die jeweils stärkste Partei oder den Stimmenanteil. Die Anteile beziehen sich auf die gültigen Stimmen der gewählten Stimmenart einschließlich Briefwahl.
+
+Unter **Erststimmen** kannst du eine Person über ihren Namen suchen oder einen Wahlkreis anklicken. Für 1990, 1994 und 1999 sind die 132 Direktgewählten namentlich erfasst. Für diese drei Jahrgänge fehlen vollständige Verzeichnisse der übrigen Kandidaturen. Ihre Stimmen bleiben nach Wahlvorschlag abrufbar. Ab 2004 enthält die Suche alle 1.358 Kandidaturen einschließlich der Personen ohne Direktmandat. „Vor Ort“ zeigt das Ergebnis des Wahlkreises, zu dem der gewählte Punkt im jeweiligen Jahr gehört, mit der direkt gewählten Person.
+
+| Wahltag und Ergebnisdatei | Wahlkreisstimmen | Landesstimmen | Sitze | Namen | Karte |
+| --- | ---: | ---: | ---: | --- | --- |
+| [14.10.1990](https://wahlen.thueringen.de/landtagswahlen/Daten1990/L90_Ergebnisse_Wahlkreise.xlsx) | 1.391.717 | 1.403.354 | 89 | [Direktgewählte](https://wahlen.thueringen.de/landtagswahlen/Daten1990/L90_gewaehlte.docx) | [Grenzen](https://commons.wikimedia.org/wiki/File:1990_Thuringian_state_election.svg) |
+| [16.10.1994](https://wahlen.thueringen.de/NeuLesen.asp?seite=LWINFO1994) | 1.414.998 | 1.421.748 | 88 | [Direktgewählte](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?auswertung=6&wJahr=1994&wahlart=LW&zeigeErg=LAND) | [Grenzen](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?wahlart=LW&wJahr=1994) |
+| [12.09.1999](https://wahlen.thueringen.de/NeuLesen.asp?seite=LWINFO1999) | 1.155.491 | 1.161.181 | 88 | [Direktgewählte](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?auswertung=6&wJahr=1999&wahlart=LW&zeigeErg=LAND) | [Grenzen](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?wahlart=LW&wJahr=1999&zeigeErg=KARTESVG&wkKarte=K) |
+| [13.06.2004](https://wahlen.thueringen.de/NeuLesen.asp?seite=LWINFO2004) | 1.000.208 | 1.010.578 | 88 | [Direktgewählte](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?auswertung=6&wJahr=2004&wahlart=LW&zeigeErg=LAND) · [Wahlvorschläge](https://statistik.thueringen.de/webshop/pdf/2004/29413_2004_01.pdf) | [Grenzen](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?wahlart=LW&wJahr=2004&zeigeErg=KARTESVG&wkKarte=K) |
+| [30.08.2009](https://wahlen.thueringen.de/NeuLesen.asp?seite=LWINFO2009) | 1.050.402 | 1.054.297 | 88 | [Direktgewählte](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?auswertung=6&wJahr=2009&wahlart=LW&zeigeErg=LAND) · [Wahlvorschläge](https://statistik.thueringen.de/webshop/pdf/2009/29413_2009_01.pdf) | [Grenzen](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?wahlart=LW&wJahr=2009&zeigeErg=KARTESVG&wkKarte=K) |
+| [14.09.2014](https://wahlen.thueringen.de/NeuLesen.asp?seite=LWINFO2014) | 934.457 | 941.719 | 91 | [Direktgewählte](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?auswertung=6&wJahr=2014&wahlart=LW&zeigeErg=LAND) · [Wahlvorschläge](https://statistik.thueringen.de/webshop/pdf/2014/29413_2014_01.pdf) | [Grenzen](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?wahlart=LW&wJahr=2014&zeigeErg=KARTESVG&wkKarte=K) |
+| [27.10.2019](https://wahlen.thueringen.de/NeuLesen.asp?seite=LWINFO2019) | 1.100.040 | 1.108.388 | 90 | [Direktgewählte](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?auswertung=6&wJahr=2019&wahlart=LW&zeigeErg=LAND) · [Wahlvorschläge](https://wahlen.thueringen.de/landtagswahlen/informationen/2019/Wahlkreisbewerber%20L19.pdf) | [Grenzen](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?wahlart=LW&wJahr=2019&zeigeErg=KARTESVG&wkKarte=K) |
+| [01.09.2024](https://wahlen.thueringen.de/NeuLesen.asp?seite=LWINFO2024) | 1.188.509 | 1.207.883 | 88 | [Direktgewählte](https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?auswertung=6&wJahr=2024&wahlart=LW&zeigeErg=LAND) · [Wahlvorschläge](https://wahlen.thueringen.de/landtagswahlen/informationen/2024/Namen_Wahlkreisbewerber_L24_15072024.pdf) | [Grenzen](https://wahlen.thueringen.de/landtagswahlen/informationen/vektor/2024/16TH_L24_Wahlkreiseinteilung.zip) |
+
+### Datenaufbereitung und Grenzen
+
+Die Ergebnisdateien, die Listen der Direktgewählten und die Wahlvorschläge stammen vom [Thüringer Landesamt für Statistik](https://wahlen.thueringen.de/landtagswahlen/lw_wahlergebnisse.asp). Die Summe der Wahlkreisstimmen und der Landesstimmen wurde je Wahlkreis geprüft. Die Zweitstimmen wurden außerdem je Partei mit der Landessumme abgeglichen. Die Zahlen zu den Sitzen 1990 beruhen auf den Wahlkreis- und Listenmandaten im [amtlichen Verzeichnis der Gewählten](https://wahlen.thueringen.de/landtagswahlen/Daten1990/L90_gewaehlte.docx). Spätere Sitzverteilungen lassen sich in der [Statistik der Bundeswahlleiterin, Tabelle 3.16](https://www.bundeswahlleiterin.de/dam/jcr/a333e523-0717-42ad-a772-d5ad7e7e97cc/ltw_erg_gesamt.pdf#page=104) nachlesen.
+
+Für die Darstellung werden LL-PDS und PDS als Die Linke geführt. 1990 verwendet der Atlas GRÜNE für NFGRDJ. EB bezeichnet Einzelbewerbungen. Bei mehreren Einzelbewerbungen im selben Wahlkreis bleiben die Stimmen getrennt. Namen und Stimmen werden über das Wahljahr, den Wahlkreis und die Reihenfolge der Wahlvorschläge verbunden. Die Karte verwendet nur Namen und Wahlvorschläge aus den Kandidatenverzeichnissen.
+
+- **2024** · Vereinfachte amtliche Wahlkreisgeometrien aus dem [GeoPackage des Thüringer Landesamtes für Statistik](https://wahlen.thueringen.de/landtagswahlen/lw_informationen.asp).
+- **1994 bis 2019** · Die Umrisse wurden aus der interaktiven Wahlkreiseinteilung und den amtlichen Wahlkarten der einzelnen Jahre abgeleitet, räumlich eingepasst und vereinfacht.
+- **1990** · Die Geometrie in `land-th90wk-3b8e51e446.js` ist eine Bearbeitung der Karte [1990 Thuringian state election](https://commons.wikimedia.org/wiki/File:1990_Thuringian_state_election.svg) von Erinthecute (2023) und steht unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Die Flächen wurden aus einer Rasteransicht digitalisiert, an die Landesgrenze angepasst und vereinfacht. Die Stadtwahlkreise sind schematisch dargestellt.
+
+Historische Karten dienen der Orientierung. In Grenznähe und besonders in den geteilten Städten von 1990 kann ein Punkt dem falschen Wahlkreis zugeordnet werden. Die Wahlkreisnummer allein belegt keine räumliche Übereinstimmung über mehrere Jahre.
+
+Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=th1990`. Das Paket `therst` enthält die Erststimmen und Namen. Ältere Clients können weiterhin `v=st1990` verwenden. Ohne Zustimmung zum externen Dienst liest die Karte die geprüften lokalen Daten. Der Test `node tools/landesparlamente/pruefen.mjs` kontrolliert Stimmenarten, Gebietsschlüssel, Direktgewählte, Namen und Sitze.
+
 ## Landtagswahlen in Sachsen-Anhalt
 
 [Wahlkreiskarte 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=15&jahr=1990) · [Wahlkreiskarte 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=15&jahr=2026)
@@ -35,7 +68,7 @@ Grundlage sind die endgültigen Ergebnisse und Geodaten des Statistischen Landes
 
 Die Importprüfung vergleicht die Stimmen je Wahlkreis mit der amtlichen CSV, die Zweitstimmen der Parteien mit dem Landesergebnis und den höchsten Erststimmenwert mit dem Direktmandat. Einzelbewerbungen sind 2006 und 2021 im Landesergebnis anders zusammengefasst. Die Summen bleiben erhalten. Mit `node tools/landesparlamente/pruefen.mjs` lassen sich Zuordnung, Stimmen, Namen und Sitze der lokalen Daten erneut prüfen.
 
-Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=st1990`. Das Paket `sterst` enthält Erststimmen und Direktgewählte. Ältere Clients können `v=bw1992` weiter nutzen. Ohne Freigabe der externen Dienste liest der Browser die mitgelieferten Pakete aus `data/atlas/`.
+Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=th1990`. Das Paket `sterst` enthält Erststimmen und Direktgewählte. Ältere Clients können `v=bw1992` weiter nutzen. Ohne Freigabe der externen Dienste liest der Browser die mitgelieferten Pakete aus `data/atlas/`.
 
 ## Landtagswahlen in Baden-Württemberg
 
@@ -87,7 +120,7 @@ Die Flächen sind **Rekonstruktionen**, keine amtlichen historischen Grenzdateie
 
 ### Abruf und Datenbank
 
-Die sechs zusätzlichen Landeseinträge haben die Kennungen `08-1992` bis `08-2016`. Die Wahlkreise liegen unter `bw92wk`, `bw96wk`, `bw01wk`, `bw06wk`, `bw11wk` und `bw16wk` mit der Stimmenart `single`. Die Edge Function `atlas-ergebnisse` liefert die vollständigen Pakete `parlamente` und `landdetails` mit `v=st1990`. Frühere Clients können ihre bisherigen Versionen weiter abrufen. Ohne Freigabe des Dienstes verwendet die Website die lokal mitgelieferten Ergebnisse. Die vier historischen Geometriesätze liegen als versionierte Dateien in `data/atlas/`.
+Die sechs zusätzlichen Landeseinträge haben die Kennungen `08-1992` bis `08-2016`. Die Wahlkreise liegen unter `bw92wk`, `bw96wk`, `bw01wk`, `bw06wk`, `bw11wk` und `bw16wk` mit der Stimmenart `single`. Die Edge Function `atlas-ergebnisse` liefert die vollständigen Pakete `parlamente` und `landdetails` mit `v=th1990`. Frühere Clients können ihre bisherigen Versionen weiter abrufen. Ohne Freigabe des Dienstes verwendet die Website die lokal mitgelieferten Ergebnisse. Die vier historischen Geometriesätze liegen als versionierte Dateien in `data/atlas/`.
 
 ## Landtagswahlen in Sachsen
 
@@ -135,7 +168,7 @@ Die drei Karten zeigen 200 Wahlkreisergebnisse. Es gab keinen vollständigen amt
 
 ### Datenabruf und Kontrolle in Sachsen
 
-Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=st1990`. Das Paket `snerst` enthält die Direktstimmen und die Namen ab 2004. Die früheren Tabellen stehen im Feld `archive` des jeweiligen Landesergebnisses, die Gemeinden 2019 im Feld `areas`. Die Website hält geprüfte lokale Kopien vor. Die Geometrien und die Suche laufen im Browser. Mit `node tools/landesparlamente/pruefen.mjs` werden die Zuordnung der Gebietsnummern, die Stimmensummen, ausgewählte Kartenpunkte und die direkt Gewählten überprüft.
+Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=th1990`. Das Paket `snerst` enthält die Direktstimmen und die Namen ab 2004. Die früheren Tabellen stehen im Feld `archive` des jeweiligen Landesergebnisses, die Gemeinden 2019 im Feld `areas`. Die Website hält geprüfte lokale Kopien vor. Die Geometrien und die Suche laufen im Browser. Mit `node tools/landesparlamente/pruefen.mjs` werden die Zuordnung der Gebietsnummern, die Stimmensummen, ausgewählte Kartenpunkte und die direkt Gewählten überprüft.
 
 ## Landtagswahlen in Mecklenburg-Vorpommern
 
@@ -172,7 +205,7 @@ Die Tabelle zeigt gültige Stimmen einschließlich Briefwahl. Ab 1994 ergeben si
 
 ### Abruf und Prüfung
 
-Die Supabase-Funktion `atlas-ergebnisse` liefert `parlamente` und `landdetails` mit `v=st1990` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar). Das Paket `mverst` enthält die Erststimmen und Namen ab 1994. Die Direktmandate 1990 stehen separat unter `parlamente["13-1990"].directOnly`. Die Datenbank hält sie als Teilgebiete ohne künstliche Stimmenzahlen. Ohne Freigabe externer Dienste liest die Karte dieselben Pakete aus `data/atlas/`. Suchbegriffe und Koordinaten bleiben auf dem Gerät.
+Die Supabase-Funktion `atlas-ergebnisse` liefert `parlamente` und `landdetails` mit `v=th1990` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar). Das Paket `mverst` enthält die Erststimmen und Namen ab 1994. Die Direktmandate 1990 stehen separat unter `parlamente["13-1990"].directOnly`. Die Datenbank hält sie als Teilgebiete ohne künstliche Stimmenzahlen. Ohne Freigabe externer Dienste liest die Karte dieselben Pakete aus `data/atlas/`. Suchbegriffe und Koordinaten bleiben auf dem Gerät.
 
 `node tools/landesparlamente/pruefen.mjs` prüft die Stimmen- und Parteisummen, die Zuordnung aller Direktmandate, die Kartenschlüssel und ausgewählte Kontrollpunkte. Die Abfragen für die früheren Website-Versionen bleiben verfügbar.
 
@@ -217,7 +250,7 @@ Kartengrundlagen sind die [digitalen Verwaltungsgrenzen](https://geobasis-bb.de/
 
 Die Landesergebnisse liegen in `registry.ea_parlament` und `registry.ea_parlament_partei`. Je Termin stehen zwei Datensätze in `registry.ea_parlament_ebene`. So bezeichnet `bb24wk` die Zweitstimmen 2024 und `bb24wk1` die Erststimmen. Die 704 Ergebniszeilen liegen in `registry.ea_parlament_gebiet`, die 656 namentlichen Kandidaturen in `registry.ea_parlament_kandidatur`. Die Geometrien lädt die Karte als Dateien aus `data/atlas/`.
 
-Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=st1990` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar) sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
+Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=th1990` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar) sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
 
 Mit `node tools/landesparlamente/pruefen.mjs` prüfst du für jede Wahl die Wahlkreisschlüssel beider Stimmenarten, die Kontrollsummen, die Sitzanzahl, die namentlichen Kandidaturen, das jeweils höchste Ergebnis und geografische Kontrollpunkte.
 
@@ -447,7 +480,7 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 
 | Hauptbereich | Bedienung |
 | --- | --- |
-| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste zeigt in Baden-Württemberg, Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen und Sachsen-Anhalt alle Termine seit 1990, in den übrigen Ländern die beiden jüngsten Wahlen. |
+| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste zeigt in Baden-Württemberg, Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen alle Termine seit 1990, in den übrigen Ländern die beiden jüngsten Wahlen. |
 | Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht Wahlen wie Europa und Bundestag auf gemeinsamer Ebene. Für die Berliner Europawahlen zeigt der Schieber auf Wunsch die jeweiligen Wahlbezirke. Beide Ansichten lassen die Zeitleiste weg. |
 | Vor Ort | Suche einen Ort, eine PLZ, eine Adresse mit Hausnummer und Ort oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
 
@@ -482,7 +515,7 @@ Die Auswahl umfasst alle 16 Länder einschließlich Abgeordnetenhaus und Bürger
 
 In Berlin zeigt die Zeitleiste zehn Termine. Die [für ungültig erklärte Wahl vom 26.09.2021](https://www.berlin.de/gerichte/sonstige-gerichte/verfassungsgerichtshof/pressemitteilungen/2022/pressemitteilung.1265423.php) bleibt als historisches Ergebnis abrufbar. Die vollständige Wiederholungswahl vom 12.02.2023 hat einen eigenen Eintrag. Die Sitzleiste bildet die Sitzverteilung aus dem Wahlergebnis ab. Für Hamburg und Bremen sind bis zu fünf Stimmen möglich, in Bayern zählen Erst- und Zweitstimmen zusammen. Deshalb verwenden wir für die Wahlbeteiligung ausschließlich die Zahl der Wählenden und der Wahlberechtigten.
 
-Alle 72 Wahltermine zeigen das Landesergebnis. Für 52 Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg, Berlin oder Brandenburg bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
+Alle 78 Wahltermine zeigen das Landesergebnis. Für 58 Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg, Berlin oder Brandenburg bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
 
 | Wahl | Startansicht | Weitere Ebenen | Gültige Stimmen in der Startansicht | Gültige Stimmen im Land |
 | --- | --- | --- | ---: | ---: |

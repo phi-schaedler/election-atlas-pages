@@ -480,3 +480,39 @@ Atlas.agh.validateBW(data.bwerst);
   assert.equal(direct.records['17'].p.PIRATEN, 1191);
   console.log('Baden-Württemberg 2026 · 70 Direktmandate und 571 Kandidaturen geprüft');
 }
+
+await load('atlas/therst');
+Atlas.agh.validateTH(data.therst);
+for (const [year, direct, list, seats, names] of [[1990,1391717,1403354,89,44],
+  [1994,1414998,1421748,88,44],
+  [1999,1155491,1161181,88,44],
+  [2004,1000208,1010578,88,214],
+  [2009,1050402,1054297,88,273],
+  [2014,934457,941719,91,279],
+  [2019,1100040,1108388,90,322],
+  [2024,1188509,1207883,88,270]]) {
+  const k = '16-' + year;
+  const { geo, records } = await Atlas.parliament.layer(k, 'wk', load, async () => {});
+  const first = Atlas.agh.result(k);
+  assert.equal(Atlas.parliament.options(k)[0][0], 'wk');
+  assert.equal(first.land.valid, direct);
+  assert.equal(data.parlamente[k].valid, list);
+  assert.equal(data.parlamente[k].total, seats);
+  assert.equal(Object.keys(geo).length, 44);
+  assert.equal(Object.keys(records).length, 44);
+  assert.equal(Object.keys(first.records).length, 44);
+  assert.equal(Object.values(records).reduce((s,r) => s+r.valid,0), list);
+  assert.equal(Object.values(first.records).reduce((s,r) => s+Object.keys(r.names).length,0), names);
+  for (const [id,r] of Object.entries(first.records)) {
+    assert.ok(geo[id] && records[id].name === r.name);
+    assert.ok(Atlas.direct.valid(r.firstPlace));
+    assert.equal(r.firstPlace.votes, Math.max(...Object.values(r.p)));
+    assert.equal(Object.keys(r.names).length, year < 2004 ? 1 : Object.keys(r.p).length);
+  }
+  for (const [party,votes] of Object.entries(data.parlamente[k].p))
+    assert.equal(Object.values(records).reduce((s,r) => s+r.p[party],0), votes, k + ' ' + party);
+  assert.ok(covers(geo['01'],10.137,51.376));
+  assert.ok(covers(geo[year === 1990 ? '20' : '32'],11.328,50.981));
+  if (year === 2024) assert.equal(first.records['01'].names['Die Linke'], 'Carolin Held');
+}
+console.log('Thüringen 1990–2024 · 352 Wahlkreisergebnisse und 1.490 namentliche Kandidaturen geprüft');

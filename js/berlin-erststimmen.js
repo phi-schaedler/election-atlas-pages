@@ -3,6 +3,16 @@
 // Ein Wahllokal ist Teil eines Wahlkreises und vergibt kein eigenes Mandat.
 Atlas.agh = (() => {
   // Je Gebietsebene Anzahl, gültige Erststimmen, Namen und Kontrollsummen der Wahlvorschläge.
+  const thChecks = {
+    th90wk: [44,1391717,44,[629889,292793,137880,126442,103089,67064,14721,7947,7287,2075,1313,1217]],
+    th94wk: [44,1414998,44,[598880,436039,233497,80180,52704,7252,3877,1395,639,535]],
+    th99wk: [44,1155491,44,[569887,257860,250015,24306,22583,19930,9574,618,392,326]],
+    th04wk: [44,1000208,214,[428151,296325,172060,51664,42295,3283,1097,1059,1010,943,751,557,546,467]],
+    th09wk: [44,1050402,273,[333893,290832,199948,79936,57065,47447,37633,2599,1049]],
+    th14wk: [44,934457,279,[352051,274936,145634,56189,43026,23555,20833,14157,4076]],
+    th19wk: [44,1100040,322,[299438,283589,242221,119185,71682,59047,11091,2901,2354,2067,1477,1340,1084,1034,566,436,397,131]],
+    th24wk: [44,1188509,270,[408000,397897,180266,92511,33406,28481,19094,18705,4192,2196,1385,616,449,394,335,310,272]],
+  };
   const bwChecks = {
     bw26wk: [70, 5359187, 571, [1837689, 1368015, 1009984, 450169, 265198, 256137, 54559, 52207, 31293, 8529, 5705, 4659, 4068, 3091, 2132, 1912, 1601, 1595, 644]],
   };
@@ -104,6 +114,7 @@ Atlas.agh = (() => {
     const year = key.slice(3);
     const mv = key.startsWith('13-');
     const bb = key.startsWith('12-');
+    const th = key.startsWith('16-');
     const bw = key === '08-2026';
     const st = key.startsWith('15-');
     const sn = key.startsWith('14-');
@@ -125,8 +136,8 @@ Atlas.agh = (() => {
       datasets.set(key, result);
       return result;
     }
-    const code = (bw ? 'bw' : st ? 'st' : sn ? 'sn' : mv ? 'mv' : bb ? 'bb' : 'be') + year.slice(-2);
-    const dataset = bw ? Atlas.extra.bwerst : st ? Atlas.extra.sterst : sn ? Atlas.extra.snerst : mv ? Atlas.extra.mverst : bb ? Atlas.extra.bberst : Atlas.extra.beerst;
+    const code = (th ? 'th' : bw ? 'bw' : st ? 'st' : sn ? 'sn' : mv ? 'mv' : bb ? 'bb' : 'be') + year.slice(-2);
+    const dataset = th ? Atlas.extra.therst : bw ? Atlas.extra.bwerst : st ? Atlas.extra.sterst : sn ? Atlas.extra.snerst : mv ? Atlas.extra.mverst : bb ? Atlas.extra.bberst : Atlas.extra.beerst;
     const wk = dataset[code + 'wk'];
     const urn = dataset[code + 'urn'];
     const base = Atlas.extra.parlamente[key];
@@ -161,10 +172,10 @@ Atlas.agh = (() => {
       land.victories[party] = (land.victories[party] || 0) + 1;
       const names = Object.fromEntries(Object.entries(nominees).map(([p, a]) => [p, a[0]]));
       records[id] = Object.assign(r, { name, names, firstPlace: winner, areaLabel: 'Wahlkreis ' + id + ' · ' + name,
-        note: 'Erststimmen einschließlich Briefwahl.' + Atlas.parliament.accuracy(key) });
+        note: 'Erststimmen einschließlich Briefwahl.' + (th && year < '2004' ? ' Namentlich erfasst ist nur die direkt gewählte Person.' : '') + Atlas.parliament.accuracy(key) });
       accumulate(land, r);
       // Brandenburg und Mecklenburg-Vorpommern haben keine den Berliner Bezirken entsprechende Aggregation.
-      if (bb || mv || sn || st || bw) continue;
+      if (bb || mv || sn || st || bw || th) continue;
       const district = '110000' + id.slice(0, 2);
       const label = name.replace(/ \d+$/, '');
       const area = areas[district] ??= { name: label, valid: 0, p: {}, year,
@@ -193,5 +204,5 @@ Atlas.agh = (() => {
     datasets.set(key, value);
     return value;
   }
-  return { validate, validateBW: pack => validateResults(pack, bwChecks), result };
+  return { validate, validateTH: pack => validateResults(pack, thChecks), validateBW: pack => validateResults(pack, bwChecks), result };
 })();

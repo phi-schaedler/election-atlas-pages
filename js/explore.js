@@ -53,7 +53,7 @@
         file,
         new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          const version = ({ 'boundaries/2005': '4b64552a8a59', 'atlas/bwerst': 'cb31c7c00d94', 'atlas/sterst': '90d5a92faa79', 'atlas/snerst': '4f4455245885', 'atlas/mverst': 'd6a1798a4fd9', 'atlas/bberst': 'eefaee1ee3ab', 'atlas/beerst': 'fe6c7ba7171d', 'atlas/landdetails': '6150b1afe0ee', 'atlas/parlamente': 'ddc68a0afaec' })[file] || '20261228a';
+          const version = ({ 'boundaries/2005': '4b64552a8a59', 'atlas/therst': '4137bac30b14', 'atlas/bwerst': 'cb31c7c00d94', 'atlas/sterst': '90d5a92faa79', 'atlas/snerst': '4f4455245885', 'atlas/mverst': 'd6a1798a4fd9', 'atlas/bberst': 'eefaee1ee3ab', 'atlas/beerst': 'fe6c7ba7171d', 'atlas/landdetails': '984ab464a0b0', 'atlas/parlamente': '97ab8e22ab68' })[file] || '20261228a';
           script.src = 'data/' + file + '.js?v=' + version;
           script.onload = resolve;
           script.onerror = () => {
@@ -148,6 +148,12 @@
     '15-2021': [1063697, 97, 14],
     '01-2022': [1387398, 69, 0],
     '01-2017': [1474508, 73, 0],
+    '16-1990': [1403354, 89, 0],
+    '16-1994': [1421748, 88, 0],
+    '16-1999': [1161181, 88, 0],
+    '16-2004': [1010578, 88, 0],
+    '16-2009': [1054297, 88, 0],
+    '16-2014': [941719, 91, 0],
     '16-2024': [1207883, 88, 0],
     '16-2019': [1108388, 90, 0],
   };
@@ -158,6 +164,7 @@
     landdetails: true,
     beerst: true,
     bberst: true,
+    therst: true,
     bwerst: true,
     sterst: true,
     snerst: true,
@@ -218,6 +225,7 @@
   }
   function checkDelivery(key, values) {
     if (key.startsWith('eube')) return Atlas.euBerlin.validate(key.slice(4), values);
+    if (key === 'therst') return Atlas.agh.validateTH(values);
     if (key === 'bwerst') return Atlas.agh.validateBW(values);
     if (key === 'sterst') return Atlas.agh.validate(values, false, false, false, true);
     if (key === 'snerst') return Atlas.agh.validate(values, false, false, true);
@@ -264,7 +272,7 @@
   function extra(key) {
     if (!Object.hasOwn(packageTotals, key) || !live())
       return load('atlas/' + key).then(() => {
-        if ((key === 'beerst' || key === 'bberst' || key === 'mverst' || key === 'bwerst' || key === 'sterst' || key === 'snerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) && !checkedLocal.has(data[key])) {
+        if ((key === 'beerst' || key === 'bberst' || key === 'mverst' || key === 'therst' || key === 'bwerst' || key === 'sterst' || key === 'snerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) && !checkedLocal.has(data[key])) {
           checkDelivery(key, data[key]);
           checkedLocal.add(data[key]);
         }
@@ -278,7 +286,7 @@
           try {
             const url = new URL('./atlas-ergebnisse', Atlas.api);
             url.searchParams.set('paket', key);
-            if (key === 'landdetails' || key === 'parlamente') url.searchParams.set('v', 'st1990');
+            if (key === 'landdetails' || key === 'parlamente') url.searchParams.set('v', 'th1990');
             const response = await fetch(url, { credentials: 'omit', signal: controller.signal });
             if (!response.ok) throw Error('Dienst nicht erreichbar');
             const payload = await response.json();
@@ -289,7 +297,7 @@
           } catch {
             actual.add('fallback');
             await load('atlas/' + key);
-            if (key === 'beerst' || key === 'bberst' || key === 'mverst' || key === 'bwerst' || key === 'sterst' || key === 'snerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) checkDelivery(key, data[key]);
+            if (key === 'beerst' || key === 'bberst' || key === 'mverst' || key === 'therst' || key === 'bwerst' || key === 'sterst' || key === 'snerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) checkDelivery(key, data[key]);
           } finally {
             clearTimeout(timer);
             survey();
@@ -360,6 +368,10 @@
     credits.addAttribution('<a href="https://www.wahlen.sachsen.de/">Statistisches Landesamt Sachsen</a> · © GeoSN 2019/2023, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a> (bearbeitet)');
   if (view === 'region' || view === 'place')
     credits.addAttribution('<a href="https://wahlergebnisse.sachsen-anhalt.de/">Statistisches Landesamt Sachsen-Anhalt, Halle (Saale)</a> · bearbeitet');
+  if (view === 'region' || view === 'place') credits.addAttribution(
+    '<a href="https://wahlen.thueringen.de/landtagswahlen/lw_wahlergebnisse.asp">Thüringer Landesamt für Statistik</a> · ' +
+    'TH 1990 nach <a href="https://commons.wikimedia.org/wiki/File:1990_Thuringian_state_election.svg">Erinthecute</a> ' +
+    '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, bearbeitet)');
   if (view !== 'eu') credits.addAttribution('AfS Berlin-Brandenburg · Geoportal Berlin · StLA Sachsen');
   if (view === 'place' || view === 'region')
     credits.addAttribution(
@@ -688,7 +700,7 @@
     hits.setAttribute('aria-live','polite');
     input.type = 'search';
     input.autocomplete = 'off';
-    input.placeholder = ['14','15'].includes(selectedLand) ? 'Gewählte Person, Wahlkreis oder Nr.' : 'Name, Wahlkreis oder Nummer';
+    input.placeholder = (['14','15'].includes(selectedLand) || (selectedLand === '16' && region < '16-2004')) ? 'Gewählte Person, Wahlkreis oder Nr.' : 'Name, Wahlkreis oder Nummer';
     input.setAttribute('aria-label', input.placeholder);
     const fold = s => s.toLowerCase().replaceAll('ß','ss').normalize('NFD')
       .replace(/[\u0300-\u036f]/g,'').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').trim();
@@ -861,7 +873,7 @@
   const snArchive = () => selectedLand === '14' && region < '14-2004';
   // Vor dem ersten Aufbau der Zeitleiste ist region noch nicht gesetzt.
   const hasFirst = () => (selectedLand === '08' && (region ? region === '08-2026' : (query.get('jahr') || '2026') === '2026')) ||
-    ['11', '12', '13', '15'].includes(selectedLand) ||
+    ['11', '12', '13', '15', '16'].includes(selectedLand) ||
     (selectedLand === '14' && region !== '14-1994');
   let first = query.get('stimme') === 'erste' && hasFirst();
   const regionalFirst = () => view === 'region' && hasFirst() && first;
@@ -1314,13 +1326,13 @@
               ? Atlas.parliament.oldDistricts(load)
               : existing && !firstVote ? series(existing) : extra(areaKey)
             : Atlas.parliament.layer(k, choice, load, extra),
-          firstVote && !mandatesOnly() && !snArchive() && extra(code === '08' ? 'bwerst' : code === '15' ? 'sterst' : code === '14' ? 'snerst' : code === '13' ? 'mverst' : code === '12' ? 'bberst' : 'beerst'),
+          firstVote && !mandatesOnly() && !snArchive() && extra(code === '16' ? 'therst' : code === '08' ? 'bwerst' : code === '15' ? 'sterst' : code === '14' ? 'snerst' : code === '13' ? 'mverst' : code === '12' ? 'bberst' : 'beerst'),
           firstVote && !mandatesOnly() && !snArchive() && extra('landdetails'),
         ]);
         if (request !== version) return;
         const result = firstVote && !mandatesOnly() ? Atlas.agh.result(k) : null;
         const row = normalize(result ? result.land : data.parlamente[k], code);
-        const ballotName = firstVote ? ballot(k).replace('Zweitstimmen','Erststimmen').replace('Listenstimmen','Direktstimmen') : ballot(k);
+        const ballotName = firstVote ? ballot(k).replace('Zweitstimmen','Erststimmen').replace('Listenstimmen','Direktstimmen').replace('Landesstimmen','Erststimmen') : ballot(k);
         keys = [k];
         title = short(k) + (firstVote ? ' · Erststimmen' : '');
         if (choice === 'urn' || choice === 'wk') {
@@ -1366,6 +1378,11 @@
           if (k === '14-1994') note += ' Direktstimmen liegen für 49 von 60 Wahlkreisen im Detailfenster vor.';
         }
         if (k.startsWith('14-') && k <= '14-2004') note += k === '14-1990' ? ' LL-PDS als Die Linke geführt.' : ' PDS als Die Linke geführt.';
+        if (code === '16') {
+          if (firstVote && k < '16-2004') note += ' Namen nur für die Direktgewählten.';
+          if (k === '16-1990') note += ' LL-PDS als Die Linke, NFGRDJ als GRÜNE geführt.';
+          else if (k <= '16-2004') note += ' PDS als Die Linke geführt.';
+        }
         if (k.startsWith('15-') && k <= '15-2006') note += k < '15-2006' ? ' PDS als Die Linke geführt.' : ' Linkspartei.PDS als Die Linke geführt.';
         if (k === '13-2011') note += ' Einschließlich Nachwahl in Rügen I am 18.09.2011.';
         picker = () => {
@@ -1899,7 +1916,7 @@
       el('h2', 'Welche Gebiete gehören zum Ort?'),
       el(
         'p',
-        'Bundestag ab 1949 · Europa ab 1979. Landesparlamentswahlen in allen 16 Ländern. Regionale Details in Baden-Württemberg, Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen und Sachsen-Anhalt. Wähle einen Ort für die Zeitreihe.',
+        'Bundestag ab 1949 · Europa ab 1979. Landesparlamentswahlen in allen 16 Ländern. Regionale Details in Baden-Württemberg, Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen. Wähle einen Ort für die Zeitreihe.',
       ),
     );
   }
@@ -1930,6 +1947,7 @@
       extra('landdetails').catch(() => undefined),
       extra('beerst').catch(() => undefined),
       extra('bberst').catch(() => undefined),
+      extra('therst').catch(() => undefined),
       extra('bwerst').catch(() => undefined),
       extra('sterst').catch(() => undefined),
       extra('snerst').catch(() => undefined),
@@ -1994,6 +2012,7 @@
           ['13-2026', 'wk'],
           ['14-2024', 'wk'],
           ['15-2026', 'wk'],
+          ['16-2024', 'wk'],
         ]) {
           try {
             const detail = await Atlas.parliament.layer(k, tier, load, extra);
@@ -2103,8 +2122,8 @@
                       continue;
                     }
                   }
-                  const withFirst = k !== '13-1990' && !(state === '14' && k < '14-2004') && (k === '08-2026' || ['11','12','13','14','15'].includes(state)) && tier === 'wk';
-                  const haveFirst = state === '08' ? data.bwerst : state === '15' ? data.sterst : state === '14' ? data.snerst : state === '13' ? data.mverst : state === '12' ? data.bberst : data.beerst;
+                  const withFirst = k !== '13-1990' && !(state === '14' && k < '14-2004') && (k === '08-2026' || ['11','12','13','14','15','16'].includes(state)) && tier === 'wk';
+                  const haveFirst = state === '16' ? data.therst : state === '08' ? data.bwerst : state === '15' ? data.sterst : state === '14' ? data.snerst : state === '13' ? data.mverst : state === '12' ? data.bberst : data.beerst;
                   if (withFirst && !haveFirst) missingDetails.push(short(k) + ' Erststimmen');
                   for (const area of possible) {
                     let part = detail.records[area];
