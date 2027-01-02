@@ -34,10 +34,10 @@
     <script defer src="data/atlas-kontrolle.js?v=205d70fd293d"></script>
     <script defer src="js/adressen.js?v=e8eec5de84dd"></script>
     <script defer src="js/ort.js?v=0d76514b1a0f"></script>
-    <script defer src="js/berlin-erststimmen.js?v=732416dfe9c2"></script>
-    <script defer src="js/landesparlamente.js?v=517251afcbb0"></script>
+    <script defer src="js/berlin-erststimmen.js?v=b0d002b430ee"></script>
+    <script defer src="js/landesparlamente.js?v=fcb232eb828e"></script>
     <script defer src="js/eu-berlin.js?v=0cc9160b1196"></script>
-    <script defer src="js/explore.js?v=6b41655dbd71"></script>
+    <script defer src="js/explore.js?v=643af48ee203"></script>
     <link rel="stylesheet" href="css/explore.css?v=66be49dffd71" />
     <link rel="icon" href="assets/orca.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/wal.css?v=43f1b0b73ca7" />
@@ -81,6 +81,10 @@
       <div id="settings">
         <div id="fields"></div>
         <div id="note" role="status">Daten werden geladen …</div>
+        <small id="snMapSource" hidden>Grenzen bearbeitet · © <a href="https://www.bkg.bund.de/">BKG</a> (2027)
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+          <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg-hist.pdf">Datenquellen</a>
+        </small>
         <div id="display" class="switch" hidden aria-label="Darstellung" role="group"></div>
         <div id="partyRow" hidden>
           <label for="party">Partei</label
@@ -168,10 +172,13 @@
         <a href="https://www.berlin.de/gerichte/sonstige-gerichte/verfassungsgerichtshof/pressemitteilungen/2022/pressemitteilung.1265423.php">für ungültig erklärt</a> gekennzeichnet. Die vollständige Wiederholungswahl ist unter 2023 zu finden.
         „Landesergebnis“ zeigt alle Parteien. Die Sitzleiste zeigt die Sitze nach der Wahl.</p>
       <p><strong>Sachsen</strong> · Wähle auf der Zeitleiste eine der acht Landtagswahlen seit 1990.
-        Ab 2004 zeigt die Karte jeweils 60 Wahlkreise. Unter „Erststimmen“ findest du die Direktstimmen
-        und die gewählten Personen, unter „Zweitstimmen“ die Listenstimmen und Sitze.
-        Für 1990, 1994 und 1999 zeigt die Karte das Land. Über das Wahlkreisfeld öffnest du die
-        einzelnen Ergebnisse. 1994 fehlen in elf Wahlkreisen die Direktstimmen.</p>
+        1990 zeigt die Karte 80 Wahlkreise, ab 1994 jeweils 60. Ein Klick zeigt vor 2004 die
+        verfügbaren Direkt- und Listenstimmen nebeneinander. 1994 fehlen in elf Wahlkreisen
+        die Direktstimmen. Daher zeigt die Karte für dieses Jahr nur Listenstimmen.
+        Ab 2004 findest du unter „Erststimmen“ auch die Namen der gewählten Personen.</p>
+      <p>Die Grenzen von 1990, 1994 und 1999 sind rekonstruiert. In den geteilten Städten
+        Leipzig, Dresden, Chemnitz und Zwickau zeigt „Vor Ort“ 1990 wegen der schematischen
+        Stadtaufteilung das Landesergebnis. Nutze dort die Wahlkreisnummer für das Wahlergebnis.</p>
       <p>Für 2019 gibt es zusätzlich beide Stimmenarten in 419 Gemeinden. Bei zusammen ausgezählten
         Briefstimmen steht im Ergebnis, wo sie gezählt wurden. Die Direktstimmen einer geteilten Stadt
         sind nach Wahlvorschlägen summiert. Ein Direktmandat gibt es nur im Wahlkreis.</p>
@@ -273,6 +280,16 @@
         und GERDA (Heddesheimer, Hilbig, Sichart und Wiedemann, CC BY 4.0).
         Historische Tabellen des Gemeinsamen Statistischen Amtes und des Statistischen Landesamtes.
         Wahlkarten bearbeitet und vereinfacht, Verwaltungsgrenzen © GeoSN 2019 und 2023.
+        Für 1990 wurde Karte 3.2.5.1 des Wahlberichts digitalisiert. Der Atlas verwendet für
+        1994 und 1999 das <a href="https://www.revosax.sachsen.de/vorschrift/2876.6">Wahlkreisverzeichnis</a>
+        und ergänzende Grenzen. VG-Hist © <a href="https://www.bkg.bund.de/">BKG</a> (2027),
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
+        <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg-hist.pdf">Datenquellen</a>,
+        VG250 © GeoBasis-DE / BKG 1997, bearbeitet.
+        Stadtteile der <a href="https://www.govdata.de/suche/daten/stadtteile74048">Stadt Chemnitz</a>
+        und Ortsteile der <a href="https://opendata.leipzig.de/dataset/geodaten-ortsteile-leipzig">Stadt Leipzig</a>,
+        <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>, bearbeitet.
+        Dresdner Stadtbezirke und amtliche Wahlkarte 2004 als Hilfslinien für die Rekonstruktion.
         <a href="https://github.com/phi-schaedler/election-atlas-pages#landtagswahlen-in-sachsen">Einzelquellen und Aufbereitung je Wahl</a>.</p>
       <p id="mv-quellen">Mecklenburg-Vorpommern · <a href="https://www.laiv-mv.de/Wahlen/Landtagswahlen/">Landeswahlleitung</a>
         und <a href="https://www.landtag-mv.de/abgeordnete-und-fraktionen/abgeordnete/ehemalige-abgeordnete/1-wahlperiode">Landtag, 1. Wahlperiode</a>.

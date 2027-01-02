@@ -1,7 +1,12 @@
 'use strict';
 // Wahlkreise und Urnenwahlbezirke. Die Ortsauswahl wird nur im Browser aufgelöst.
 Atlas.parliament = (() => {
+  // Die Wahlkreistabellen der 1990er gehören bereits zum Paket parlamente.
+  const archiveCounts = { sn90wk: 80, sn94wk: 60, sn99wk: 60 };
   const files = {
+    sn90wk: ["land-sn90wk-b18ea281b5"],
+    sn94wk: ["land-sn94wk-08c251aa1a"],
+    sn99wk: ["land-sn99wk-34433f48a6"],
     sn04wk: ["land-sn04wk-cbe489c761"],
     sn09wk: ["land-sn09wk-04a0b920ed"],
     sn14wk: ["land-sn14wk-0270e7d7d0"],
@@ -117,6 +122,9 @@ Atlas.parliament = (() => {
     ],
   };
   const datasets = {
+    '14-1990': { wk: 'sn90wk' },
+    '14-1994': { wk: 'sn94wk' },
+    '14-1999': { wk: 'sn99wk' },
     '14-2004': { wk: 'sn04wk' },
     '14-2009': { wk: 'sn09wk' },
     '14-2014': { wk: 'sn14wk' },
@@ -167,6 +175,7 @@ Atlas.parliament = (() => {
     const pairs = [];
     if (datasets[k]?.urn) pairs.push(['urn', 'Urnenwahlbezirke · ohne Briefwahl']);
     if (k === '13-1990') pairs.push(['wk', 'Wahlkreise · Direktmandate']);
+    else if (archiveCounts[datasets[k]?.wk]) pairs.push(['wk', 'Wahlkreise · rekonstruiert']);
     else if (datasets[k]?.wk) pairs.push(['wk', 'Wahlkreise · mit Briefwahl']);
     if (labels[k]) pairs.push(['area', labels[k] + (k.startsWith('11-') ? ' · mit Briefwahl' : '')]);
     pairs.push(['land', names.land]);
@@ -219,7 +228,7 @@ Atlas.parliament = (() => {
         Promise.all(files[key].map((file) => load('atlas/' + file)))
           .then(() => {
             const shapes = boundary[key];
-            const count = key === 'sn19gem' ? 419 : key === 'be99bz' ? 23 : key === 'mv90wk' ? 33 : checks[key][0];
+            const count = archiveCounts[key] || (key === 'sn19gem' ? 419 : key === 'be99bz' ? 23 : key === 'mv90wk' ? 33 : checks[key][0]);
             if (Object.keys(shapes).length !== count) throw Error('Grenzen fehlen');
             return shapes;
           })
@@ -238,6 +247,27 @@ Atlas.parliament = (() => {
     const key = datasets[k]?.[level];
     if (!key) return;
     if (ready.has(key)) return ready.get(key);
+    if (archiveCounts[key]) {
+      const [geo] = await Promise.all([geometry(key, load), extra('parlamente')]);
+      const { archive } = Atlas.extra.parlamente[k];
+      const count = archiveCounts[key];
+      if (Object.keys(archive).length !== count) throw Error('Wahlkreistabelle unvollständig');
+      const records = {};
+      // Jahr und zweistellige Wahlkreisnummer zusammen bilden den Schlüssel.
+      for (let i = 1; i <= count; i++) {
+        const id = String(i).padStart(2, '0');
+        const row = archive[id];
+        if (!geo[id] || !row?.second) throw Error('Wahlkreis ' + id + ' fehlt für ' + k);
+        records[id] = {
+          ...row.second, name: row.name, year: k.slice(3),
+          areaLabel: 'Wahlkreis ' + id + ' · ' + row.name + (row.first ? '' : ' · nur Liste'),
+          note: 'Listenstimmen.' + accuracy(k),
+        };
+      }
+      const result = { geo, records, unit: names.wk, count };
+      ready.set(key, result);
+      return result;
+    }
     // Nach Abgleich der Gemeindelisten und beider Grenzdateien ist der Zuschnitt identisch.
     // Grenzen nur einmal laden, die Stimmen bleiben nach Wahljahr getrennt.
     // Die Berliner Wiederholungswahl 2023 nutzt den Gebietsstand der Hauptwahl 2021.
@@ -292,6 +322,10 @@ Atlas.parliament = (() => {
   const oldDistricts = (load) => geometry('be99bz', load);
   const saxony2019 = load => geometry('sn19gem', load);
   function accuracy(k) {
+    if (k === '14-1990')
+      return ' Grenzen rekonstruiert. Geteilte Städte sind schematisch dargestellt, keine adressgenaue Zuordnung.';
+    if (k === '14-1994' || k === '14-1999')
+      return ' Grenzen aus historischen Ortslisten rekonstruiert. Zuordnung bei Eingemeindungen und in Städten unsicher.';
     if (k.startsWith('14-') && k >= '14-2004')
       return ' Grenzen aus der amtlichen Wahlkarte vereinfacht. Zuordnung am Rand angenähert.';
     if (k.startsWith('13-')) {

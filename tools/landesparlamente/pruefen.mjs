@@ -298,7 +298,7 @@ for (const r of Object.values(mv90.records)) {
 assert.equal(mv90.records['14'].winner,'SPD');
 assert.equal(mv90.records['14'].winningShare,30.5);
 console.log('Mecklenburg-Vorpommern geprüft. 288 Wahlkreisergebnisse mit beiden Stimmen und 33 Direktmandate von 1990.');
-// Sachsen. Die ersten drei Termine haben Wahlkreistabellen ohne Kartengrenzen.
+// Sachsen. Die drei ältesten Termine kombinieren Archivtabellen mit rekonstruierten Grenzen.
 await load('atlas/snerst');
 Atlas.agh.validate(data.snerst, false, false, true);
 for (const [year,firstTotal,secondTotal] of [
@@ -312,11 +312,32 @@ for (const [year,firstTotal,secondTotal] of [
   let direct, list;
   const complete = year !== 1994;
   if (year < 2004) {
-    assert.equal(Atlas.parliament.options(k)[0][0], 'land');
-    const all = Object.values(state.archive);
-    assert.equal(all.length, year === 1990 ? 80 : 60);
-    direct = all.flatMap(row => row.first ? [row.first] : []);
-    list = all.map(row => row.second);
+    assert.equal(Atlas.parliament.options(k)[0][0], 'wk');
+    const {geo,records,count} = await Atlas.parliament.layer(k,'wk',load,async()=>{});
+    const ids = Object.keys(state.archive).sort();
+    assert.equal(count,year === 1990 ? 80 : 60);
+    assert.deepEqual(Object.keys(geo).sort(),ids);
+    assert.deepEqual(Object.keys(records).sort(),ids);
+    const first = complete ? Atlas.agh.result(k).records : null;
+    if (complete) assert.deepEqual(Object.keys(first).sort(),ids);
+    for (const id of ids) {
+      const row = state.archive[id];
+      assert.equal(records[id].name,row.name);
+      assert.deepEqual(records[id].p,row.second.p);
+      if (complete) assert.deepEqual(first[id].p,row.first.p);
+    }
+    const points = year === 1990
+      ? [['78',12.13,50.50],['29',14.988,51.153],['32',14.42,51.18],
+         ['47',13.6536,51.027],['80',12.37,50.48],['25',14.243,51.437]]
+      : [['02',12.13,50.50],['58',14.988,51.153],['52',14.42,51.18],
+         ['44',13.738,51.05],['30',12.375,51.34],['12',12.925,50.833],['09',12.49,50.717],
+         [year === 1994 ? '16' : '15',12.974,50.77],
+         [year === 1994 ? '25' : '28',12.268,51.3],
+         [year === 1994 ? '41' : '42',13.646,51.038]];
+    for (const [wk,x,y] of points)
+      assert.deepEqual(ids.filter(id=>covers(geo[id],x,y)),[wk],k + ' · Wahlkreis ' + wk);
+    direct = complete ? Object.values(first) : Object.values(state.archive).flatMap(row => row.first ? [row.first] : []);
+    list = Object.values(records);
     if (!complete) {
       // Nur die 49 belegten Wahlkreise, kein hochgerechnetes Landesergebnis.
       assert.equal(state.first, undefined);
@@ -365,4 +386,4 @@ for (const [year,firstTotal,secondTotal] of [
       assert.equal(sum(direct.map(row=>row.p[party]||0)),votes);
   }
 }
-console.log('Sachsen geprüft. 500 Listen- und 489 Direktstimmenergebnisse, 300 Wahlkreissieger und 419 Gemeinden.');
+console.log('Sachsen geprüft. 500 Wahlkreisflächen, 500 Listen- und 489 Direktstimmenergebnisse, 300 Wahlkreissieger und 419 Gemeinden.');

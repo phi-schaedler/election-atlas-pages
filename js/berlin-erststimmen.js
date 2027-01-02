@@ -92,11 +92,16 @@ Atlas.agh = (() => {
       const state = Atlas.extra.parlamente[key];
       if (!state.first) throw Error('Kein vollständiges Direktstimmenergebnis');
       const victories = {};
-      for (const { first } of Object.values(state.archive)) {
+      const records = {};
+      for (const [id, { name, first }] of Object.entries(state.archive)) {
+        records[id] = {
+          ...first, name, year, areaLabel: 'Wahlkreis ' + id + ' · ' + name,
+          note: 'Direktstimmen nach Wahlvorschlag.' + Atlas.parliament.accuracy(key),
+        };
         const party = Object.keys(first.p).sort((a,b) => first.p[b] - first.p[a])[0];
         victories[party] = (victories[party] || 0) + 1;
       }
-      const result = { land: { ...state.first, eligible: state.eligible, voters: state.voters,
+      const result = { records, land: { ...state.first, eligible: state.eligible, voters: state.voters,
         name: state.name, year, victories } };
       datasets.set(key, result);
       return result;

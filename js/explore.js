@@ -847,7 +847,7 @@
   // Das Direktmandat hat immer den Wahlkreis als Bezug. In der Zweitstimmen-
   // ansicht bleibt die feinste vorhandene Ebene die Startansicht.
   const mandatesOnly = () => regionalFirst() && region === '13-1990';
-  const defaultLevel = () => snArchive() ? 'land' : region === '13-1990' && !regionalFirst() ? 'land' : regionalFirst() ? 'wk' : Atlas.parliament.options(region)[0][0];
+  const defaultLevel = () => region === '13-1990' && !regionalFirst() ? 'land' : regionalFirst() ? 'wk' : Atlas.parliament.options(region)[0][0];
   function setRegionLevel(requested) {
     // Die 194 Gemeinde- und Amtswerte 2024 sind ein eigenes Zweitstimmenpaket.
     const choices = Atlas.parliament.options(region).filter(([level]) =>
@@ -1158,6 +1158,7 @@
     layers.clearLayers();
     $('divider').hidden = true;
     legend.replaceChildren();
+    $('snMapSource').hidden = !(view === 'region' && snArchive() && regionLevel === 'wk');
     $('note').textContent = 'Daten werden geladen …';
     $('note').className = '';
     $('pickRow').hidden = true;
@@ -1339,10 +1340,9 @@
           ? '33 Direktmandate mit gerundeten Siegeranteilen. Zweitstimmen nur für das Land.' + Atlas.parliament.accuracy(k)
           : 'Zweitstimmen nur für das gesamte Land. Unter Erststimmen siehst du die 33 Direktmandate. Landesumriss von heute.');
         if (snArchive()) {
-          note = data.parlamente[k].date + ' · ' + ballotName + ' im Land. ' +
-            (k === '14-1994' ? '60 Wahlkreise mit Listenstimmen, davon 49 mit Direktstimmen.' :
-              Object.keys(data.parlamente[k].archive).length + ' Wahlkreise mit beiden Stimmenarten.') +
-            ' Wahlkreis unten auswählen. Keine gesicherten Wahlkreisgrenzen, heutiger Landesumriss.';
+          if (choice === 'wk') note = data.parlamente[k].date + ' · ' + ballotName +
+            ' · ' + detail.count + ' Wahlkreise.' + Atlas.parliament.accuracy(k);
+          if (k === '14-1994') note += ' Direktstimmen liegen für 49 von 60 Wahlkreisen im Detailfenster vor.';
         }
         if (k.startsWith('14-') && k <= '14-2004') note += k === '14-1990' ? ' LL-PDS als Die Linke geführt.' : ' PDS als Die Linke geführt.';
         if (k === '13-2011') note += ' Einschließlich Nachwahl in Rügen I am 18.09.2011.';
@@ -1356,21 +1356,12 @@
                 showArea(id);
               },
             );
-          if (snArchive()) {
-            const archive = data.parlamente[k].archive;
-            const list = Object.fromEntries(Object.entries(archive).map(([id,t]) =>
+          if (snArchive() && choice === 'land') {
+            const list = Object.fromEntries(Object.entries(data.parlamente[k].archive).map(([id,t]) =>
               [id, { areaLabel: id + ' · ' + t.name + (t.first ? '' : ' · nur Liste') }]));
-            fillPick(list, 'Wahlkreis · Ergebnis ohne Karte', id => {
-              const t = archive[id];
-              const caption = 'Sachsen ' + k.slice(3) + ' · Wahlkreis ' + id;
-              const info = k === '14-1990' ? 'Die Linke steht für die damalige LL-PDS.' : 'Die Linke steht für die damalige PDS.';
-              const listVote = normalize({ ...t.second, note: info });
-              if (t.first) card(t.name, caption, normalize(t.first), listVote, ['Direkt', 'Liste']);
-              else card(t.name, caption + ' · Liste', normalize({ ...t.second,
-                note: 'Direktstimmen für diesen Wahlkreis fehlen in der Quelle. ' + info }));
-            });
+            fillPick(list, 'Wahlkreis', id => archiveCard(k, id));
           }
-          if (firstVote && choice === 'wk') candidateSearch(sets[0]);
+          if (firstVote && choice === 'wk' && !snArchive()) candidateSearch(sets[0]);
           $('details').textContent = 'Landesergebnis';
           $('details').hidden = false;
           $('details').textContent = mandatesOnly() ? 'Landesergebnis · Zweitstimmen' : 'Landesergebnis';
@@ -1444,7 +1435,21 @@
       });
     } else fit(bounds, fine() ? 16 : 12);
   }
+  function archiveCard(k, id) {
+    const t = data.parlamente[k].archive[id];
+    const caption = 'Sachsen ' + k.slice(3) + ' · Wahlkreis ' + id;
+    const info = (k === '14-1990' ? 'Die Linke steht für die damalige LL-PDS.' :
+      'Die Linke steht für die damalige PDS.') + Atlas.parliament.accuracy(k);
+    if (t.first) card(t.name, caption, normalize(t.first), normalize({ ...t.second, note: info }), ['Direkt', 'Liste']);
+    else card(t.name, caption + ' · Liste', normalize({ ...t.second,
+      note: 'Direktstimmen für diesen Wahlkreis fehlen in der Quelle. ' + info }));
+  }
   function showArea(id) {
+    if (view === 'region' && snArchive() && regionLevel === 'wk') {
+      archiveCard(region, id);
+      markArea(model.geo[id]);
+      return;
+    }
     const { sets, keys, title } = model,
       rs = sets.map((s) => s[id]);
     const name = rs.find(Boolean)?.areaLabel || rs.find(Boolean)?.name || Atlas.states[id]?.name;
@@ -2022,7 +2027,20 @@
                     if (located === '33' || (located === '32' && (ags === '12053000' || (!ags && localAreas.bb === '12053000'))))
                       possible = ['32','33'];
                   }
-                  const withFirst = k !== '13-1990' && ['11','12','13','14'].includes(state) && tier === 'wk';
+                  // Die gedruckte Karte von 1990 unterteilt diese Städte nur schematisch.
+                  // Bei einer Adresse in der Stadt lieber das Landesergebnis zeigen.
+                  if (k === '14-1990') {
+                    const range = [[5,12], [39,46], [59,63], [74,75]].find(([lo,hi]) =>
+                      Number(located) >= lo && Number(located) <= hi);
+                    if (range) {
+                      add('Landesparlamentswahlen', short(k),
+                        'Landesergebnis · Wahlkreise ' + range.join('–') + ' nur schematisch',
+                        state, normalize(data.parlamente[k], state), states[state], ballot(k));
+                      found = true;
+                      continue;
+                    }
+                  }
+                  const withFirst = k !== '13-1990' && !(state === '14' && k < '14-2004') && ['11','12','13','14'].includes(state) && tier === 'wk';
                   const haveFirst = state === '14' ? data.snerst : state === '13' ? data.mverst : state === '12' ? data.bberst : data.beerst;
                   if (withFirst && !haveFirst) missingDetails.push(short(k) + ' Erststimmen');
                   for (const area of possible) {
@@ -2257,6 +2275,7 @@
         ' Bundestags- und ' +
         ew +
         ' Europawahlen. Die Werte gelten für das genannte Gebiet am ausgewählten Punkt.';
+      $('snMapSource').hidden = asLand || state !== '14';
       if (missingDetails.length)
         $('note').textContent += ' Detailgrenzen fehlen für ' + missingDetails.sort().join(', ') + '.';
       const expected = Atlas.years.filter((y) => !state || +state <= Atlas.laender(y)).length;
