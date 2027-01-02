@@ -3,6 +3,17 @@
 // Ein Wahllokal ist Teil eines Wahlkreises und vergibt kein eigenes Mandat.
 Atlas.agh = (() => {
   // Je Gebietsebene Anzahl, gültige Erststimmen, Namen und Kontrollsummen der Wahlvorschläge.
+  const stChecks = {
+    st90wk: [49,1404951,49,[573631,345196,174056,168667,84123,27551,20705,5168,2506,1794,839,303,227,185]],
+    st94wk: [49,1142919,49,[401287,368848,234302,78198,43912,5490,3534,2627,2522,1331,540,328]],
+    st98wk: [49,1468929,49,[578850,396670,342647,88631,47007,9948,1663,1208,775,579,574,377]],
+    st02wk: [49,1157866,49,[442312,247020,243385,151886,37329,23773,7178,1735,1314,795,612,352,175]],
+    st06wk: [45,895769,45,[318550,225797,209185,67973,39569,11368,9062,3763,3086,2738,2079,1842,757]],
+    st11wk: [45,991186,45,[339869,243589,214373,66126,48356,35883,34940,3923,2546,926,420,235]],
+    st16wk: [43,1112249,43,[328782,257208,207722,158834,60778,58827,23096,4903,4487,2651,2412,1341,1208]],
+    st21wk: [41,1061519,41,[362334,231871,135421,116504,70714,60495,57527,7564,4518,3909,3216,2932,2666,1056,303,184,160,145]],
+    st26wk: [41,1312713,41,[581899,314500,158015,102782,45321,41806,41120,14465,3187,2937,2680,1129,999,778,769,326]],
+  };
   const snChecks = {
     sn04wk: [60, 2052877, 60, [854219, 502700, 233593, 166358, 124658, 100765, 19791, 18058, 6762, 5678, 4179, 4128, 2774, 1585, 1496, 1438, 1331, 881, 869, 550, 474, 298, 292]],
     sn09wk: [60, 1786670, 60, [696539, 398899, 218926, 206646, 137623, 100105, 8202, 5549, 4128, 1782, 1672, 1333, 1153, 790, 711, 574, 495, 420, 324, 289, 283, 227]],
@@ -46,8 +57,8 @@ Atlas.agh = (() => {
   };
   const datasets = new Map();
   const sum = (values) => values.reduce((a, b) => a + b, 0);
-  function validate(pack, brandenburg = false, mv = false, sn = false) {
-    const checks = sn ? snChecks : mv ? mvChecks : brandenburg ? brandenburgChecks : berlinChecks;
+  function validate(pack, brandenburg = false, mv = false, sn = false, st = false) {
+    const checks = st ? stChecks : sn ? snChecks : mv ? mvChecks : brandenburg ? brandenburgChecks : berlinChecks;
     if (!pack || Object.keys(pack).length !== Object.keys(checks).length)
       throw Error('Erststimmen unvollständig');
     for (const [key, [count, total, names, expected]] of Object.entries(checks)) {
@@ -87,6 +98,7 @@ Atlas.agh = (() => {
     const year = key.slice(3);
     const mv = key.startsWith('13-');
     const bb = key.startsWith('12-');
+    const st = key.startsWith('15-');
     const sn = key.startsWith('14-');
     if (sn && year < '2004') {
       const state = Atlas.extra.parlamente[key];
@@ -106,8 +118,8 @@ Atlas.agh = (() => {
       datasets.set(key, result);
       return result;
     }
-    const code = (sn ? 'sn' : mv ? 'mv' : bb ? 'bb' : 'be') + year.slice(-2);
-    const dataset = sn ? Atlas.extra.snerst : mv ? Atlas.extra.mverst : bb ? Atlas.extra.bberst : Atlas.extra.beerst;
+    const code = (st ? 'st' : sn ? 'sn' : mv ? 'mv' : bb ? 'bb' : 'be') + year.slice(-2);
+    const dataset = st ? Atlas.extra.sterst : sn ? Atlas.extra.snerst : mv ? Atlas.extra.mverst : bb ? Atlas.extra.bberst : Atlas.extra.beerst;
     const wk = dataset[code + 'wk'];
     const urn = dataset[code + 'urn'];
     const base = Atlas.extra.parlamente[key];
@@ -145,7 +157,7 @@ Atlas.agh = (() => {
         note: 'Erststimmen einschließlich Briefwahl.' + Atlas.parliament.accuracy(key) });
       accumulate(land, r);
       // Brandenburg und Mecklenburg-Vorpommern haben keine den Berliner Bezirken entsprechende Aggregation.
-      if (bb || mv || sn) continue;
+      if (bb || mv || sn || st) continue;
       const district = '110000' + id.slice(0, 2);
       const label = name.replace(/ \d+$/, '');
       const area = areas[district] ??= { name: label, valid: 0, p: {}, year,

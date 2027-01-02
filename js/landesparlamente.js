@@ -2,8 +2,22 @@
 // Wahlkreise und Urnenwahlbezirke. Die Ortsauswahl wird nur im Browser aufgelöst.
 Atlas.parliament = (() => {
   // Die Wahlkreistabellen der 1990er gehören bereits zum Paket parlamente.
+  // Einige amtliche Karten enthalten nur einen gemeinsamen Umriss für mehrere Wahlkreise.
+  const stGroups = {"15-1990":{"12-16":["12","13","14","15","16"],"25-26":["25","26"],"30-35":["30","31","32","33","34","35"]},"15-1994":{"10-14":["10","11","12","13","14"],"28-29":["28","29"]},"15-1998":{"10-14":["10","11","12","13","14"]},"15-2002":{"10-14":["10","11","12","13","14"]}};
+  const stCounts = {"st90wk":39,"st94wk":44,"st98wk":45,"st02wk":45,"st06wk":45,"st11wk":45,"st16wk":43,"st21wk":41,"st26wk":41};
+  const members = (k, id) => stGroups[k]?.[id] || [id];
+  const footprint = (k, id) => Object.keys(stGroups[k] || {}).find(g => members(k, g).includes(id)) || id;
   const archiveCounts = { sn90wk: 80, sn94wk: 60, sn99wk: 60 };
   const files = {
+    st90wk: ["land-st90wk-7381d8463f"],
+    st94wk: ["land-st94wk-80f36545d6"],
+    st98wk: ["land-st98wk-22d8d057af"],
+    st02wk: ["land-st02wk-bc781cbb8f"],
+    st06wk: ["land-st06wk-04e332f4bf"],
+    st11wk: ["land-st11wk-a1ce95809c"],
+    st16wk: ["land-st16wk-c7c850d91c"],
+    st21wk: ["land-st21wk-a1999d1c1d"],
+    st26wk: ["land-st26wk-d3191c8994"],
     sn90wk: ["land-sn90wk-b18ea281b5"],
     sn94wk: ["land-sn94wk-08c251aa1a"],
     sn99wk: ["land-sn99wk-34433f48a6"],
@@ -47,6 +61,15 @@ Atlas.parliament = (() => {
   };
   // Anzahl der Gebiete, gültige Stimmen und Kontrollsummen in der Reihenfolge der Parteien.
   const checks = {
+    st90wk: [49,1412512,[550815,367254,190800,169319,74696,24144,15628,8992,4589,2193,1924,1560,598]],
+    st94wk: [49,1134430,[390077,386020,225243,57739,40560,15478,6756,6041,3051,1781,1063,621]],
+    st98wk: [49,1495531,[536501,329282,293475,192352,63250,48542,11434,10239,6355,4101]],
+    st02wk: [49,1160985,[433521,236484,231732,154145,52589,22696,9733,7761,4251,2617,1710,1539,1153,1054]],
+    st06wk: [45,902254,[326721,217295,192754,60209,32117,26905,14499,7325,4323,4125,4060,3363,3356,2562,991,957,692]],
+    st11wk: [45,993502,[323019,235011,213611,70922,45826,38173,28193,15724,13828,3722,2321,1653,1499]],
+    st16wk: [43,1122877,[334139,272496,183290,119368,58209,54565,24269,21230,16611,11653,9874,5917,4763,4184,2309]],
+    st21wk: [41,1063697,[394810,221487,116927,89475,68277,63145,33291,15623,15279,8583,7768,6238,5109,3951,3815,2888,1649,1613,1405,1062,827,475]],
+    st26wk: [41,1315282,[575971,226605,122296,117494,112558,69355,33986,15391,14354,7479,7296,4340,3487,2773,1897]],
     sn04wk: [60, 2080135, [855203, 490488, 204438, 190909, 122605, 106771, 34068, 19377, 13880, 11299, 11201, 11133, 8763]],
     sn09wk: [60, 1797349, [722983, 370359, 187261, 178867, 114963, 100834, 36932, 34651, 24287, 7571, 4401, 4093, 3346, 3036, 2230, 1535]],
     sn14wk: [60, 1637499, [645414, 309581, 202396, 159611, 93857, 81051, 61840, 26434, 18611, 18157, 11588, 3340, 3149, 2470]],
@@ -132,6 +155,15 @@ Atlas.parliament = (() => {
     ],
   };
   const datasets = {
+    '15-1990': { wk: 'st90wk' },
+    '15-1994': { wk: 'st94wk' },
+    '15-1998': { wk: 'st98wk' },
+    '15-2002': { wk: 'st02wk' },
+    '15-2006': { wk: 'st06wk' },
+    '15-2011': { wk: 'st11wk' },
+    '15-2016': { wk: 'st16wk' },
+    '15-2021': { wk: 'st21wk' },
+    '15-2026': { wk: 'st26wk' },
     '14-1990': { wk: 'sn90wk' },
     '14-1994': { wk: 'sn94wk' },
     '14-1999': { wk: 'sn99wk' },
@@ -245,7 +277,7 @@ Atlas.parliament = (() => {
         Promise.all(files[key].map((file) => load('atlas/' + file)))
           .then(() => {
             const shapes = boundary[key];
-            const count = archiveCounts[key] || (key === 'sn19gem' ? 419 : key === 'be99bz' ? 23 : key === 'mv90wk' ? 33 : checks[key][0]);
+            const count = stCounts[key] || archiveCounts[key] || (key === 'sn19gem' ? 419 : key === 'be99bz' ? 23 : key === 'mv90wk' ? 33 : checks[key][0]);
             if (Object.keys(shapes).length !== count) throw Error('Grenzen fehlen');
             return shapes;
           })
@@ -311,7 +343,7 @@ Atlas.parliament = (() => {
     const { parties, rows } = pack[key];
     const records = {};
     for (const [id, [wk, label, ...counts]] of Object.entries(rows)) {
-      if (!Object.hasOwn(geo, id)) throw Error('Gebietsnummer fehlt auf der Karte');
+      if (!Object.hasOwn(geo, footprint(k, id))) throw Error('Gebietsnummer fehlt auf der Karte');
       const urn = level === 'urn';
       const parent = urn ? pack[key.slice(0, 4) + 'wk'].rows[wk][1] : '';
       const name = urn ? parent.replace(/ [0-9]+$/, '') + ' · ' + id.slice(0, 2) + 'W' + id.slice(2) : label;
@@ -339,6 +371,8 @@ Atlas.parliament = (() => {
   const oldDistricts = (load) => geometry('be99bz', load);
   const saxony2019 = load => geometry('sn19gem', load);
   function accuracy(k) {
+    if (stGroups[k]) return ' Graue Sammelflächen anklicken, um einzelne Wahlkreise auszuwählen.' +
+      (k === '15-1994' || k === '15-1998' ? ' Grenzen teilweise rekonstruiert.' : '');
     if (k.startsWith('08-') && k < '08-2021')
       return ' Wahlkreisgrenzen rekonstruiert. Die Zuordnung in Grenznähe ist eine Näherung.';
     if (k === '14-1990')
@@ -363,5 +397,5 @@ Atlas.parliament = (() => {
     if (k <= '11-2011') return ' Historische Kartengrenzen, Zuordnung am Rand näherungsweise.';
     return '';
   }
-  return { add, validate, options, layer, preload, oldBerlin, oldDistricts, saxony2019, accuracy };
+  return { add, validate, options, layer, preload, oldBerlin, oldDistricts, saxony2019, accuracy, members, footprint };
 })();

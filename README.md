@@ -5,6 +5,38 @@
 
 [Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
+## Landtagswahlen in Sachsen-Anhalt
+
+[Wahlkreiskarte 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=15&jahr=1990) · [Wahlkreiskarte 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=15&jahr=2026)
+
+Die Zeitleiste umfasst alle neun Wahlen seit 1990. Unter „Erststimmen“ zeigt ein Klick auf den Wahlkreis die direkt gewählte Person und die Stimmen nach Wahlvorschlag. Die Zweitstimmen bestimmen die angezeigten Parteiergebnisse auf Landesebene. Die Kreisansichten für 2021 und 2026 bleiben zusätzlich verfügbar. „Vor Ort“ ermittelt für jede Wahl den Wahlkreis des Punkts auf dem damaligen Gebietsstand.
+
+| Wahltag und Ergebnisse | Wahlkreise | Kartenflächen | Gültige Erststimmen | Gültige Zweitstimmen | Sitze | Quellen |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [14.10.1990](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt90/and/LT1990_LAN_KRS_WKR.csv) | 49 | 39 | 1.404.951 | 1.412.512 | [106](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt90/sitz/lt.sitze.php) | [Karte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt90/wahlkreiseinteilung/downloads/download.php) · [Direktgewählte](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Volkshandbuecher/Volkshandbuch_1-1.pdf) |
+| [26.06.1994](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt94/and/LT1994_LAN_KRS_WKR.csv) | 49 | 44 | 1.142.919 | 1.134.430 | [99](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt94/sitz/lt.sitze.php) | [Karte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt94/wahlkreiseinteilung/downloads/download.php) · [Direktgewählte](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Volkshandbuecher/Volkshandbuch_2-1.pdf) |
+| [26.04.1998](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt98/and/LT1998_LAN_KRS_WKR.csv) | 49 | 45 | 1.468.929 | 1.495.531 | [116](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt98/sitz/lt.sitze.php) | [Karte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt98/wahlkreiseinteilung/downloads/download.php) · [Direktgewählte](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Volkshandbuecher/Volkshandbuch_3-1.pdf) |
+| [21.04.2002](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt02/and/LT2002_LAN_KRS_WKR.csv) | 49 | 45 | 1.157.866 | 1.160.985 | [115](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt02/sitz/lt.sitze.php) | [Karte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt02/wahlkreiseinteilung/downloads/download.php) · [Direktgewählte](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Volkshandbuecher/Volkshandbuch_4-1.pdf) |
+| [26.03.2006](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt06/erg/csv/lt06dat2.csv) | 45 | 45 | 895.769 | 902.254 | [97](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt06/sitz/lt.sitze.php) | [Karte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt06/wahlkreiseinteilung/downloads/download.php) · [Direktgewählte](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Volkshandbuecher/Volkshandbuch_5-1.pdf) |
+| [20.03.2011](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt11/erg/csv/lt11dat2.csv) | 45 | 45 | 991.186 | 993.502 | [105](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt11/sitz/lt.sitze.php) | [Karte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt11/wahlkreiseinteilung/downloads/download.php) · [Direktgewählte](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Volkshandbuecher/Volkshandbuch_6-1.pdf) |
+| [13.03.2016](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt16/erg/csv/lt16dat2.csv) | 43 | 43 | 1.112.249 | 1.122.877 | [87](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt16/sitz/lt.sitze.php) | [Karte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt16/wahlkreiseinteilung/downloads/download.php) · [Direktgewählte](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Volkshandbuecher/Volkshandbuch_7-1.pdf) |
+| [06.06.2021](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt21/erg/csv/lt21dat1.csv) | 41 | 41 | 1.061.519 | 1.063.697 | [97](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt21/sitz/lt.sitze.php) | [Karte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt21/wahlkreiseinteilung/downloads/download.php) · [Direktgewählte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt21/erg/wkr/lt.gewinner.php) |
+| [06.09.2026](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/downloads/Ergebnisse_Land_RKR_WKR_LT_2026.csv) | 41 | 41 | 1.312.713 | 1.315.282 | [83](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/downloads/Sitzverteilung_Abgeordnete_LT_2026.pdf) | [Karte](https://statistik.sachsen-anhalt.de/themen/gebiet-und-wahlen/wahlen/landtagswahl-2026-2/uebersicht-wahlkreiseinteilung) · [Direktgewählte](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/downloads/Sitzverteilung_Abgeordnete_LT_2026.pdf) |
+
+### Historische Grenzen und Datenprüfung
+
+411 Ergebnisse je Stimmenart stehen 388 Kartenflächen gegenüber. Die Karte zeigt gemeinsame Umrisse grau und bietet die einzelnen Wahlkreise beim Anklicken zur Auswahl an. Die Legende zählt jeden Wahlkreis einzeln. „Vor Ort“ nennt in Sammelflächen alle Möglichkeiten. Ein Punkt allein reicht dort für eine eindeutige historische Zuordnung nicht aus.
+
+- 1990 betrifft das Magdeburg (12–16), Dessau (25–26) und Halle (30–35), 1994 Magdeburg (10–14) und Dessau (28–29). Für 1998 und 2002 bleibt die Gruppe 10–14 um Magdeburg zusammengefasst.
+- Für Halle 1994 wurden die Stadtteilzuordnungen der [Wahlbezirke 1994](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt94/and/LT1994_WBZ.xlsx) mit denen von [1998](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt98/and/LT1998_WBZ.xlsx) abgeglichen und die sechs Teilflächen von 1998 an den damaligen Umriss angepasst. Auch die Zuordnung bei Braunsbedra wurde korrigiert.
+- Für Halberstadt 1998 wurde Wahlkreis 15 aus den 15 zugehörigen Gemeinden gebildet. Bei Apenburg, Winterfeld, Gladau, Paplitz und Tucheim wurden Gemeindegrenzen und die Zuordnung aus den Wahlbezirksdaten verwendet. Die für die Webkarte vereinfachten Grenzen können in Randlagen abweichen.
+
+Grundlage sind die endgültigen Ergebnisse und Geodaten des Statistischen Landesamtes Sachsen-Anhalt, Halle (Saale), sowie die Volkshandbücher des Landtags und amtlichen Listen der Direktgewählten. Die Zuordnung der Wahlvorschläge verwendet die [GERDA-Wahlkreisdaten](https://github.com/awiedem/german_election_data/blob/bc215390636b9fa41211e91c06edf6dd815d8d1c/data/state_elections/processed/wahlkreis/ST_ltw_wkr_long.csv) von Heddesheimer, Hilbig, Sichart und Wiedemann ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), bearbeitet). Historische Kürzel wurden für die Darstellung vereinheitlicht, etwa PDS zu Die Linke und GRÜ-NF zu GRÜNE.
+
+Die Importprüfung vergleicht die Stimmen je Wahlkreis mit der amtlichen CSV, die Zweitstimmen der Parteien mit dem Landesergebnis und den höchsten Erststimmenwert mit dem Direktmandat. Einzelbewerbungen sind 2006 und 2021 im Landesergebnis anders zusammengefasst. Die Summen bleiben erhalten. Mit `node tools/landesparlamente/pruefen.mjs` lassen sich Zuordnung, Stimmen, Namen und Sitze der lokalen Daten erneut prüfen.
+
+Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=st1990`. Das Paket `sterst` enthält Erststimmen und Direktgewählte. Ältere Clients können `v=bw1992` weiter nutzen. Ohne Freigabe der externen Dienste liest der Browser die mitgelieferten Pakete aus `data/atlas/`.
+
 ## Landtagswahlen in Baden-Württemberg
 
 [Wahlkreiskarte 1992](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=1992) · [Wahlkreiskarte 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2026)
@@ -40,7 +72,7 @@ Die Flächen sind **Rekonstruktionen**, keine amtlichen historischen Grenzdateie
 
 ### Abruf und Datenbank
 
-Die sechs zusätzlichen Landeseinträge haben die Kennungen `08-1992` bis `08-2016`. Die Wahlkreise liegen unter `bw92wk`, `bw96wk`, `bw01wk`, `bw06wk`, `bw11wk` und `bw16wk` mit der Stimmenart `single`. Die Edge Function `atlas-ergebnisse` liefert die vollständigen Pakete `parlamente` und `landdetails` mit `v=bw1992`. Frühere Clients können ihre bisherigen Versionen weiter abrufen. Ohne Freigabe des Dienstes verwendet die Website die lokal mitgelieferten Ergebnisse. Die vier historischen Geometriesätze liegen als versionierte Dateien in `data/atlas/`.
+Die sechs zusätzlichen Landeseinträge haben die Kennungen `08-1992` bis `08-2016`. Die Wahlkreise liegen unter `bw92wk`, `bw96wk`, `bw01wk`, `bw06wk`, `bw11wk` und `bw16wk` mit der Stimmenart `single`. Die Edge Function `atlas-ergebnisse` liefert die vollständigen Pakete `parlamente` und `landdetails` mit `v=st1990`. Frühere Clients können ihre bisherigen Versionen weiter abrufen. Ohne Freigabe des Dienstes verwendet die Website die lokal mitgelieferten Ergebnisse. Die vier historischen Geometriesätze liegen als versionierte Dateien in `data/atlas/`.
 
 ## Landtagswahlen in Sachsen
 
@@ -88,7 +120,7 @@ Die drei Karten zeigen 200 Wahlkreisergebnisse. Es gab keinen vollständigen amt
 
 ### Datenabruf und Kontrolle in Sachsen
 
-Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=bw1992`. Das Paket `snerst` enthält die Direktstimmen und die Namen ab 2004. Die früheren Tabellen stehen im Feld `archive` des jeweiligen Landesergebnisses, die Gemeinden 2019 im Feld `areas`. Die Website hält geprüfte lokale Kopien vor. Die Geometrien und die Suche laufen im Browser. Mit `node tools/landesparlamente/pruefen.mjs` werden die Zuordnung der Gebietsnummern, die Stimmensummen, ausgewählte Kartenpunkte und die direkt Gewählten überprüft.
+Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=st1990`. Das Paket `snerst` enthält die Direktstimmen und die Namen ab 2004. Die früheren Tabellen stehen im Feld `archive` des jeweiligen Landesergebnisses, die Gemeinden 2019 im Feld `areas`. Die Website hält geprüfte lokale Kopien vor. Die Geometrien und die Suche laufen im Browser. Mit `node tools/landesparlamente/pruefen.mjs` werden die Zuordnung der Gebietsnummern, die Stimmensummen, ausgewählte Kartenpunkte und die direkt Gewählten überprüft.
 
 ## Landtagswahlen in Mecklenburg-Vorpommern
 
@@ -125,7 +157,7 @@ Die Tabelle zeigt gültige Stimmen einschließlich Briefwahl. Ab 1994 ergeben si
 
 ### Abruf und Prüfung
 
-Die Supabase-Funktion `atlas-ergebnisse` liefert `parlamente` und `landdetails` mit `v=bw1992` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar). Das Paket `mverst` enthält die Erststimmen und Namen ab 1994. Die Direktmandate 1990 stehen separat unter `parlamente["13-1990"].directOnly`. Die Datenbank hält sie als Teilgebiete ohne künstliche Stimmenzahlen. Ohne Freigabe externer Dienste liest die Karte dieselben Pakete aus `data/atlas/`. Suchbegriffe und Koordinaten bleiben auf dem Gerät.
+Die Supabase-Funktion `atlas-ergebnisse` liefert `parlamente` und `landdetails` mit `v=st1990` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar). Das Paket `mverst` enthält die Erststimmen und Namen ab 1994. Die Direktmandate 1990 stehen separat unter `parlamente["13-1990"].directOnly`. Die Datenbank hält sie als Teilgebiete ohne künstliche Stimmenzahlen. Ohne Freigabe externer Dienste liest die Karte dieselben Pakete aus `data/atlas/`. Suchbegriffe und Koordinaten bleiben auf dem Gerät.
 
 `node tools/landesparlamente/pruefen.mjs` prüft die Stimmen- und Parteisummen, die Zuordnung aller Direktmandate, die Kartenschlüssel und ausgewählte Kontrollpunkte. Die Abfragen für die früheren Website-Versionen bleiben verfügbar.
 
@@ -170,7 +202,7 @@ Kartengrundlagen sind die [digitalen Verwaltungsgrenzen](https://geobasis-bb.de/
 
 Die Landesergebnisse liegen in `registry.ea_parlament` und `registry.ea_parlament_partei`. Je Termin stehen zwei Datensätze in `registry.ea_parlament_ebene`. So bezeichnet `bb24wk` die Zweitstimmen 2024 und `bb24wk1` die Erststimmen. Die 704 Ergebniszeilen liegen in `registry.ea_parlament_gebiet`, die 656 namentlichen Kandidaturen in `registry.ea_parlament_kandidatur`. Die Geometrien lädt die Karte als Dateien aus `data/atlas/`.
 
-Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=bw1992` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar) sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
+Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=st1990` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar) sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
 
 Mit `node tools/landesparlamente/pruefen.mjs` prüfst du für jede Wahl die Wahlkreisschlüssel beider Stimmenarten, die Kontrollsummen, die Sitzanzahl, die namentlichen Kandidaturen, das jeweils höchste Ergebnis und geografische Kontrollpunkte.
 
@@ -400,7 +432,7 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 
 | Hauptbereich | Bedienung |
 | --- | --- |
-| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste zeigt in Baden-Württemberg, Berlin, Brandenburg, Mecklenburg-Vorpommern und Sachsen alle Termine seit 1990, in den übrigen Ländern die beiden jüngsten Wahlen. |
+| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste zeigt in Baden-Württemberg, Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen und Sachsen-Anhalt alle Termine seit 1990, in den übrigen Ländern die beiden jüngsten Wahlen. |
 | Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht Wahlen wie Europa und Bundestag auf gemeinsamer Ebene. Für die Berliner Europawahlen zeigt der Schieber auf Wunsch die jeweiligen Wahlbezirke. Beide Ansichten lassen die Zeitleiste weg. |
 | Vor Ort | Suche einen Ort, eine PLZ, eine Adresse mit Hausnummer und Ort oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
 
@@ -435,7 +467,7 @@ Die Auswahl umfasst alle 16 Länder einschließlich Abgeordnetenhaus und Bürger
 
 In Berlin zeigt die Zeitleiste zehn Termine. Die [für ungültig erklärte Wahl vom 26.09.2021](https://www.berlin.de/gerichte/sonstige-gerichte/verfassungsgerichtshof/pressemitteilungen/2022/pressemitteilung.1265423.php) bleibt als historisches Ergebnis abrufbar. Die vollständige Wiederholungswahl vom 12.02.2023 hat einen eigenen Eintrag. Die Sitzleiste bildet die Sitzverteilung aus dem Wahlergebnis ab. Für Hamburg und Bremen sind bis zu fünf Stimmen möglich, in Bayern zählen Erst- und Zweitstimmen zusammen. Deshalb verwenden wir für die Wahlbeteiligung ausschließlich die Zahl der Wählenden und der Wahlberechtigten.
 
-Alle 65 Wahltermine zeigen das Landesergebnis. Für 45 Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg, Berlin oder Brandenburg bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
+Alle 72 Wahltermine zeigen das Landesergebnis. Für 52 Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg, Berlin oder Brandenburg bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
 
 | Wahl | Startansicht | Weitere Ebenen | Gültige Stimmen in der Startansicht | Gültige Stimmen im Land |
 | --- | --- | --- | ---: | ---: |

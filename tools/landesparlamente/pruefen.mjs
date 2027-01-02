@@ -418,3 +418,36 @@ for (const [year, valid, seats] of [
   ]) assert.deepEqual(Object.keys(geo).filter(k => covers(geo[k],x,y)),[id],key + ' ' + town);
 }
 console.log('Baden-Württemberg 1992–2016 · 420 Wahlkreisergebnisse und Gebietswechsel geprüft.');
+
+await load('atlas/sterst');
+Atlas.agh.validate(data.sterst, false, false, false, true);
+for (const [year, n, outlines, direct, list, seats] of [[1990,49,39,1404951,1412512,106],
+  [1994,49,44,1142919,1134430,99],
+  [1998,49,45,1468929,1495531,116],
+  [2002,49,45,1157866,1160985,115],
+  [2006,45,45,895769,902254,97],
+  [2011,45,45,991186,993502,105],
+  [2016,43,43,1112249,1122877,87],
+  [2021,41,41,1061519,1063697,97],
+  [2026,41,41,1312713,1315282,83]]) {
+  const k = '15-' + year;
+  const { geo, records } = await Atlas.parliament.layer(k, 'wk', load, async () => {});
+  const first = Atlas.agh.result(k);
+  assert.equal(first.land.valid, direct);
+  assert.equal(data.parlamente[k].valid, list);
+  assert.equal(data.parlamente[k].total, seats);
+  assert.equal(Object.keys(geo).length, outlines);
+  assert.equal(Object.keys(records).length, n);
+  const ids = Object.keys(geo).flatMap(id => Atlas.parliament.members(k, id));
+  assert.equal(ids.length, n);
+  assert.equal(new Set(ids).size, n);
+  for (const id of ids) {
+    assert.ok(geo[Atlas.parliament.footprint(k, id)]);
+    assert.ok(first.records[id].firstPlace.name);
+    assert.ok(records[id].valid);
+  }
+  for (const [party,votes] of Object.entries(data.parlamente[k].p))
+    assert.equal(Object.values(records).reduce((s,r) => s+r.p[party],0), votes, k + ' ' + party);
+  if (year === 1998) assert.ok(covers(geo['15'],11.05,51.895));
+}
+console.log('Sachsen-Anhalt 1990–2026 · 411 Wahlkreise und Direktgewählte geprüft');
