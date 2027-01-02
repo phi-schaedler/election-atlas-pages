@@ -39,6 +39,10 @@ Atlas.parliament = (() => {
     be23urn: ['land-be23urn-b81a71bd9f', 'land-be23urn-859f617c63'],
     be26wk: ['land-be26wk-9167442812'],
     be26urn: ['land-be26urn-6fd4380031', 'land-be26urn-17792b6f31'],
+    bw01wk: ["land-bw01wk-392c33f098"],
+    bw06wk: ["land-bw06wk-cdf3803c54"],
+    bw11wk: ["land-bw11wk-cd8f89745c"],
+    bw16wk: ["land-bw16wk-821d358123"],
     bw26wk: ['land-bw26wk-e8076bc6ef', 'land-bw26wk-2775bc15cb', 'land-bw26wk-354a1e103e'],
   };
   // Anzahl der Gebiete, gültige Stimmen und Kontrollsummen in der Reihenfolge der Parteien.
@@ -104,6 +108,12 @@ Atlas.parliament = (() => {
         369, 39,
       ],
     ],
+    bw92wk: [70, 4949199, [1960016,1454477,539014,467781,291199,93604,44416,28719,27272,23255,1577,794,644,595,183,15653]],
+    bw96wk: [70, 4784129, [1974619,1199123,580801,458478,437228,69775,23250,12171,10512,6184,1863,1794,1146,571,551,440,416,310,4897]],
+    bw01wk: [70, 4530763, [2029806,1508358,367580,350383,198534,32451,20528,8988,7649,1164,667,582,445,437,178,142,2871]],
+    bw06wk: [70, 3960615, [1748766,996207,462889,421994,121753,100081,29219,26759,21761,8279,7410,5915,866,767,742,556,433,182,144,5892]],
+    bw11wk: [70, 4983719, [1943912,1206182,1152594,262784,139700,103618,56723,48227,42539,10420,4652,3463,2490,1862,1285,384,307,105,104,2368]],
+    bw16wk: [70, 5361250, [1623107,1447462,809564,679727,445498,156240,54713,38517,23609,21775,17488,17475,17048,4647,877,718,602,480,214,166,144,49,1130]],
     bw21wk: [
       70,
       4859651,
@@ -155,6 +165,12 @@ Atlas.parliament = (() => {
     '11-2011': { wk: 'be11wk' },
     '11-2016': { wk: 'be16wk' },
     '11-2021': { wk: 'be21wk' },
+    '08-1992': { wk: 'bw92wk' },
+    '08-1996': { wk: 'bw96wk' },
+    '08-2001': { wk: 'bw01wk' },
+    '08-2006': { wk: 'bw06wk' },
+    '08-2011': { wk: 'bw11wk' },
+    '08-2016': { wk: 'bw16wk' },
     '08-2021': { wk: 'bw21wk' },
     '08-2026': { wk: 'bw26wk' },
     '11-2026': { urn: 'be26urn', wk: 'be26wk' },
@@ -175,6 +191,7 @@ Atlas.parliament = (() => {
     const pairs = [];
     if (datasets[k]?.urn) pairs.push(['urn', 'Urnenwahlbezirke · ohne Briefwahl']);
     if (k === '13-1990') pairs.push(['wk', 'Wahlkreise · Direktmandate']);
+    else if (k.startsWith('08-') && k < '08-2021') pairs.push(['wk', 'Wahlkreise · rekonstruiert']);
     else if (archiveCounts[datasets[k]?.wk]) pairs.push(['wk', 'Wahlkreise · rekonstruiert']);
     else if (datasets[k]?.wk) pairs.push(['wk', 'Wahlkreise · mit Briefwahl']);
     if (labels[k]) pairs.push(['area', labels[k] + (k.startsWith('11-') ? ' · mit Briefwahl' : '')]);
@@ -288,7 +305,7 @@ Atlas.parliament = (() => {
       return result;
     }
     // Annäherungen für frühere Wahlen, siehe accuracy und Quellenverzeichnis.
-    const boundaryKey = { mv98wk: 'mv94wk', mv06wk: 'mv11wk', bb04wk: 'bb09wk', bw21wk: 'bw26wk', be21wk: 'be23wk' }[key] || key;
+    const boundaryKey = { mv98wk: 'mv94wk', mv06wk: 'mv11wk', bb04wk: 'bb09wk', bw92wk: 'bw01wk', bw96wk: 'bw01wk', bw21wk: 'bw26wk', be21wk: 'be23wk' }[key] || key;
     const [geo] = await Promise.all([geometry(boundaryKey, load), extra('landdetails')]);
     const pack = Atlas.extra.landdetails;
     const { parties, rows } = pack[key];
@@ -306,8 +323,8 @@ Atlas.parliament = (() => {
           ? 'Nur Zweitstimmen im Wahllokal. Die Briefwahl ist im Ergebnis des Wahlkreises ' +
             parent +
             ' enthalten.'
-          : k === '08-2021'
-            ? '2021 hatte jede Person eine Stimme. Die Briefwahl ist enthalten.'
+          : k.startsWith('08-') && k <= '08-2021'
+            ? k.slice(3) + ' hatte jede Person eine Stimme. Die Briefwahl ist enthalten.' + accuracy(k)
             : 'Zweitstimmen einschließlich Briefwahl.' + accuracy(k),
         areaLabel: urn ? name : 'Wahlkreis ' + id + ' · ' + name,
         wk,
@@ -322,6 +339,8 @@ Atlas.parliament = (() => {
   const oldDistricts = (load) => geometry('be99bz', load);
   const saxony2019 = load => geometry('sn19gem', load);
   function accuracy(k) {
+    if (k.startsWith('08-') && k < '08-2021')
+      return ' Wahlkreisgrenzen rekonstruiert. Die Zuordnung in Grenznähe ist eine Näherung.';
     if (k === '14-1990')
       return ' Grenzen rekonstruiert. Geteilte Städte sind schematisch dargestellt, keine adressgenaue Zuordnung.';
     if (k === '14-1994' || k === '14-1999')

@@ -53,7 +53,7 @@
         file,
         new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          const version = ({ 'boundaries/2005': '4b64552a8a59', 'atlas/snerst': '4f4455245885', 'atlas/mverst': 'd6a1798a4fd9', 'atlas/bberst': 'eefaee1ee3ab', 'atlas/beerst': 'fe6c7ba7171d', 'atlas/landdetails': 'befd18e4acc5', 'atlas/parlamente': '982092067d69' })[file] || '20261228a';
+          const version = ({ 'boundaries/2005': '4b64552a8a59', 'atlas/snerst': '4f4455245885', 'atlas/mverst': 'd6a1798a4fd9', 'atlas/bberst': 'eefaee1ee3ab', 'atlas/beerst': 'fe6c7ba7171d', 'atlas/landdetails': 'c68058fc582e', 'atlas/parlamente': '3cecfc2c0f3a' })[file] || '20261228a';
           script.src = 'data/' + file + '.js?v=' + version;
           script.onload = resolve;
           script.onerror = () => {
@@ -106,6 +106,12 @@
     '11-2016': [1635169, 160, 12],
     '11-2021': [1821664, 147, 12],
     '08-2026': [5375109, 157, 0],
+    '08-1992': [4949199, 146, 0],
+    '08-1996': [4784129, 155, 0],
+    '08-2001': [4530763, 128, 0],
+    '08-2006': [3960615, 139, 0],
+    '08-2011': [4983719, 138, 0],
+    '08-2016': [5361250, 143, 0],
     '08-2021': [4859651, 154, 0],
     '09-2023': [13658782, 203, 0],
     '09-2018': [13564747, 205, 0],
@@ -261,7 +267,7 @@
           try {
             const url = new URL('./atlas-ergebnisse', Atlas.api);
             url.searchParams.set('paket', key);
-            if (key === 'landdetails' || key === 'parlamente') url.searchParams.set('v', 'sn1990');
+            if (key === 'landdetails' || key === 'parlamente') url.searchParams.set('v', 'bw1992');
             const response = await fetch(url, { credentials: 'omit', signal: controller.signal });
             if (!response.ok) throw Error('Dienst nicht erreichbar');
             const payload = await response.json();
@@ -344,7 +350,7 @@
   if (view !== 'eu') credits.addAttribution('AfS Berlin-Brandenburg · Geoportal Berlin · StLA Sachsen');
   if (view === 'place' || view === 'region')
     credits.addAttribution(
-      '© <a href="https://www.statistik-bw.de/service/karten-und-atlanten/wahlkreiskarten/">Statistisches Landesamt Baden-Württemberg, Stuttgart 2020 und Fellbach 2025</a>',
+      '© <a href="https://www.statistik-bw.de/service/karten-und-atlanten/wahlkreiskarten/">Statistisches Landesamt Baden-Württemberg, Stuttgart 2020 und Fellbach 2025</a> · <a href="https://opendata.stuttgart.de/de/dataset/kleinraumige-gliederung">Stadt Stuttgart</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, bearbeitet)',
     );
   if (view === 'region' || view === 'place')
     credits.addAttribution(
@@ -823,7 +829,7 @@
   }
   function ballot(key) {
     const code = key.slice(0, 2);
-    if (key === '08-2021') return 'Eine Stimme pro Person';
+    if (key.startsWith('08-') && key <= '08-2021') return 'Eine Stimme pro Person';
     if (key === '11-2021') return 'Ungültig erklärt, 2023 vollständig wiederholt · Zweitstimmen';
     if (key === '11-2023') return 'Wiederholungswahl von 2021 · Zweitstimmen';
     return (
@@ -2286,7 +2292,9 @@
         $('note').textContent +=
           ' Bei ' + (expected - bt) + ' Bundestagswahlen fehlt die eindeutige Zuordnung.';
       if (!asLand && expected > 10)
-        $('note').textContent += ' Die Grenzen vor 1998 sind rekonstruiert. Die Zuordnung ist eine Näherung.';
+        $('note').textContent += state === '08'
+          ? ' Rekonstruiert sind die Landtagswahlkreise bis 2016 und die Bundestagswahlkreise vor 1998. Die Zuordnung ist eine Näherung.'
+          : ' Die Grenzen vor 1998 sind rekonstruiert. Die Zuordnung ist eine Näherung.';
       if (
         !asLand &&
         locationRows.some(

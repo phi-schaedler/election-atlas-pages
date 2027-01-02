@@ -387,3 +387,34 @@ for (const [year,firstTotal,secondTotal] of [
   }
 }
 console.log('Sachsen geprüft. 500 Wahlkreisflächen, 500 Listen- und 489 Direktstimmenergebnisse, 300 Wahlkreissieger und 419 Gemeinden.');
+
+// Die Abgrenzung änderte sich in verschiedenen Jahren. Prüfpunkte in den Ortskernen.
+for (const [year, valid, seats] of [
+  [1992,4949199,146], [1996,4784129,155], [2001,4530763,128],
+  [2006,3960615,139], [2011,4983719,138], [2016,5361250,143],
+]) {
+  const key = '08-' + year;
+  const state = data.parlamente[key];
+  const { geo, records } = await Atlas.parliament.layer(key, 'wk', load, async () => {});
+  assert.equal(Atlas.parliament.options(key)[0][0], 'wk');
+  assert.equal(Object.keys(geo).length, 70);
+  assert.equal(Object.keys(records).length, 70);
+  assert.equal(state.total, seats);
+  assert.equal(state.valid, valid);
+  assert.equal(Object.values(records).reduce((s,r) => s+r.valid,0), valid);
+  for (const [party,votes] of Object.entries(state.p))
+    assert.equal(Object.values(records).reduce((s,r) => s+r.p[party],0), votes, key + ' ' + party);
+  assert.match(records['01'].note, /eine Stimme/);
+  assert.match(records['01'].note, /rekonstruiert/);
+  assert.doesNotMatch(records['01'].note, /Zweitstimmen/);
+  if (year === 2001) assert.equal(records['05'].valid,70372);
+  for (const [town, x, y, id] of [
+    ['Hirrlingen',8.890761,48.413744,'62'], ['Starzach',8.811862,48.433595,'62'],
+    ['Ehningen',8.941,48.658,year < 2006 ? '06' : '05'],
+    ['Gärtringen',8.901,48.642,year < 2011 ? '06' : '05'],
+    ['Erlenbach',9.269,49.172,year >= 2006 && year < 2011 ? '18' : '20'],
+    ['Hedelfingen',9.254,48.757,year < 2011 ? '02' : '04'],
+    ['Stuttgart-Mitte',9.1795,48.7785,'01']
+  ]) assert.deepEqual(Object.keys(geo).filter(k => covers(geo[k],x,y)),[id],key + ' ' + town);
+}
+console.log('Baden-Württemberg 1992–2016 · 420 Wahlkreisergebnisse und Gebietswechsel geprüft.');

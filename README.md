@@ -5,6 +5,43 @@
 
 [Startseite](https://phi-schaedler.github.io/election-atlas-pages/) · [Wahldaten](https://phi-schaedler.github.io/election-atlas-pages/karte.html) · [Vergleichsrechner](https://phi-schaedler.github.io/election-atlas-pages/karte.html?vergleich=1) · [Vor Ort](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=place) · [Wahlregister](https://phi-schaedler.github.io/election-atlas-pages/register.html) · [Datenquellen](https://phi-schaedler.github.io/election-atlas-pages/karte.html#quellen) · [Repository](https://github.com/phi-schaedler/election-atlas-pages)
 
+## Landtagswahlen in Baden-Württemberg
+
+[Wahlkreiskarte 1992](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=1992) · [Wahlkreiskarte 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2026)
+
+Unter **Wahldaten → Landesparlamentswahl → Baden-Württemberg** sind alle acht [Wahlen seit 1990](https://www.bundeswahlleiterin.de/service/landtagswahlen/land-8.html) abrufbar. Die erste fand 1992 statt. Jede Karte umfasst 70 Wahlkreise einschließlich Briefwahl. Die Anteile beziehen sich auf alle gültigen Stimmen im jeweiligen Gebiet. Bis 2021 hatte jede Person eine Stimme für die Kandidatur und damit gegebenenfalls für deren Partei. Für 2026 zeigt der Atlas die Zweitstimmen. Die Sitzverteilung gilt jeweils für den gesamten Landtag zum Zeitpunkt der Wahl.
+
+### Historische Ergebnisse 1992–2016
+
+| Wahl | Wahlberechtigte | Wählende | Gültige Stimmen | Sitze | Statistisches Landesamt Baden-Württemberg |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [05.04.1992](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=1992) | 7.154.575 | 5.014.446 | 4.949.199 | 146 | [Wahlbericht](https://github.com/awiedem/german_election_data/blob/bc215390636b9fa41211e91c06edf6dd815d8d1c/data/state_elections/raw/Landtagswahlen_Wahlkreis/Baden-W%C3%BCrttemberg/BW_1992_Landtagswahl_Wahlkreis_BVII2.pdf) |
+| [24.03.1996](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=1996) | 7.189.906 | 4.859.305 | 4.784.129 | 155 | [Wahlbericht](https://github.com/awiedem/german_election_data/blob/bc215390636b9fa41211e91c06edf6dd815d8d1c/data/state_elections/raw/Landtagswahlen_Wahlkreis/Baden-W%C3%BCrttemberg/BW_1996_Landtagswahl_Wahlkreis_BVII2.pdf) |
+| [25.03.2001](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2001) | 7.313.844 | 4.576.943 | 4.530.763 | 128 | [Wahlbericht](https://github.com/awiedem/german_election_data/blob/bc215390636b9fa41211e91c06edf6dd815d8d1c/data/state_elections/raw/Landtagswahlen_Wahlkreis/Baden-W%C3%BCrttemberg/BW_2001_Landtagswahl_Wahlkreis_BVII2.pdf) |
+| [26.03.2006](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2006) | 7.516.919 | 4.012.441 | 3.960.615 | 139 | [Wahlbericht](https://github.com/awiedem/german_election_data/blob/bc215390636b9fa41211e91c06edf6dd815d8d1c/data/state_elections/raw/Landtagswahlen_Wahlkreis/Baden-W%C3%BCrttemberg/BW_2006_Landtagswahl_Wahlkreis_BVII2.pdf) |
+| [27.03.2011](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2011) | 7.622.873 | 5.051.941 | 4.983.719 | 138 | [Wahlbericht](https://github.com/awiedem/german_election_data/blob/bc215390636b9fa41211e91c06edf6dd815d8d1c/data/state_elections/raw/Landtagswahlen_Wahlkreis/Baden-W%C3%BCrttemberg/BW_2011_Landtagswahl_Wahlkreis_BVII2.pdf) |
+| [13.03.2016](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2016) | 7.683.464 | 5.411.945 | 5.361.250 | 143 | [Wahlbericht](https://www.statistik-bw.de/fileadmin/user_upload/Service/Veroeff/Statistische_Berichte/423216001.pdf) |
+
+Die endgültigen Wahlberichte und die [Wahlkreisdaten von GERDA](https://github.com/awiedem/german_election_data/blob/bc215390636b9fa41211e91c06edf6dd815d8d1c/data/state_elections/processed/wahlkreis/BW_ltw_wkr_long.csv) bilden die Grundlage. GERDA von Heddesheimer, Hilbig, Sichart und Wiedemann steht unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die Daten wurden ins Format des Wal-Atlas übertragen, Bezeichnungen vereinheitlicht und mit den Landeswerten abgeglichen.
+
+- **1992 und 1996** wurden aus den gescannten Ergebnistabellen erfasst. Für die Wahlkreise 69 und 70 von 1996 wurden die Vergleichsspalten des Berichts 2001 verwendet. Die 477 dort für Ravensburg zusammengefassten übrigen Stimmen lassen sich durch Abgleich mit den [Landessummen 1996](https://www.tagesschau.de/wahl/archiv/1996-03-24-LT-DE-BW/) der Naturgesetz-Partei zuordnen.
+- **2001** sind die damaligen Wahlkreisergebnisse maßgeblich. Für die Wahlkreise 05, 06, 08, 10, 11, 13, 14, 18, 20, 66 und 68 wurden die Originalzahlen aus dem Wahlbericht 2001 anstelle der auf 2006 umgerechneten Vergleichswerte verwendet. Die in der Vergleichstabelle zusammengefassten kleinen Parteien wurden anhand der Originalzeilen aufgeschlüsselt.
+- **2006, 2011 und 2016** stammen aus den jeweiligen Wahlkreistabellen. Für jede Wahl werden die 70 Wahlkreise je Partei aufsummiert und mit dem Landesergebnis verglichen. Wiederholbar mit `node tools/landesparlamente/pruefen.mjs`.
+
+### Rekonstruktion der Wahlkreisgrenzen
+
+Für 1992, 1996 und 2001 gilt dieselbe Einteilung. Die Gebietsänderungen aus den Wahlberichten wurden ausgehend von den jüngeren [amtlichen Wahlkreiskarten](https://www.statistik-bw.de/service/karten-und-atlanten/wahlkreiskarten/) zurückverfolgt. Gemeinden wurden nach der größten Flächenüberschneidung zugeordnet und die dokumentierten Wechsel zurückgenommen. Für die geteilten Städte Karlsruhe, Mannheim und Freiburg wurden die innerstädtischen Linien an die Gemeindeumrisse angepasst. Für Stuttgart wurden Stadtteile zusammengefasst und unter anderem die Wechsel von Hedelfingen und Neugereut berücksichtigt. Gemeinsame Grenzen wurden zusammen vereinfacht.
+
+Die Flächen sind **Rekonstruktionen**, keine amtlichen historischen Grenzdateien. Örtliche Grenzbereinigungen und der Verlauf einzelner Straßenzüge können abweichen. „Vor Ort“ prüft den Punkt für jede Wahl gesondert und kennzeichnet die angenäherte Lage. So wechselt Ehningen 2006 von Leonberg nach Böblingen, Gärtringen folgt 2011. Hirrlingen und Starzach gehören bis 2016 zu Tübingen, ab 2021 zu Balingen.
+
+- © GeoBasis-DE / BKG, [VG250 Stand 2010](https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_1231/2010/) für 1992–2011 und [Stand 2019](https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_1231/2019/) für 2016, [Datenquellen](https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/Datenquellen_vg250.pdf), [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), bearbeitet.
+- Landeshauptstadt Stuttgart, [Kleinräumige Gliederung](https://opendata.stuttgart.de/de/dataset/kleinraumige-gliederung), Stadtteile generalisiert und neu gruppiert, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Statistisches Landesamt Baden-Württemberg, Wahlkreiskarten und Berichte. Die Quellen der jüngeren Karten sind zusätzlich im Kartenmenü aufgeführt.
+
+### Abruf und Datenbank
+
+Die sechs zusätzlichen Landeseinträge haben die Kennungen `08-1992` bis `08-2016`. Die Wahlkreise liegen unter `bw92wk`, `bw96wk`, `bw01wk`, `bw06wk`, `bw11wk` und `bw16wk` mit der Stimmenart `single`. Die Edge Function `atlas-ergebnisse` liefert die vollständigen Pakete `parlamente` und `landdetails` mit `v=bw1992`. Frühere Clients können ihre bisherigen Versionen weiter abrufen. Ohne Freigabe des Dienstes verwendet die Website die lokal mitgelieferten Ergebnisse. Die vier historischen Geometriesätze liegen als versionierte Dateien in `data/atlas/`.
+
 ## Landtagswahlen in Sachsen
 
 [Wahlkreise 2024](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=14&jahr=2024) · [Gemeinden 2019](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=14&jahr=2019&ebene=area) · [Wahlkreise 1999](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=14&jahr=1999) · [Wahlkreise 1994](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=14&jahr=1994) · [Wahlkreise 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=14&jahr=1990)
@@ -51,7 +88,7 @@ Die drei Karten zeigen 200 Wahlkreisergebnisse. Es gab keinen vollständigen amt
 
 ### Datenabruf und Kontrolle in Sachsen
 
-Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=sn1990`. Das Paket `snerst` enthält die Direktstimmen und die Namen ab 2004. Die früheren Tabellen stehen im Feld `archive` des jeweiligen Landesergebnisses, die Gemeinden 2019 im Feld `areas`. Die Website hält geprüfte lokale Kopien vor. Die Geometrien und die Suche laufen im Browser. Mit `node tools/landesparlamente/pruefen.mjs` werden die Zuordnung der Gebietsnummern, die Stimmensummen, ausgewählte Kartenpunkte und die direkt Gewählten überprüft.
+Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `landdetails` mit `v=bw1992`. Das Paket `snerst` enthält die Direktstimmen und die Namen ab 2004. Die früheren Tabellen stehen im Feld `archive` des jeweiligen Landesergebnisses, die Gemeinden 2019 im Feld `areas`. Die Website hält geprüfte lokale Kopien vor. Die Geometrien und die Suche laufen im Browser. Mit `node tools/landesparlamente/pruefen.mjs` werden die Zuordnung der Gebietsnummern, die Stimmensummen, ausgewählte Kartenpunkte und die direkt Gewählten überprüft.
 
 ## Landtagswahlen in Mecklenburg-Vorpommern
 
@@ -88,7 +125,7 @@ Die Tabelle zeigt gültige Stimmen einschließlich Briefwahl. Ab 1994 ergeben si
 
 ### Abruf und Prüfung
 
-Die Supabase-Funktion `atlas-ergebnisse` liefert `parlamente` und `landdetails` mit `v=sn1990` (weiterhin auch mit `v=mv1990`). Das Paket `mverst` enthält die Erststimmen und Namen ab 1994. Die Direktmandate 1990 stehen separat unter `parlamente["13-1990"].directOnly`. Die Datenbank hält sie als Teilgebiete ohne künstliche Stimmenzahlen. Ohne Freigabe externer Dienste liest die Karte dieselben Pakete aus `data/atlas/`. Suchbegriffe und Koordinaten bleiben auf dem Gerät.
+Die Supabase-Funktion `atlas-ergebnisse` liefert `parlamente` und `landdetails` mit `v=bw1992` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar). Das Paket `mverst` enthält die Erststimmen und Namen ab 1994. Die Direktmandate 1990 stehen separat unter `parlamente["13-1990"].directOnly`. Die Datenbank hält sie als Teilgebiete ohne künstliche Stimmenzahlen. Ohne Freigabe externer Dienste liest die Karte dieselben Pakete aus `data/atlas/`. Suchbegriffe und Koordinaten bleiben auf dem Gerät.
 
 `node tools/landesparlamente/pruefen.mjs` prüft die Stimmen- und Parteisummen, die Zuordnung aller Direktmandate, die Kartenschlüssel und ausgewählte Kontrollpunkte. Die Abfragen für die früheren Website-Versionen bleiben verfügbar.
 
@@ -133,7 +170,7 @@ Kartengrundlagen sind die [digitalen Verwaltungsgrenzen](https://geobasis-bb.de/
 
 Die Landesergebnisse liegen in `registry.ea_parlament` und `registry.ea_parlament_partei`. Je Termin stehen zwei Datensätze in `registry.ea_parlament_ebene`. So bezeichnet `bb24wk` die Zweitstimmen 2024 und `bb24wk1` die Erststimmen. Die 704 Ergebniszeilen liegen in `registry.ea_parlament_gebiet`, die 656 namentlichen Kandidaturen in `registry.ea_parlament_kandidatur`. Die Geometrien lädt die Karte als Dateien aus `data/atlas/`.
 
-Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=sn1990` (weiterhin auch mit `v=mv1990`) sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
+Bei freigegebener Datenbankverbindung liefert die Edge Function `atlas-ergebnisse` die Pakete `parlamente` und `landdetails` mit `v=bw1992` (auch die früheren Versionen `v=sn1990` und `v=mv1990` sind verfügbar) sowie `bberst` für die Brandenburger Erststimmen. Ältere Clients können weiterhin ihren bisherigen Datenumfang abrufen. Ohne Freigabe und bei Lieferfehlern stehen dieselben Wahlergebnisse in den gleichnamigen lokalen Dateien bereit. Koordinaten und Suchbegriffe werden für die Ergebnisabfrage nicht übertragen.
 
 Mit `node tools/landesparlamente/pruefen.mjs` prüfst du für jede Wahl die Wahlkreisschlüssel beider Stimmenarten, die Kontrollsummen, die Sitzanzahl, die namentlichen Kandidaturen, das jeweils höchste Ergebnis und geografische Kontrollpunkte.
 
@@ -363,7 +400,7 @@ Ein Kontrollpunkt bei 13,648° Ost und 52,345° Nord liegt in Treptow-Köpenick.
 
 | Hauptbereich | Bedienung |
 | --- | --- |
-| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste zeigt in Berlin, Brandenburg und Mecklenburg-Vorpommern alle Termine seit 1990, in den übrigen Ländern die beiden jüngsten Wahlen. |
+| Wahldaten | Wähle Bundestagswahl, Europawahl oder Landesparlamentswahl. Die Zeitleiste unter der Karte wechselt die Wahl. Unter „Landesparlamentswahl“ wählst du zuerst das Bundesland. Die Zeitleiste zeigt in Baden-Württemberg, Berlin, Brandenburg, Mecklenburg-Vorpommern und Sachsen alle Termine seit 1990, in den übrigen Ländern die beiden jüngsten Wahlen. |
 | Vergleichsrechner | „Bundestagswahlen“ vergleicht zwei Jahre über „Von“ und „Bis“. „Wahlarten und Regionen“ vergleicht Wahlen wie Europa und Bundestag auf gemeinsamer Ebene. Für die Berliner Europawahlen zeigt der Schieber auf Wunsch die jeweiligen Wahlbezirke. Beide Ansichten lassen die Zeitleiste weg. |
 | Vor Ort | Suche einen Ort, eine PLZ, eine Adresse mit Hausnummer und Ort oder einen achtstelligen Gemeindeschlüssel. Alternativ gib Koordinaten wie `52.52, 13.405` ein oder wähle einen Kartenpunkt. Wechsle zwischen „Wahlgebiete“ und „Bundesland“. |
 
@@ -398,12 +435,18 @@ Die Auswahl umfasst alle 16 Länder einschließlich Abgeordnetenhaus und Bürger
 
 In Berlin zeigt die Zeitleiste zehn Termine. Die [für ungültig erklärte Wahl vom 26.09.2021](https://www.berlin.de/gerichte/sonstige-gerichte/verfassungsgerichtshof/pressemitteilungen/2022/pressemitteilung.1265423.php) bleibt als historisches Ergebnis abrufbar. Die vollständige Wiederholungswahl vom 12.02.2023 hat einen eigenen Eintrag. Die Sitzleiste bildet die Sitzverteilung aus dem Wahlergebnis ab. Für Hamburg und Bremen sind bis zu fünf Stimmen möglich, in Bayern zählen Erst- und Zweitstimmen zusammen. Deshalb verwenden wir für die Wahlbeteiligung ausschließlich die Zahl der Wählenden und der Wahlberechtigten.
 
-Alle 53 Wahltermine zeigen das Landesergebnis. Für 32 Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg, Berlin oder Brandenburg bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
+Alle 65 Wahltermine zeigen das Landesergebnis. Für 45 Termine liegen zusätzliche Karten vor. Die feinste verfügbare Karte öffnet sich zuerst. Beim Wechsel des Jahres in Baden-Württemberg, Berlin oder Brandenburg bleibt eine ausdrücklich gewählte gemeinsame Ebene erhalten. Ein Wechsel des Bundeslands setzt die Ebene zurück.
 
 | Wahl | Startansicht | Weitere Ebenen | Gültige Stimmen in der Startansicht | Gültige Stimmen im Land |
 | --- | --- | --- | ---: | ---: |
 | [Baden-Württemberg 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2026) | 70 Wahlkreise | Land | 5.375.109 | 5.375.109 |
 | [Baden-Württemberg 2021](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2021) | 70 Wahlkreise | Land | 4.859.651 | 4.859.651 |
+| [Baden-Württemberg 2016](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2016) | 70 Wahlkreise (rekonstruiert) | Land | 5.361.250 | 5.361.250 |
+| [Baden-Württemberg 2011](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2011) | 70 Wahlkreise (rekonstruiert) | Land | 4.983.719 | 4.983.719 |
+| [Baden-Württemberg 2006](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2006) | 70 Wahlkreise (rekonstruiert) | Land | 3.960.615 | 3.960.615 |
+| [Baden-Württemberg 2001](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2001) | 70 Wahlkreise (rekonstruiert) | Land | 4.530.763 | 4.530.763 |
+| [Baden-Württemberg 1996](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=1996) | 70 Wahlkreise (rekonstruiert) | Land | 4.784.129 | 4.784.129 |
+| [Baden-Württemberg 1992](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=1992) | 70 Wahlkreise (rekonstruiert) | Land | 4.949.199 | 4.949.199 |
 | [Berlin 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2026) | 2.542 Urnenwahlbezirke | 78 Wahlkreise, 12 Bezirke, Land | 1.080.439 | 1.825.672 |
 | [Berlin 2023](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2023) | 2.257 Urnenwahlbezirke | 78 Wahlkreise, 12 Bezirke, Land | 840.155 | 1.516.860 |
 | [Berlin 2021 (ungültig erklärt)](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=2021) | 78 Wahlkreise | 12 Bezirke, Land | 1.821.664 | 1.821.664 |
@@ -415,7 +458,7 @@ Alle 53 Wahltermine zeigen das Landesergebnis. Für 32 Termine liegen zusätzlic
 | [Berlin 1995](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1995) | 90 Wahlkreise | 23 Bezirke, Land | 1.669.186 | 1.669.186 |
 | [Berlin 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1990) | 120 Wahlkreise | 23 Bezirke, Land | 2.019.198 | 2.019.198 |
 
-In Baden-Württemberg hatte jede Person 2021 eine Stimme. Sie galt für die Kandidatur und gegebenenfalls für deren Partei. 2026 zeigt die Karte die Zweitstimmen für die Landeslisten. Beide Karten enthalten die Briefwahl. Die Berliner Zahlen in dieser Tabelle beziehen sich auf die Zweitstimmen. Die [Erststimmen](#berliner-erststimmen) sind getrennt aufgeführt.
+In Baden-Württemberg hatte jede Person von 1992 bis 2021 bei jeder Wahl eine Stimme. Sie galt für die Kandidatur und gegebenenfalls für deren Partei. 2026 zeigt die Karte die Zweitstimmen für die Landeslisten. Alle acht Karten enthalten die Briefwahl. Die Berliner Zahlen in dieser Tabelle beziehen sich auf die Zweitstimmen. Die [Erststimmen](#berliner-erststimmen) sind getrennt aufgeführt.
 
 In Berlin bezieht sich die feinste Karte 2023 und 2026 auf die Stimmabgabe im Wahllokal. Eine Briefwahlgruppe kann mehrere Urnenwahlbezirke umfassen. Für die nächsthöhere Ebene zählen alle Urnen- und Briefwahlbezirke genau einmal. Für beide Jahre wurden auch die Summen pro Partei abgeglichen. Der Anteil einer Partei bezieht sich immer auf die gültigen Stimmen der angezeigten Ebene.
 
