@@ -41,7 +41,22 @@ Die Supabase-Funktion `atlas-ergebnisse` liefert die Pakete `parlamente` und `la
 
 [Wahlkreiskarte 1992](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=1992) · [Wahlkreiskarte 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2026)
 
-Unter **Wahldaten → Landesparlamentswahl → Baden-Württemberg** sind alle acht [Wahlen seit 1990](https://www.bundeswahlleiterin.de/service/landtagswahlen/land-8.html) abrufbar. Die erste fand 1992 statt. Jede Karte umfasst 70 Wahlkreise einschließlich Briefwahl. Die Anteile beziehen sich auf alle gültigen Stimmen im jeweiligen Gebiet. Bis 2021 hatte jede Person eine Stimme für die Kandidatur und damit gegebenenfalls für deren Partei. Für 2026 zeigt der Atlas die Zweitstimmen. Die Sitzverteilung gilt jeweils für den gesamten Landtag zum Zeitpunkt der Wahl.
+Unter **Wahldaten → Landesparlamentswahl → Baden-Württemberg** sind alle acht [Wahlen seit 1990](https://www.bundeswahlleiterin.de/service/landtagswahlen/land-8.html) abrufbar. Die erste fand 1992 statt. Jede Karte umfasst 70 Wahlkreise einschließlich Briefwahl. Die Anteile beziehen sich auf alle gültigen Stimmen im jeweiligen Gebiet. Bis 2021 hatte jede Person eine Stimme für die Kandidatur und damit gegebenenfalls für deren Partei. 2026 können Erst- und Zweitstimmen getrennt angezeigt werden. Die Sitzverteilung gilt jeweils für den gesamten Landtag zum Zeitpunkt der Wahl.
+
+### Erst- und Zweitstimmen 2026
+
+[Erststimmen öffnen](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2026&stimme=erste) · [Zweitstimmen öffnen](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2026)
+
+Die Erststimmenkarte enthält alle 571 Kandidaturen in 70 Wahlkreisen. Die Namenssuche findet auch Personen ohne Direktmandat. Ein Klick zeigt die gewählte Person sowie alle Kandidierenden mit ihren Stimmen und Anteilen. Der Nenner ist die Zahl gültiger Erststimmen im Wahlkreis. Unter „Vor Ort“ erscheinen die direkt gewählte Person und das Zweitstimmenergebnis des Wahlkreises.
+
+| Stimmenart | Gültig | Ungültig | Anzeige |
+| --- | ---: | ---: | --- |
+| Erststimmen | 5.359.187 | 47.550 | 56 Direktmandate für die CDU, 13 für GRÜNE und 1 für die AfD |
+| Zweitstimmen | 5.375.109 | 31.628 | Landeslisten und Verteilung der 157 Sitze |
+
+Die [Ergebnisdatei des Statistischen Landesamtes Baden-Württemberg](https://wahlen.statistik-bw.de/ltw26/ltw26-ergebnisse.csv) enthält die Erststimmen in den D-Spalten. D22 bezeichnet je nach Wahlkreis PIRATEN, BÜNDNIS DEUTSCHLAND oder eine Einzelbewerbung. Die Zuordnung und Schreibweise stammen aus den [70 Wahlkreistabellen](https://wahlen.statistik-bw.de/ltw26/ergebnispraesentation.html), etwa [Stuttgart II](https://wahlen.statistik-bw.de/ltw26/ergebnispraesentation_wahlkreis_2.html). Die Stimmen wurden je Wahlkreis mit 7.883 Urnen- und 3.687 Briefwahlbezirken abgeglichen. Der Abgleich der Erstplatzierten mit der [Liste der Gewählten](https://wahlen.statistik-bw.de/ltw26/ltw26-gewaehlte.csv) berücksichtigt abweichende Sonderzeichen.
+
+Die Erststimmen liegen in Supabase unter `bw26wk1`. Das Paket `bwerst` der Funktion `atlas-ergebnisse` und die lokale Datei `data/atlas/bwerst.js` liefern dieselben Namen und Stimmen. Die Zweitstimmen bleiben in `bw26wk`. Die Tests unter `node tools/landesparlamente/pruefen.mjs` prüfen beide Stimmenarten getrennt.
 
 ### Historische Ergebnisse 1992–2016
 
@@ -471,7 +486,7 @@ Alle 72 Wahltermine zeigen das Landesergebnis. Für 52 Termine liegen zusätzlic
 
 | Wahl | Startansicht | Weitere Ebenen | Gültige Stimmen in der Startansicht | Gültige Stimmen im Land |
 | --- | --- | --- | ---: | ---: |
-| [Baden-Württemberg 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2026) | 70 Wahlkreise | Land | 5.375.109 | 5.375.109 |
+| [Baden-Württemberg 2026](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2026) | 70 Wahlkreise | Land | 5.359.187 Erst- und 5.375.109 Zweitstimmen | 5.359.187 Erst- und 5.375.109 Zweitstimmen |
 | [Baden-Württemberg 2021](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2021) | 70 Wahlkreise | Land | 4.859.651 | 4.859.651 |
 | [Baden-Württemberg 2016](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2016) | 70 Wahlkreise (rekonstruiert) | Land | 5.361.250 | 5.361.250 |
 | [Baden-Württemberg 2011](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=08&jahr=2011) | 70 Wahlkreise (rekonstruiert) | Land | 4.983.719 | 4.983.719 |
@@ -490,7 +505,7 @@ Alle 72 Wahltermine zeigen das Landesergebnis. Für 52 Termine liegen zusätzlic
 | [Berlin 1995](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1995) | 90 Wahlkreise | 23 Bezirke, Land | 1.669.186 | 1.669.186 |
 | [Berlin 1990](https://phi-schaedler.github.io/election-atlas-pages/atlas.html?view=region&land=11&jahr=1990) | 120 Wahlkreise | 23 Bezirke, Land | 2.019.198 | 2.019.198 |
 
-In Baden-Württemberg hatte jede Person von 1992 bis 2021 bei jeder Wahl eine Stimme. Sie galt für die Kandidatur und gegebenenfalls für deren Partei. 2026 zeigt die Karte die Zweitstimmen für die Landeslisten. Alle acht Karten enthalten die Briefwahl. Die Berliner Zahlen in dieser Tabelle beziehen sich auf die Zweitstimmen. Die [Erststimmen](#berliner-erststimmen) sind getrennt aufgeführt.
+In Baden-Württemberg hatte jede Person von 1992 bis 2021 bei jeder Wahl eine Stimme. Sie galt für die Kandidatur und gegebenenfalls für deren Partei. 2026 zeigt die Karte wahlweise die Erststimmen der Kandidierenden oder die Zweitstimmen der Landeslisten. Alle acht Karten enthalten die Briefwahl. Die Berliner Zahlen in dieser Tabelle beziehen sich auf die Zweitstimmen. Die [Erststimmen](#berliner-erststimmen) sind getrennt aufgeführt.
 
 In Berlin bezieht sich die feinste Karte 2023 und 2026 auf die Stimmabgabe im Wahllokal. Eine Briefwahlgruppe kann mehrere Urnenwahlbezirke umfassen. Für die nächsthöhere Ebene zählen alle Urnen- und Briefwahlbezirke genau einmal. Für beide Jahre wurden auch die Summen pro Partei abgeglichen. Der Anteil einer Partei bezieht sich immer auf die gültigen Stimmen der angezeigten Ebene.
 

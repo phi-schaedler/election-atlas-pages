@@ -451,3 +451,32 @@ for (const [year, n, outlines, direct, list, seats] of [[1990,49,39,1404951,1412
   if (year === 1998) assert.ok(covers(geo['15'],11.05,51.895));
 }
 console.log('Sachsen-Anhalt 1990–2026 · 411 Wahlkreise und Direktgewählte geprüft');
+
+// Baden-Württemberg führte das Zweistimmensystem 2026 ein.
+await load('atlas/bwerst');
+Atlas.agh.validateBW(data.bwerst);
+{
+  const k = '08-2026';
+  const direct = Atlas.agh.result(k);
+  const second = await Atlas.parliament.layer(k, 'wk', load, async () => {});
+  assert.equal(direct.land.valid, 5359187);
+  assert.equal(data.parlamente[k].valid, 5375109);
+  assert.deepEqual({ ...direct.land.victories }, { CDU: 56, 'GRÜNE': 13, AfD: 1 });
+  assert.equal(Object.keys(direct.records).length, 70);
+  let names = 0;
+  for (const [id,r] of Object.entries(direct.records)) {
+    assert.ok(second.geo[id]);
+    assert.equal(r.name, second.records[id].name);
+    assert.ok(Atlas.direct.valid(r.firstPlace));
+    assert.equal(r.firstPlace.votes, Math.max(...Object.values(r.p)));
+    assert.deepEqual(Object.keys(r.p).sort(), Object.keys(r.names).sort());
+    names += Object.keys(r.names).length;
+  }
+  assert.equal(names, 571);
+  assert.equal(direct.records['02'].firstPlace.name, 'Cem Özdemir');
+  assert.equal(direct.records['02'].names.CDU, 'Dr. Klaus Nopper');
+  assert.equal(direct.records['04'].p['BÜNDNIS DEUTSCHLAND'], 227);
+  assert.equal(direct.records['05'].p.Einzelbewerbungen, 452);
+  assert.equal(direct.records['17'].p.PIRATEN, 1191);
+  console.log('Baden-Württemberg 2026 · 70 Direktmandate und 571 Kandidaturen geprüft');
+}

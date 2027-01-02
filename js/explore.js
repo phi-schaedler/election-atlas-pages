@@ -53,7 +53,7 @@
         file,
         new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          const version = ({ 'boundaries/2005': '4b64552a8a59', 'atlas/sterst': '90d5a92faa79', 'atlas/snerst': '4f4455245885', 'atlas/mverst': 'd6a1798a4fd9', 'atlas/bberst': 'eefaee1ee3ab', 'atlas/beerst': 'fe6c7ba7171d', 'atlas/landdetails': '6150b1afe0ee', 'atlas/parlamente': 'ddc68a0afaec' })[file] || '20261228a';
+          const version = ({ 'boundaries/2005': '4b64552a8a59', 'atlas/bwerst': 'cb31c7c00d94', 'atlas/sterst': '90d5a92faa79', 'atlas/snerst': '4f4455245885', 'atlas/mverst': 'd6a1798a4fd9', 'atlas/bberst': 'eefaee1ee3ab', 'atlas/beerst': 'fe6c7ba7171d', 'atlas/landdetails': '6150b1afe0ee', 'atlas/parlamente': 'ddc68a0afaec' })[file] || '20261228a';
           script.src = 'data/' + file + '.js?v=' + version;
           script.onload = resolve;
           script.onerror = () => {
@@ -158,6 +158,7 @@
     landdetails: true,
     beerst: true,
     bberst: true,
+    bwerst: true,
     sterst: true,
     snerst: true,
     mverst: true,
@@ -217,6 +218,7 @@
   }
   function checkDelivery(key, values) {
     if (key.startsWith('eube')) return Atlas.euBerlin.validate(key.slice(4), values);
+    if (key === 'bwerst') return Atlas.agh.validateBW(values);
     if (key === 'sterst') return Atlas.agh.validate(values, false, false, false, true);
     if (key === 'snerst') return Atlas.agh.validate(values, false, false, true);
     if (key === 'beerst' || key === 'bberst' || key === 'mverst') return Atlas.agh.validate(values, key === 'bberst', key === 'mverst');
@@ -262,7 +264,7 @@
   function extra(key) {
     if (!Object.hasOwn(packageTotals, key) || !live())
       return load('atlas/' + key).then(() => {
-        if ((key === 'beerst' || key === 'bberst' || key === 'mverst' || key === 'sterst' || key === 'snerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) && !checkedLocal.has(data[key])) {
+        if ((key === 'beerst' || key === 'bberst' || key === 'mverst' || key === 'bwerst' || key === 'sterst' || key === 'snerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) && !checkedLocal.has(data[key])) {
           checkDelivery(key, data[key]);
           checkedLocal.add(data[key]);
         }
@@ -287,7 +289,7 @@
           } catch {
             actual.add('fallback');
             await load('atlas/' + key);
-            if (key === 'beerst' || key === 'bberst' || key === 'mverst' || key === 'sterst' || key === 'snerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) checkDelivery(key, data[key]);
+            if (key === 'beerst' || key === 'bberst' || key === 'mverst' || key === 'bwerst' || key === 'sterst' || key === 'snerst' || key === 'landdetails' || key === 'parlamente' || key.startsWith('eube')) checkDelivery(key, data[key]);
           } finally {
             clearTimeout(timer);
             survey();
@@ -857,7 +859,9 @@
     );
   }
   const snArchive = () => selectedLand === '14' && region < '14-2004';
-  const hasFirst = () => ['11', '12', '13', '15'].includes(selectedLand) ||
+  // Vor dem ersten Aufbau der Zeitleiste ist region noch nicht gesetzt.
+  const hasFirst = () => (selectedLand === '08' && (region ? region === '08-2026' : (query.get('jahr') || '2026') === '2026')) ||
+    ['11', '12', '13', '15'].includes(selectedLand) ||
     (selectedLand === '14' && region !== '14-1994');
   let first = query.get('stimme') === 'erste' && hasFirst();
   const regionalFirst = () => view === 'region' && hasFirst() && first;
@@ -1310,7 +1314,7 @@
               ? Atlas.parliament.oldDistricts(load)
               : existing && !firstVote ? series(existing) : extra(areaKey)
             : Atlas.parliament.layer(k, choice, load, extra),
-          firstVote && !mandatesOnly() && !snArchive() && extra(code === '15' ? 'sterst' : code === '14' ? 'snerst' : code === '13' ? 'mverst' : code === '12' ? 'bberst' : 'beerst'),
+          firstVote && !mandatesOnly() && !snArchive() && extra(code === '08' ? 'bwerst' : code === '15' ? 'sterst' : code === '14' ? 'snerst' : code === '13' ? 'mverst' : code === '12' ? 'bberst' : 'beerst'),
           firstVote && !mandatesOnly() && !snArchive() && extra('landdetails'),
         ]);
         if (request !== version) return;
@@ -1926,6 +1930,7 @@
       extra('landdetails').catch(() => undefined),
       extra('beerst').catch(() => undefined),
       extra('bberst').catch(() => undefined),
+      extra('bwerst').catch(() => undefined),
       extra('sterst').catch(() => undefined),
       extra('snerst').catch(() => undefined),
       extra('mverst').catch(() => undefined),
@@ -2098,8 +2103,8 @@
                       continue;
                     }
                   }
-                  const withFirst = k !== '13-1990' && !(state === '14' && k < '14-2004') && ['11','12','13','14','15'].includes(state) && tier === 'wk';
-                  const haveFirst = state === '15' ? data.sterst : state === '14' ? data.snerst : state === '13' ? data.mverst : state === '12' ? data.bberst : data.beerst;
+                  const withFirst = k !== '13-1990' && !(state === '14' && k < '14-2004') && (k === '08-2026' || ['11','12','13','14','15'].includes(state)) && tier === 'wk';
+                  const haveFirst = state === '08' ? data.bwerst : state === '15' ? data.sterst : state === '14' ? data.snerst : state === '13' ? data.mverst : state === '12' ? data.bberst : data.beerst;
                   if (withFirst && !haveFirst) missingDetails.push(short(k) + ' Erststimmen');
                   for (const area of possible) {
                     let part = detail.records[area];
